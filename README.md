@@ -4,9 +4,20 @@
 
 PakCheck AI compares English and Urdu documents with available sources. Download a similarity report to review text matches and a separate AI writing report to examine patterns in eligible English prose.
 
-[Open the website](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site) · [Android downloads](https://github.com/FazalurRehman786/PakCheck-AI/releases)
+[Open the website](https://fazalurrehman786.github.io/PakCheck-AI/) · [Android downloads](https://github.com/FazalurRehman786/PakCheck-AI/releases)
+
+## Website 1.12
+
+Choose one paper to begin searching. You do not need to supply a reference abstract, title or DOI. Open a numbered source on the results page to read the two passages side by side. Select **Download similarity PDF** for the full report with the highlighted submission, linked sources and search coverage.
+
+- PakCheck sends overlapping five-word queries to [NCBI PubMed Central](https://pmc.ncbi.nlm.nih.gov/tools/developers/), [Europe PMC](https://europepmc.org/RestfulWebService) and [PLOS](https://api.plos.org/). Other providers receive selected terms. A successful search can return zero candidate articles.
+- The online journal checks compare article body text, excluding records containing only abstracts, descriptions or index snippets. An identical passage found through more than one database counts once in the overall score. An optional comparison against a pasted post is labeled separately.
+- NCBI retrieval allows up to 48 article IDs per document. Europe PMC and PLOS also have result limits. Long articles may be shortened. Access rules, language, search ranking, connection failures and API limits affect coverage. PakCheck has no access to Turnitin's private submission database. Its similarity scores are independent.
+- Citation and quotation groups reflect nearby markers and require review. For large papers, wait for the final report. An early PDF may contain only partial results.
 
 ## Android 10 and later
+
+The Android pre-release is still version 1.11.0. Use the website for the new article search.
 
 1. Open **Android downloads** and select the version you need.
 2. Under **Assets**, choose the file ending in **.apk**. GitHub’s automatic source archives contain the files in this distribution repository.

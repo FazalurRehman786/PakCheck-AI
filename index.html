@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0d211c">
   <meta name="description" content="Check English and Urdu documents for matching passages. Download separate similarity and English AI writing reports.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: https://api.crossref.org https://api.datacite.org https://api.openalex.org https://doaj.org https://api.semanticscholar.org https://export.arxiv.org https://www.ebi.ac.uk https://api.plos.org https://en.wikipedia.org https://ur.wikipedia.org https://mastodon.social https://public.api.bsky.app https://api.stackexchange.com https://mastodon.online https://hn.algolia.com https://lemmy.world https://techcrunch.com https://www.popsci.com https://www.sciencealert.com https://www.carbonbrief.org https://earth.org https://www.sciencenews.org https://scienceblog.com https://grist.org https://www.factcheck.org https://api.mwmbl.org https://api.archives-ouvertes.fr https://api.ies.ed.gov https://zenodo.org https://archive.org https://globalvoices.org https://ur.globalvoices.org https://www.humsub.com.pk https://urdu.app.com.pk https://urdu.pamirtimes.net https://dailyintekhab.pk https://urdu.voiceofsindh.com.pk https://www.baseeratonline.com https://ibcurdu.com https://humgaam.net https://www.mukaalma.com https://www.jasarat.com https://dailyswail.com https://www.tajziat.com https://www.aikrozan.com https://www.urdunews.com.pk https://dailyqudrat.pk https://ur.shafaqna.com https://ar.wikipedia.org https://hi.wikipedia.org https://bn.wikipedia.org https://ru.wikipedia.org https://de.wikipedia.org https://fr.wikipedia.org https://es.wikipedia.org https://pt.wikipedia.org https://tr.wikipedia.org https://it.wikipedia.org; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: https://api.crossref.org https://api.datacite.org https://api.openalex.org https://doaj.org https://api.semanticscholar.org https://export.arxiv.org https://www.ebi.ac.uk https://eutils.ncbi.nlm.nih.gov https://api.plos.org https://en.wikipedia.org https://ur.wikipedia.org https://mastodon.social https://public.api.bsky.app https://api.stackexchange.com https://mastodon.online https://hn.algolia.com https://lemmy.world https://techcrunch.com https://www.popsci.com https://www.sciencealert.com https://www.carbonbrief.org https://earth.org https://www.sciencenews.org https://scienceblog.com https://grist.org https://www.factcheck.org https://api.mwmbl.org https://api.archives-ouvertes.fr https://api.ies.ed.gov https://zenodo.org https://archive.org https://globalvoices.org https://ur.globalvoices.org https://www.humsub.com.pk https://urdu.app.com.pk https://urdu.pamirtimes.net https://dailyintekhab.pk https://urdu.voiceofsindh.com.pk https://www.baseeratonline.com https://ibcurdu.com https://humgaam.net https://www.mukaalma.com https://www.jasarat.com https://dailyswail.com https://www.tajziat.com https://www.aikrozan.com https://www.urdunews.com.pk https://dailyqudrat.pk https://ur.shafaqna.com https://ar.wikipedia.org https://hi.wikipedia.org https://bn.wikipedia.org https://ru.wikipedia.org https://de.wikipedia.org https://fr.wikipedia.org https://es.wikipedia.org https://pt.wikipedia.org https://tr.wikipedia.org https://it.wikipedia.org; object-src 'none'; base-uri 'none'; form-action 'self'">
   <link rel="icon" href="./icon192.png">
   <link rel="apple-touch-icon" href="./icon192.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./instructor.css?v=1.11.0">
+  <link rel="stylesheet" href="./instructor.css?v=1.12.0">
   <link rel="canonical" href="https://fazalurrehman786.github.io/PakCheck-AI/">
   <title>PakCheck AI · Instructor reports</title>
 </head>
@@ -27,7 +27,7 @@
       <p class="lead" id="lead">Compare English and Urdu documents with published sources.</p>
     </section>
     <section class="paper">
-      <div class="notice" id="notice">Choosing a file sends searchable text in short phrases to DOAJ, HAL, PLOS and Europe PMC. Other public websites and social platforms receive selected terms or links and may log them. Only choose files you have permission to share.</div>
+      <div class="notice" id="notice">Choosing a file sends overlapping phrases from the searchable text to NCBI, Europe PMC and PLOS. Other public indexes and social sites may log selected phrases or links. Only use documents you have permission to share.</div>
       <label class="bibliography"><input type="checkbox" id="exclude-bibliography"> Exclude bibliography</label>
       <details class="extra" id="external">
         <summary>Compare a Facebook post or website</summary>
@@ -68,10 +68,11 @@
       </div>
       <p id="feedback" role="alert" hidden></p>
     </section>
-    <p class="scope" id="scope">The PDF shows how many words online searches covered. Some sources may be unavailable. AI screening is experimental and limited to English.</p>
+    <section id="review" hidden aria-label="Similarity results"></section>
+    <p class="scope" id="scope">Article matches require retrieved body text. Abstracts and search snippets alone never count. Some sources may be unavailable. AI screening is experimental and limited to English.</p>
     <noscript>Enable JavaScript to check documents on this device.</noscript>
   </main>
-  <footer><nav aria-label="Downloads and credits"><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/download/v1.11.0/PakCheck_AI_Android_v1.11.0.apk">Download Android APK</a><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.11.0">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.11</footer>
-  <script type="module" src="./pakcheck-8470492bbe17.js"></script>
+  <footer><nav aria-label="Downloads and credits"><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/download/v1.11.0/PakCheck_AI_Android_v1.11.0.apk">Download Android APK</a><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.11.0">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.12</footer>
+  <script type="module" src="./pakcheck-2d0748eafb20.js"></script>
 </body>
 </html>

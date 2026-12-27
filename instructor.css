@@ -73,5 +73,30 @@ main{padding:0 14px;margin:25px auto 20px}.lead{font-size:.92rem;max-width:345px
 .word-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .word-actions button{min-height:45px;justify-content:center;background:#fff;color:#00684e;border:1px solid #8cb9ab;font-size:.9rem;font-weight:600}
 @media(max-width:560px){.word-actions{grid-template-columns:1fr}.notice{font-size:.875rem}}
+#review{background:white;border-radius:20px;border:1px solid #dce6e4;margin-top:20px;padding:25px;overflow-wrap:anywhere;font-size:.93rem;line-height:1.55}
+#review h2,#review h3{margin:0;letter-spacing:-.03em}
+#review p{margin:6px 0;color:#364e60}
+#review .summaryline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#review .summaryline strong{font-size:1.42rem;color:#00684e}
+#review .readout{font-size:.84rem;color:#516479}
+#review .groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+#review .groups div{padding:4px 0 4px 10px;border-left:3px solid #c6264a}
+#review .groups div:nth-child(2){border-color:#c1570d}
+#review .groups div:nth-child(3){border-color:#906300}
+#review .groups div:nth-child(4){border-color:#087362}
+#review .groups span{display:block;font-size:.84rem}
+#review h3{margin:22px 0 10px}
+#review details{border-top:1px solid #dce6e4}
+#review summary{cursor:pointer;padding:12px 0}
+#review .matched summary{display:grid;align-items:start;gap:12px;grid-template-columns:2rem 1fr auto}
+#review .matched summary b{border-radius:4px;text-align:center;color:white}
+#review summary:hover span,#review details[open] summary span{text-decoration:underline}
+#review .twotexts{padding:0 0 14px}
+#review a,#review .providers summary{color:#00684e;font-weight:650;margin-right:14px}
+#review .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
+#review .pair>div{padding:12px;background:#f5f8f8;border-radius:9px}
+#review .providers{margin-top:14px;font-size:.88rem}
+#review .providers div{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:6px}
+@media(max-width:530px){#review{padding:16px;font-size:.88rem}#review .pair{grid-template-columns:1fr}#review .summaryline{align-items:flex-start;flex-wrap:wrap;gap:4px}}
 
 footer a{color:#00684e;display:inline-block;padding:7px 2px;font-weight:600;text-underline-offset:3px}footer a:hover{color:#163451}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-bottom:5px}
