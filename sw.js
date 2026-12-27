@@ -1,5 +1,5 @@
-const CACHE='pakcheck-pages-v1.12.0-'+'b31ecc6dbc86';
-const paths=["ai-model.json?v=1.12.0", "corpus.json", "docx-parser.bin", "eng.traineddata", "icon192.png", "icon512.png", "index.html", "instructor.css?v=1.12.0", "manifest.webmanifest", "pakcheck-2d0748eafb20.js", "pdf-arabic.ttf", "pdf-latin.ttf", "pkc21-pdf-worker.js", "pkc22-instructor-worker.js", "tesseract-core-lstm.wasm.js", "urd.traineddata", "urdu-pages.bin", "urdu-stories.bin", "urdu.ttf", "word-layout.js", "worker.min.js"];
+const CACHE='pakcheck-pages-v1.13.0-'+'94cdf38a5d8a';
+const paths=["ai-model.json?v=1.13.0", "corpus.json", "docx-parser.bin", "eng.traineddata", "icon192.png", "icon512.png", "index.html", "instructor.css?v=1.13.0", "manifest.webmanifest", "pakcheck-71d346159b4d.js", "pdf-arabic.ttf", "pdf-latin.ttf", "pkc21-pdf-worker.js", "pkc23-instructor-worker.js", "tesseract-core-lstm.wasm.js", "urd.traineddata", "urdu-pages.bin", "urdu-stories.bin", "urdu.ttf", "word-layout.js", "worker.min.js"];
 const root=new URL(self.registration.scope);
 const approved=new Set(paths.map(p=>new URL(p,root).href));
 const first=paths.filter(p=>!/traineddata|tesseract-core|worker.min.js|word-layout|docx-parser|\.ttf/.test(p));
