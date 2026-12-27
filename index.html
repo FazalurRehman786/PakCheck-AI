@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d211c">
+  <meta name="description" content="Check English and Urdu documents for matching passages. Download separate similarity and English AI writing reports.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: https://api.crossref.org https://api.datacite.org https://api.openalex.org https://doaj.org https://api.semanticscholar.org https://export.arxiv.org https://www.ebi.ac.uk https://api.plos.org https://en.wikipedia.org https://ur.wikipedia.org https://mastodon.social https://public.api.bsky.app https://api.stackexchange.com https://mastodon.online https://hn.algolia.com https://lemmy.world https://techcrunch.com https://www.popsci.com https://www.sciencealert.com https://www.carbonbrief.org https://earth.org https://www.sciencenews.org https://scienceblog.com https://grist.org https://www.factcheck.org https://api.mwmbl.org https://api.archives-ouvertes.fr https://api.ies.ed.gov https://zenodo.org https://archive.org https://globalvoices.org https://ur.globalvoices.org https://www.humsub.com.pk https://urdu.app.com.pk https://urdu.pamirtimes.net https://dailyintekhab.pk https://urdu.voiceofsindh.com.pk https://www.baseeratonline.com https://ibcurdu.com https://humgaam.net https://www.mukaalma.com https://www.jasarat.com https://dailyswail.com https://www.tajziat.com https://www.aikrozan.com https://www.urdunews.com.pk https://dailyqudrat.pk https://ur.shafaqna.com https://ar.wikipedia.org https://hi.wikipedia.org https://bn.wikipedia.org https://ru.wikipedia.org https://de.wikipedia.org https://fr.wikipedia.org https://es.wikipedia.org https://pt.wikipedia.org https://tr.wikipedia.org https://it.wikipedia.org; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" href="./icon192.png">
+  <link rel="apple-touch-icon" href="./icon192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./instructor.css?v=1.11.0">
+  <link rel="canonical" href="https://fazalurrehman786.github.io/PakCheck-AI/">
+  <title>PakCheck AI · Instructor reports</title>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand"><img src="./icon192.png" width="44" height="44" alt=""><span>PakCheck <em>AI</em></span></div>
+      <div class="tagline">Academic Integrity. Authentic Research.</div>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow"><i></i> Instructor reports</p>
+      <h1>Check a document</h1>
+      <p class="lead" id="lead">Compare English and Urdu documents with published sources.</p>
+    </section>
+    <section class="paper">
+      <div class="notice" id="notice">Choosing a file sends searchable text in short phrases to DOAJ, HAL, PLOS and Europe PMC. Other public websites and social platforms receive selected terms or links and may log them. Only choose files you have permission to share.</div>
+      <label class="bibliography"><input type="checkbox" id="exclude-bibliography"> Exclude bibliography</label>
+      <details class="extra" id="external">
+        <summary>Compare a Facebook post or website</summary>
+        <p>Optional. Paste a public link and its text before choosing your file. PakCheck compares the text on this device. It cannot search all of Facebook or verify a pasted post.</p>
+        <label for="post-link">Public link</label>
+        <input id="post-link" maxlength="1900" type="url" placeholder="https://…" autocomplete="off">
+        <label for="post-text">Source text</label>
+        <textarea id="post-text" rows="4" dir="auto" maxlength="160000" autocomplete="off" spellcheck="false" placeholder="Paste at least eight words"></textarea>
+      </details>
+      <label class="drop" id="drop" for="paper">
+        <input type="file" accept=".pdf,.docx,.rtf,.odt,.txt" aria-label="Choose file and search online" aria-describedby="notice formats" id="paper" disabled>
+        <span class="symbol">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 30h22a3 3 0 0 0 3-3v-6M4 21v6a3 3 0 0 0 3 3M18 23V5m-8 8 8-8 8 8"/></svg>
+        </span>
+        <span class="pick" id="pick">Choose file &amp; search online</span>
+        <span class="formats" id="formats">PDF · DOCX · TXT · ODT · RTF &nbsp; / &nbsp; 26 MB</span>
+      </label>
+      <p class="tip" id="tip">PDF preserves page layout. For Word files, you can also download a copy with the original formatting.</p>
+      <div class="status" role="status" aria-live="polite">
+        <div id="message">Opening PakCheck AI…</div>
+        <progress id="progress" hidden></progress>
+      </div>
+      <div class="downloads">
+        <button id="sim" type="button" disabled>
+          <span class="filemark" aria-hidden="true"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3h10l5 5v15H5zM14 3v6h6M9 13h7M9 17h5"/></svg></span>
+          <span class="buttontext"><strong id="sim-title">Download similarity PDF</strong><small id="sim-caption">Matched sources and passages</small></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        </button>
+        <button id="ai" type="button" disabled>
+          <span class="filemark" aria-hidden="true"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v6m4-10v14m5-18v22m5-18v14m4-10v6"/></svg></span>
+          <span class="buttontext"><strong id="ai-title">Download AI PDF</strong><small id="ai-caption">English writing analysis</small></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        </button>
+      </div>
+      <div id="word-options" hidden>
+       <p>Word copies keep the original styles and images. Highlights appear only on matched or flagged passages.</p>
+       <div class="word-actions" id="word-actions"></div>
+      </div>
+      <p id="feedback" role="alert" hidden></p>
+    </section>
+    <p class="scope" id="scope">The PDF shows how many words online searches covered. Some sources may be unavailable. AI screening is experimental and limited to English.</p>
+    <noscript>Enable JavaScript to check documents on this device.</noscript>
+  </main>
+  <footer><nav aria-label="Downloads and credits"><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/download/v1.11.0/PakCheck_AI_Android_v1.11.0.apk">Download Android APK</a><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.11.0">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.11</footer>
+  <script type="module" src="./pakcheck-8470492bbe17.js"></script>
+</body>
+</html>
