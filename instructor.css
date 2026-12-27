@@ -131,4 +131,11 @@ main{padding:0 14px;margin:25px auto 20px}.lead{font-size:.92rem;max-width:345px
 #saved-rows{max-height:470px;overflow:auto}
 @media(max-width:580px){.scan-settings{gap:6px 12px}.continuation p{margin:6px 0 0}.continuation label{line-height:1.4}.saved{padding:18px 15px}.history-actions{width:100%}.history-actions button{font-size:.82rem;min-height:41px}.history-row{gap:4px}}
 
+.press-options{margin-bottom:1px}
+.press-options p{margin:6px 0 10px}
+.press-options[open]{margin-bottom:8px}
+.press-options textarea{font-size:1rem}
+.press-report .readout{font-size:.88rem;padding:0 2px}
+.providers div span{overflow-wrap:anywhere}
+
 footer a{color:#00684e;display:inline-block;padding:7px 2px;font-weight:600;text-underline-offset:3px}footer a:hover{color:#163451}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-bottom:5px}
