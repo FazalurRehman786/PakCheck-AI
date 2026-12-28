@@ -1,5 +1,5 @@
-const CACHE='pakcheck-pages-v1.17.0-'+'4e32790a6e73';
-const paths=["ai-model.json?v=1.17.0", "corpus.json", "docx-parser.bin", "eng.traineddata", "icon192.png?v=1.17.0", "icon512.png?v=1.17.0", "index.html", "instructor.css?v=1.17.0", "manifest.webmanifest?v=1.17.0", "pakcheck-2d5eb0d5c50d.js", "pdf-arabic.ttf", "pdf-latin.ttf", "pk-press.bin?v=1.17.0", "pkc21-pdf-worker.js", "pkc26-instructor-worker.js", "tesseract-core-lstm.wasm.js", "urd.traineddata", "urdu-pages.bin", "urdu-stories.bin", "urdu.ttf", "word-layout.js", "worker.min.js"];
+const CACHE='pakcheck-pages-v1.18.0-'+'a72e6b1df182';
+const paths=["ai-model.json?v=1.18.0", "corpus.json", "docx-parser.bin", "eng.traineddata", "icon192.png?v=1.18.0", "icon512.png?v=1.18.0", "index.html", "instructor.css?v=1.18.0", "manifest.webmanifest?v=1.18.0", "pakcheck-a7657512f524.js", "pdf-arabic.ttf", "pdf-latin.ttf", "pk-en.bin?v=1.18.0", "pk-press.bin?v=1.18.0", "pk-ur.bin?v=1.18.0", "pkc21-pdf-worker.js", "pkc28-instructor-worker.js", "tesseract-core-lstm.wasm.js", "urd.traineddata", "urdu-pages.bin", "urdu-stories.bin", "urdu.ttf", "word-layout.js", "worker.min.js"];
 const root=new URL(self.registration.scope);
 const approved=new Set(paths.map(p=>new URL(p,root).href));
 const first=paths.filter(p=>!/traineddata|tesseract-core|worker.min.js|word-layout|docx-parser|\.ttf/.test(p));
