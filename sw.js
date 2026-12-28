@@ -1,5 +1,5 @@
-const CACHE='pakcheck-pages-v1.16.0-'+'d635be6a3fb2';
-const paths=["ai-model.json?v=1.16.0", "corpus.json", "docx-parser.bin", "eng.traineddata", "icon192.png?v=1.16.0", "icon512.png?v=1.16.0", "index.html", "instructor.css?v=1.16.0", "manifest.webmanifest?v=1.16.0", "pakcheck-a4f60d6e1b47.js", "pdf-arabic.ttf", "pdf-latin.ttf", "pk-press.bin?v=1.16.0", "pkc21-pdf-worker.js", "pkc26-instructor-worker.js", "tesseract-core-lstm.wasm.js", "urd.traineddata", "urdu-pages.bin", "urdu-stories.bin", "urdu.ttf", "word-layout.js", "worker.min.js"];
+const CACHE='pakcheck-pages-v1.17.0-'+'94bbe68c1576';
+const paths=["ai-model.json?v=1.17.0", "corpus.json", "docx-parser.bin", "eng.traineddata", "icon192.png?v=1.17.0", "icon512.png?v=1.17.0", "index.html", "instructor.css?v=1.17.0", "manifest.webmanifest?v=1.17.0", "pakcheck-ed03b289c606.js", "pdf-arabic.ttf", "pdf-latin.ttf", "pk-press.bin?v=1.17.0", "pkc21-pdf-worker.js", "pkc26-instructor-worker.js", "tesseract-core-lstm.wasm.js", "urd.traineddata", "urdu-pages.bin", "urdu-stories.bin", "urdu.ttf", "word-layout.js", "worker.min.js"];
 const root=new URL(self.registration.scope);
 const approved=new Set(paths.map(p=>new URL(p,root).href));
 const first=paths.filter(p=>!/traineddata|tesseract-core|worker.min.js|word-layout|docx-parser|\.ttf/.test(p));

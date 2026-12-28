@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#0d211c">
   <meta name="description" content="Check English and Urdu documents for matching passages. Download separate similarity and English AI writing reports.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site https://api.crossref.org https://api.datacite.org https://api.openalex.org https://doaj.org https://api.semanticscholar.org https://export.arxiv.org https://www.ebi.ac.uk https://eutils.ncbi.nlm.nih.gov https://api.plos.org https://en.wikipedia.org https://ur.wikipedia.org https://mastodon.social https://public.api.bsky.app https://api.stackexchange.com https://mastodon.online https://hn.algolia.com https://lemmy.world https://techcrunch.com https://www.popsci.com https://www.sciencealert.com https://www.carbonbrief.org https://earth.org https://www.sciencenews.org https://scienceblog.com https://grist.org https://www.factcheck.org https://api.mwmbl.org https://api.archives-ouvertes.fr https://api.ies.ed.gov https://zenodo.org https://archive.org https://globalvoices.org https://ur.globalvoices.org https://wenews.pk https://dailyausaf.com https://www.urduchannel.in https://urdu.siasat.com https://www.humsub.com.pk https://urdu.app.com.pk https://urdu.pamirtimes.net https://dailyintekhab.pk https://urdu.voiceofsindh.com.pk https://www.baseeratonline.com https://ibcurdu.com https://humgaam.net https://www.mukaalma.com https://www.jasarat.com https://dailyswail.com https://www.tajziat.com https://www.aikrozan.com https://www.urdunews.com.pk https://dailyqudrat.pk https://ur.shafaqna.com https://ar.wikipedia.org https://hi.wikipedia.org https://bn.wikipedia.org https://ru.wikipedia.org https://de.wikipedia.org https://fr.wikipedia.org https://es.wikipedia.org https://pt.wikipedia.org https://tr.wikipedia.org https://it.wikipedia.org; object-src 'none'; base-uri 'none'; form-action 'self'">
-  <link rel="icon" href="./icon192.png?v=1.16.0">
-  <link rel="apple-touch-icon" href="./icon192.png?v=1.16.0">
-  <link rel="manifest" href="./manifest.webmanifest?v=1.16.0">
-  <link rel="stylesheet" href="./instructor.css?v=1.16.0">
+  <link rel="icon" href="./icon192.png?v=1.17.0">
+  <link rel="apple-touch-icon" href="./icon192.png?v=1.17.0">
+  <link rel="manifest" href="./manifest.webmanifest?v=1.17.0">
+  <link rel="stylesheet" href="./instructor.css?v=1.17.0">
   <link rel="canonical" href="https://fazalurrehman786.github.io/PakCheck-AI/">
   <title>PakCheck AI · Instructor reports</title>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand"><img src="./icon192.png?v=1.16.0" width="44" height="44" alt=""><span>PakCheck <em>AI</em></span></div>
+      <div class="brand"><img src="./icon192.png?v=1.17.0" width="44" height="44" alt=""><span>PakCheck <em>AI</em></span></div>
       <div class="tagline">Academic Integrity. Authentic Research.</div>
     </div>
   </header>
@@ -39,13 +39,22 @@
       </div>
       <div class="continuation" id="discovery-choice" hidden>
         <label><input id="discovery" type="checkbox" autocomplete="off" aria-describedby="discovery-note">Search with OpenAI first</label>
-        <p id="discovery-note">For this check, share up to three short excerpts with OpenAI for multilingual web search. These can identify your writing. Search providers may receive queries. Use only with permission. PakCheck verifies available sources and continues with standard search if OpenAI fails.</p>
+        <p id="discovery-note">Share short passages with OpenAI and search providers to find sources in their original language. Each call can include three passages. These may identify your writing. Only use text you have permission to share.</p>
+        <div id="search-depth" hidden>
+          <label for="discovery-budget">Search depth</label>
+          <select id="discovery-budget" autocomplete="off" aria-describedby="budget-note">
+            <option value="1">Quick · 1 call</option>
+            <option value="6" selected>Balanced · up to 6 calls</option>
+            <option value="100">All passages · up to 100 calls</option>
+          </select>
+          <p id="budget-note"></p>
+        </div>
       </div>
       <div class="continuation">
         <label><input id="keep-going" type="checkbox" aria-describedby="cloud-explain">Keep article searches running when I leave</label>
         <p id="cloud-explain">PakCheck can search for up to 30 seconds after you leave. It receives up to six groups of overlapping phrases that could reveal your writing. Encrypted results expire after 24 hours. Wait for confirmation, then return in this browser to finish.</p>
       </div>
-      <p class="method-note" id="method-note" role="status">Standard similarity search</p>
+      <p class="method-note" id="method-note" role="status">Checking OpenAI availability… Standard search is ready.</p>
       <details class="extra press-options" id="press-options">
         <summary>Newspapers, madrasas and Urdu publications</summary>
         <p>Automatic searches include Dawn, The Express Tribune, Jang, Banuri Town and Darul Uloom Deoband. PakCheck uses public listings, selected archives and article fingerprints. An indexed match verifies at least ten consecutive words from a previously retrieved page when the live article is unavailable.</p>
@@ -105,7 +114,7 @@
     <p class="scope" id="scope">Article matches require retrieved body text. Abstracts and search snippets alone never count. Some sources may be unavailable. AI screening is experimental and limited to English.</p>
     <noscript>Enable JavaScript to check documents on this device.</noscript>
   </main>
-  <footer><nav aria-label="Downloads and credits"><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/download/v1.11.0/PakCheck_AI_Android_v1.11.0.apk">Download Android APK</a><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.16</footer>
-  <script type="module" src="./pakcheck-a4f60d6e1b47.js"></script>
+  <footer><nav aria-label="Downloads and credits"><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/download/v1.11.0/PakCheck_AI_Android_v1.11.0.apk">Download Android APK</a><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.17</footer>
+  <script type="module" src="./pakcheck-ed03b289c606.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ PakCheck AI compares English and Urdu documents with available sources. Download
 
 [Open the website](https://fazalurrehman786.github.io/PakCheck-AI/) · [Second website](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/) · [Android downloads](https://github.com/FazalurRehman786/PakCheck-AI/releases)
 
-## Website 1.16
+## Website 1.17
 
 Choose one paper to begin searching. You do not need to supply a reference abstract, title or DOI. Open a numbered source on the results page to read the two passages side by side. Select **Download similarity PDF** for the full report with the highlighted submission, linked sources and search coverage.
 
@@ -17,13 +17,21 @@ Choose one paper to begin searching. You do not need to supply a reference abstr
 
 ## Optional OpenAI source search
 
-Use the website for this update. When the owner has connected an OpenAI key, **Search with OpenAI first** appears above the upload control. It applies to one file. Choosing it authorizes PakCheck to send up to three short excerpts to OpenAI and allows queries to reach search providers. The file itself stays on the device for this step. Excerpts can reveal confidential information. Use only writing you are authorized to share. Standard online searches have their own disclosure on the upload screen.
+Choose **Search with OpenAI first** before selecting a file. This opt-in lasts for one check. OpenAI receives up to three short passages per request, and search providers may receive queries. Together those passages can reveal most or all of a document. Only use writing you have permission to share.
 
-The application samples writing across the file after the selected bibliography exclusion and basic identifier filtering. It looks for candidate URLs using one multilingual web search and continues with the standard comparison engine. A supported article URL can trigger a publication lookup, a DOI or PubMed Central identifier check, or retrieval from a supported Wikimedia project. You can review other returned links separately. Link titles, generated prose and translations do not contribute words to the score.
+| Search depth | Maximum requests per check | Maximum distinct passages |
+| --- | ---: | ---: |
+| Quick | 1 | 3 |
+| Balanced (default) | 6 | 18 |
+| All passages | 100 | 300 |
 
-The existing engine still runs if the key is absent or rejected, an API request times out, quota runs out or no usable source is found. The report lists the search method. The shared maximum is 20 OpenAI attempts per day, resetting at midnight in Pakistan. Standard online checks remain subject to connectivity and publisher access.
+Both websites share 100 attempts per day. The allowance resets at midnight in Pakistan. To check every eligible passage that fits the remaining allowance, choose **All passages**. The app stops issuing new requests on a quota or key error. Standard search continues. Reopening an interrupted scan cannot silently repeat paid searches. Changing the option requires choosing the file again.
 
-Text segmentation also handles several scripts that do not normally put spaces between words when the browser supports Unicode word segmentation. No claim of comprehensive coverage, translation detection or equal accuracy across languages is made. The separate experimental English AI-writing screen is unchanged.
+PakCheck removes selected bibliographies and filters obvious identifiers. It splits writing by script, keeps the original spelling, includes the end of paragraphs and removes duplicate queries. Each passage has at most 12 space-separated words, or a short run of characters for languages such as Chinese and Thai. Where the budget is smaller than the document, the app distributes requests across scripts and sections. Some short or protected spans are omitted.
+
+The model is asked to search for each passage separately, including Urdu, English and other languages in their original scripts. The app runs up to two requests at a time alongside standard comparisons. The on-screen and PDF coverage figures count passages included in completed requests. They cannot establish which phrases a search engine actually queried or that it indexed every relevant website.
+
+Only text that PakCheck independently compares can contribute to similarity. The results page lists candidate URLs separately. The app can check supported publisher pages, DOI and PubMed Central identifiers and supported Wikimedia articles. Other links require manual review. Retrieval and display limits apply. The English AI-writing screen is separate and unchanged.
 
 ## Newspapers, madrasas and Urdu publications
 
@@ -38,7 +46,7 @@ The web release supports direct article links from 51 publishers, including the 
 
 The 28 December 2026 index contains fingerprints of 1,019 public pages including 93 from Banuri and 57 from Jang. The browser uses the index and available publisher listings to rank articles. Ten sites support additional subject lookups from a predefined list. Public URLs and a matching subject, when available, go to the search service. Journal checks and other web providers can receive actual phrases as explained on the upload page.
 
-The publisher pass has a time budget and attempts at most 36 candidate article bodies per check. It compares retrieved text and reports unavailable pages, partial coverage and listings separately. Names, titles, links and fingerprint hits alone contribute zero matching words. Access restrictions, missing archive pages, changes to sites and slow responses can reduce coverage. The directory does not represent every madrasa, website, tradition, back issue or social post. Saved reports keep their original results. Upload a file again for a fresh search.
+The publisher pass has a time budget and attempts up to 36 regular article lookups and up to 12 additional supported articles from OpenAI links per check. It compares retrieved text and reports unavailable pages, partial coverage and listings separately. Names, titles, links and fingerprint hits alone contribute zero matching words. Access restrictions, missing archive pages, changes to sites and slow responses can reduce coverage. The directory does not represent every madrasa, website, tradition, back issue or social post. Saved reports keep their original results. Upload a file again for a fresh search.
 
 ### Live access and indexed matches
 
@@ -78,7 +86,7 @@ Choose **Exclude bibliography** before selecting a paper to leave recognized ref
 - Similarity highlights matching wording. Review each passage and its citation before drawing conclusions. Coverage depends on reachable public services and local collections. The report lists the services that responded.
 - English AI screening is experimental. It requires at least 300 eligible words. Both missed detections and false alarms occur. A flagged share describes screened passages and cannot prove authorship. Urdu AI scores are withheld.
 - To compare a specific public Facebook post, supply its address and text in the optional comparison panel. The app identifies pasted material separately and cannot independently authenticate it.
-- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). The [editable web and search service source](https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.16.0) is in the named ZIP under Assets.
+- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). The [editable web and search service source](https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.17.0) is in the named ZIP under Assets.
 
 Powered by Fazal ur Rehman  
 © 2026 Fazal ur Rehman

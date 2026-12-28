@@ -102,7 +102,7 @@ main{padding:0 14px;margin:25px auto 20px}.lead{font-size:.92rem;max-width:345px
 .scan-settings{flex-wrap:wrap;justify-content:space-between;margin:15px 0 12px;border-top:1px solid #e4ece9;padding-top:14px}
 .scan-settings label,.continuation label{font-size:.88rem;color:#183553;font-weight:650;min-height:34px}
 .scan-settings .bibliography{margin:0;padding:0}
-.scan-settings select{padding:7px 8px;border:1px solid #cbdcd8;border-radius:7px;background:white;color:#143951;font:inherit;font-weight:500}
+.scan-settings select,#discovery-budget{padding:7px 8px;border:1px solid #cbdcd8;border-radius:7px;background:white;color:#143951;font:inherit;font-weight:500}
 .continuation{padding:11px 14px 14px;border:1px solid #d9e8e4;border-radius:11px;background:#f8fbfa}
 .continuation input,.scan-settings input{accent-color:#00684e;width:18px;height:18px;flex-shrink:0;margin:0;cursor:pointer}
 .continuation p,.shelf-note,.history-row small,.empty-history{font-size:.82rem;line-height:1.5;color:#526778}
@@ -149,5 +149,12 @@ main{padding:0 14px;margin:25px auto 20px}.lead{font-size:.92rem;max-width:345px
 .source-leads{margin:12px 0;line-height:1.45}
 .source-leads summary{cursor:pointer;color:#00684e;font-weight:650}
 .source-leads a{display:block;margin:9px 0;overflow-wrap:anywhere;line-height:1.5;color:#075b99}
+
+#search-depth{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 12px;margin:12px 0 0 27px;padding-top:12px;border-top:1px solid #cee5dd}
+#search-depth label{font-size:.83rem}
+#discovery-budget{width:100%;min-width:0;max-width:330px;min-height:42px;font-size:.88rem;cursor:pointer}
+#discovery-budget:focus-visible{outline:3px solid #76c4ab;outline-offset:2px}
+#budget-note{grid-column:1/-1;margin:0;color:#245947}
+@media(max-width:530px){#search-depth{grid-template-columns:minmax(0,1fr);gap:5px;margin-left:0}#search-depth label{min-height:auto}#discovery-budget{max-width:none}}
 
 footer a{color:#00684e;display:inline-block;padding:7px 2px;font-weight:600;text-underline-offset:3px}footer a:hover{color:#163451}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-bottom:5px}
