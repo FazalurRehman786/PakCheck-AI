@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d211c">
+  <meta name="description" content="PakCheck AI academic integrity workspace. Compare sources, screen English text and verify references.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site https://api.crossref.org https://api.datacite.org https://api.openalex.org https://doaj.org https://api.semanticscholar.org https://export.arxiv.org https://www.ebi.ac.uk https://eutils.ncbi.nlm.nih.gov https://api.plos.org https://en.wikipedia.org https://ur.wikipedia.org https://mastodon.social https://public.api.bsky.app https://api.stackexchange.com https://mastodon.online https://hn.algolia.com https://lemmy.world https://techcrunch.com https://www.popsci.com https://www.sciencealert.com https://www.carbonbrief.org https://earth.org https://www.sciencenews.org https://scienceblog.com https://grist.org https://www.factcheck.org https://api.mwmbl.org https://api.archives-ouvertes.fr https://api.ies.ed.gov https://zenodo.org https://archive.org https://globalvoices.org https://ur.globalvoices.org https://wenews.pk https://dailyausaf.com https://www.urduchannel.in https://urdu.siasat.com https://www.humsub.com.pk https://urdu.app.com.pk https://urdu.pamirtimes.net https://dailyintekhab.pk https://urdu.voiceofsindh.com.pk https://www.baseeratonline.com https://ibcurdu.com https://humgaam.net https://www.mukaalma.com https://www.jasarat.com https://dailyswail.com https://www.tajziat.com https://www.aikrozan.com https://www.urdunews.com.pk https://dailyqudrat.pk https://ur.shafaqna.com https://ar.wikipedia.org https://hi.wikipedia.org https://bn.wikipedia.org https://ru.wikipedia.org https://de.wikipedia.org https://fr.wikipedia.org https://es.wikipedia.org https://pt.wikipedia.org https://tr.wikipedia.org https://it.wikipedia.org; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" href="./assets/icon192.png?v=1.18.0">
+  <link rel="apple-touch-icon" href="./assets/icon192.png?v=1.18.0">
+  <link rel="manifest" href="./manifest.webmanifest?v=1.18.0">
+  <link rel="stylesheet" href="./instructor.css?v=1.18.0">
+  <title>PakCheck AI · Instructor reports</title>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand"><img src="./assets/icon192.png?v=1.18.0" width="44" height="44" alt=""><span>PakCheck <em>AI</em></span></div>
+      <div class="page-kind">Instructor workspace</div>
+      <nav class="links"><a href="#saved"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h6M12 7v6l4 2"/></svg>Saved checks</a><button type="button" id="new-file" hidden>＋ New check</button></nav>
+    </div>
+  </header>
+  <main>
+    <div id="setup">
+      <section class="intro">
+        <h1>Check a document</h1>
+        <p class="lead" id="lead">Find matching passages and review your sources in English or Urdu.</p>
+      </section>
+      <section class="paper intake">
+      <div class="intake-left">
+      <label class="drop" id="drop" for="paper">
+        <input type="file" accept=".pdf,.docx,.rtf,.odt,.txt" aria-label="Choose file and search online" aria-describedby="notice formats" id="paper" disabled>
+        <span class="symbol">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 30h22a3 3 0 0 0 3-3v-6M4 21v6a3 3 0 0 0 3 3M18 23V5m-8 8 8-8 8 8"/></svg>
+        </span>
+        <span class="drop-title">Drop your document here</span><span class="pick" id="pick">Choose file &amp; search</span>
+        <span class="formats" id="formats">PDF · DOCX · TXT · ODT · RTF &nbsp; / &nbsp; 26 MB</span>
+      </label>
+
+       <p class="notice" id="notice">Choosing a file starts online searches. Overlapping phrases can reveal your writing to public search services including NCBI, Europe PMC and PLOS. Only check text you may share.</p>
+      </div>
+      <aside class="settings"><h2>Check settings</h2>
+      <div class="scan-settings">
+        <label class="bibliography"><input type="checkbox" id="exclude-bibliography"> Exclude bibliography</label>
+        <label for="retention">Save on this device
+          <select id="retention" aria-label="Save on this device">
+            <option value="1">24 hours</option><option value="7" selected>7 days</option>
+            <option value="30">30 days</option><option value="0">Off</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="continuation">
+        <label><input id="keep-going" type="checkbox" autocomplete="off" aria-describedby="cloud-explain">Continue when I leave</label>
+        <p id="cloud-explain">Send up to 18 groups of phrases to PakCheck for up to 30 seconds of background searches. Results expire in 24 hours. Return in this browser to finish.</p>
+      </div>
+      <details class="extra press-options" id="press-options">
+        <summary>Publishers and article links</summary>
+        <p>Automatic searches include Dawn, The Express Tribune, Jang, Banuri Town and Darul Uloom Deoband. PakCheck uses public listings, selected archives and article fingerprints. An indexed match verifies at least ten consecutive words from a previously retrieved page when the live article is unavailable.</p>
+        <label for="press-links">Specific article links (optional)</label>
+        <textarea id="press-links" maxlength="14000" rows="2" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://www.banuri.edu.pk/readquestion/…"></textarea>
+        <p>For older pages, paste up to ten direct article links, one per line. The two local journal indexes cover selected papers only. The report shows which sources were checked.</p>
+        <details class="source-directory"><summary id="provider-count">Supported publishers</summary><div id="publisher-list"></div></details>
+      </details>
+      <details class="extra" id="external">
+        <summary>Compare a post or website</summary>
+        <p>Optional. Paste a public link and its text before choosing your file. PakCheck compares the text on this device. It cannot search all of Facebook or verify a pasted post.</p>
+        <label for="post-link">Public link</label>
+        <input id="post-link" maxlength="1900" type="url" placeholder="https://…" autocomplete="off">
+        <label for="post-text">Source text</label>
+        <textarea id="post-text" rows="4" dir="auto" maxlength="160000" autocomplete="off" spellcheck="false" placeholder="Paste at least eight words"></textarea>
+      </details>
+
+      </aside>
+      </section>
+      <p class="tip" id="tip">Saved searches resume when you reopen this site in the same browser. Downloads keep the original PDF layout or Word styles.</p>
+    </div>
+    <section id="work" hidden aria-label="Document review">
+     <div class="file-head"><div class="doc-symbol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg></div><div><h1 id="file-name" dir="auto"></h1><p id="file-meta"></p></div></div>
+    </section>
+    <div id="activity">
+      <div class="status" role="status" aria-live="polite">
+        <div id="message">Opening PakCheck AI…</div>
+        <progress id="progress" hidden></progress>
+      </div>
+      <p hidden id="retained" role="status"></p>
+      <p hidden id="remote-state" role="status"></p>
+
+      <p id="feedback" role="alert" hidden></p>
+    </div>
+    <section id="desk" hidden>
+     <section class="reading" aria-label="Submitted document">
+      <div class="tool-strip">
+       <div><button id="back-pg" type="button" aria-label="Previous page">‹</button><label><span id="page-kind">Page</span> <input id="page-number" type="number" min="1" value="1" aria-label="Go to page"></label><span id="page-total"></span><button id="next-pg" type="button" aria-label="Next page">›</button></div>
+       <div><button type="button" id="shrink" aria-label="Zoom out">−</button><button type="button" id="fit" title="Fit to width">100%</button><button type="button" id="grow" aria-label="Zoom in">+</button></div>
+       <button type="button" id="switch-view" hidden>Text view</button>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="Page contents"><div id="sheet"></div></div>
+     </section>
+     <aside class="side">
+      <div class="metric"><div class="meter"><strong id="score">—</strong></div><div><h2 id="score-label">Similarity</h2><p id="score-note">Searching for sources…</p></div></div>
+      <div class="src-title"><h3>Match overview</h3><b id="match-total">0</b></div>
+      <div id="matches"></div>
+      <p class="match-hint">Similarity measures matching text. Review the quotations and citations before drawing conclusions.</p>
+      <div class="downloads">
+        <button id="sim" type="button" disabled>
+          <span class="filemark" aria-hidden="true"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3h10l5 5v15H5zM14 3v6h6M9 13h7M9 17h5"/></svg></span>
+          <span class="buttontext"><strong id="sim-title">Download similarity PDF</strong><small id="sim-caption">Matched sources and passages</small></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        </button>
+        <button id="ai" type="button" disabled>
+          <span class="filemark" aria-hidden="true"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v6m4-10v14m5-18v22m5-18v14m4-10v6"/></svg></span>
+          <span class="buttontext"><strong id="ai-title">Download AI PDF</strong><small id="ai-caption">English writing analysis</small></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        </button>
+      </div>
+      <div id="word-options" hidden>
+       <p>Word copies keep the original styles and images. Highlights appear only on matched or flagged passages.</p>
+       <div class="word-actions" id="word-actions"></div>
+      </div>
+
+     </aside>
+    </section>
+    <section id="review" hidden aria-label="Similarity results"></section>
+    <section class="paper saved" id="saved" aria-label="Saved checks">
+      <div class="shelf-title"><h2>Saved checks</h2><span id="saved-number">0</span></div>
+      <p class="shelf-note">Saved files and reports are encrypted in this browser. Anyone using this profile can open them. Clearing browser storage removes your saved checks.</p>
+      <div id="saved-rows"></div>
+      <p id="store-error" role="status" hidden></p>
+    </section>
+
+    <p class="scope" id="scope">Article matches require original text or verified word sequences. Abstracts and search snippets alone never count. Some sources may be unavailable. AI screening is experimental and limited to English.</p>
+    <noscript>Enable JavaScript to check documents on this device.</noscript>
+  </main>
+  <footer>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.18</footer>
+  <script type="module" src="./instructor.mjs?v=1.18.0"></script>
+</body>
+</html>

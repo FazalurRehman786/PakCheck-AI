@@ -1,0 +1,13 @@
+{
+  "name": "pakcheck-background",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test-api.mjs && node scripts/test-press.mjs",
+    "build": "esbuild worker/index.js --format=esm --platform=browser --target=es2022 --bundle --minify --legal-comments=inline --outfile=dist/index.js"
+  },
+  "dependencies": {
+    "linkedom": "0.18.12",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,197 @@
+# Global Voices Urdu
+
+The Urdu excerpts were adapted as plain text under [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/). Images, media and block quotations have been removed. Each link goes to the published article. Names follow the published credits.
+
+- [پاکستان: ملک بھر میں انٹرنیٹ کی بندش, ایک ڈیجیٹل بحران منتظر](https://ur.globalvoices.org/2023/05/20/2425/) · Qurratulain Zaman, Ramna Saeed, Rai Azlan · 2023
+- [پاکستان ایک نازک موڑ پر: عمران خان کی گرفتاری کے بعد احتجاج جاری](https://ur.globalvoices.org/2023/05/11/2416/) · Anas Saleem, Ramna Saeed, Rai Azlan · 2023
+- [‎آسٹریلیا کی آگ سے دھواں جنوبی امریکہ تک جا پہنچا](https://ur.globalvoices.org/2020/01/17/2376/) · Melissa Vida, Anas Saleem · 2020
+- [بریانی کہانیاں: کیا بریانی پاکستان کی قومی ڈش ہے؟](https://ur.globalvoices.org/2019/06/28/2344/) · Annie Zaman, Anas Saleem · 2019
+- [ڈیجیٹل جرنلسٹ لوئس کارلوس وینیزویلا میں گمشدہ ہیں](https://ur.globalvoices.org/2019/03/13/2328/) · Ellery Roberts Biddle, Anas Saleem, Qurratulain Zaman · 2019
+- [خواتین تنظیم کار کشمیر میں رکاوٹیں توڑتے ہوئے](https://ur.globalvoices.org/2018/12/15/2312/) · GV South Asia, Anas Saleem · 2018
+- [نیپال کے کامی ریتا نے ریکارڈ کے مطابق 22 بار ماؤنٹ ایورسٹ کو سر کیا](https://ur.globalvoices.org/2018/06/07/2270/) · Sanjib Chaudhary, Anas Saleem · 2018
+- [بھارتی پروفیسر کس طرح پلاسٹک آلودگی کو ہائی ویز میں بدل رہا ہے](https://ur.globalvoices.org/2018/04/30/2264/) · Ensia, Anas Saleem · 2018
+- [پشتون لانگ مارچ کا سالوں کی نسلی ہدف بندی کے بعد انصاف کا مطالبہ](https://ur.globalvoices.org/2018/04/25/2257/) · Anas Saleem, Annam Lodhi, Anushe Noor Faheem · 2018
+- [مرویہ ملک، پاکستان کی پہلی خواجہ سرا نیوز کاسٹر، اپنی کمیونٹی کی طرف سماجی نقطہ نظر تبدیل کرنا چاہتی ہیں](https://ur.globalvoices.org/2018/04/07/2251/) · Anas Saleem · 2018
+- [‎سری لنکا کا مسلمانوں کے خلاف تشدد کے بعد ایمرجنسی کا اعلان](https://ur.globalvoices.org/2018/03/12/2243/) · Rezwan, Anas Saleem · 2018
+- [“کیا دوسروں کو معلوم ہے کہ ہم موجود ہے؟”: شام کے محاصرہ شدہ علاقے مشرقی غوطہّ سے ایک نرس کی گواہی](https://ur.globalvoices.org/2018/02/21/2231/) · Act For Ghouta, Anas Saleem · 2018
+- [پاکستانیوں کا #زینب کے لۓ انصاف کا مطالبہ، قصور میں 7سالہ بچی کا عصمت دری کے بعد قتل۔](https://ur.globalvoices.org/2018/01/20/2219/) · Sana Jamal, Anas Saleem, Anushe Noor Faheem · 2018
+- [اٹلی میں غلط شناخت پر غیر منظم طور پر گرفتار ایریٹرین آدمی کو آزاد کرنے کی درخواست](https://ur.globalvoices.org/2017/12/16/2209/) · Bah Abdoulaye, Annalisa Merelli, Anas Saleem · 2017
+- [جمہوریت کی ہار: کس طرح دائیں بازو کی تنظیموں نے بالی وڈ تماشہ کیا](https://ur.globalvoices.org/2017/12/06/2177/) · Vishal Manve, Devika Sakhadeo, Anushe Noor Faheem · 2017
+- [کوئٹہ میں خواتین نے رستوران چلا کے تمام سماجی روکاوٹوں کو توڑ دیا](https://ur.globalvoices.org/2017/12/06/2173/) · Maisam Iltaf, Anushe Noor Faheem · 2017
+- [نیپال میں، ہر کتے کا دن ہے _ اور اس دن کو ککور تہرار کہا جاتا ہے](https://ur.globalvoices.org/2017/10/20/2160/) · Rezwan, Anas Saleem · 2017
+- [گوری لنکیش, صحافی جو کہ بھارت کے حقوق ونگ کے لیے اہم تھیں، کو گھر کے باہر گولی مار کے قتل کر دیا گیا](https://ur.globalvoices.org/2017/09/22/2146/) · Vishal Manve, Anas Saleem · 2017
+- [ڈیوٹیٹ کون ہے؟ انٹو دا ڈیپ پوڈکاسٹ](https://ur.globalvoices.org/2017/09/20/2133/) · Sahar Habib Ghazi, L. Finch, Anas Saleem · 2017
+- [جی وی چہرہ: امریکی انتخابات سے چھ دن پہلے ہم کیسا محسوس کر رہے ہیں](https://ur.globalvoices.org/2017/09/20/2130/) · Nevin Thompson, Sahar Habib Ghazi, Anas Saleem · 2017
+- [جی وی چہرہ: ٹرمپ جیت گیا، اب کیا؟](https://ur.globalvoices.org/2017/09/20/2127/) · Sahar Habib Ghazi, Anas Saleem · 2017
+- [پاکستان: گو گرین مومینٹ](https://ur.globalvoices.org/2017/09/20/2124/) · Faisal Kapadia, Anas Saleem · 2017
+- [محض یہ ایک چھوٹی سی دنیا ہے: انٹو دا ڈیپ پوڈکاسٹ](https://ur.globalvoices.org/2017/09/20/2121/) · L. Finch, Sahar Habib Ghazi, Anas Saleem · 2017
+- [وینزویلا کے باہر: انٹو دا ڈیپ پوڈکاسٹ](https://ur.globalvoices.org/2017/09/20/2117/) · Sahar Habib Ghazi, L. Finch, Anas Saleem · 2017
+- [جسم مرتے ہیں، ملک نہیں: آپ سن رہے ہیں؟ پوڈکاسٹ](https://ur.globalvoices.org/2017/09/20/2114/) · L. Finch, Sahar Habib Ghazi, Kat Batuigas, Anas Saleem · 2017
+- [یہ ایک ربڑ ہے ! یہ ایک پیزا ہے ! نہیں، یہ ایران کا اولمپک یونیفارم ہے](https://ur.globalvoices.org/2017/09/20/2111/) · Tori Egherman, Anas Saleem · 2017
+- [دنیا بھر میں وینڈنگ مشینیں جو جاپانی لوگوں کو حیرت انگیز لگیں](https://ur.globalvoices.org/2017/09/19/2107/) · Nevin Thompson, Anas Saleem · 2017
+- [نیپال کے نوموٹھ گائے کی آبادی، دنیا کے سب سے چھوٹے جانوروں کی نسلوں میں سے ایک، ختم ہو رہی ہے](https://ur.globalvoices.org/2017/09/19/2100/) · Sanjib Chaudhary, Anas Saleem · 2017
+- [ملائیشیا میں ایک ویڈیو اشتہار سیاه رنگی لوگوں کی خوبصورتی کے خلاف هے: نسل پرستی پر غم و غصہ](https://ur.globalvoices.org/2017/06/11/2069/) · Mong Palatino, Mohammed Khalid · 2017
+- [کیوٹو میں موسم خزاں ہے، یعنی Leaf-peeping ‘پتا نمائی’ کا وقت ہوا چاہتا ہے](https://ur.globalvoices.org/2016/11/29/2053/) · Nevin Thompson, عمیر لطیف ملک · 2016
+- [مشرقِ وسطی کا تنازعہ سنیوں اور شیعوں کے درمیان نہیں ہے اور نہ ہی یہ صدیوں پرانا ہے](https://ur.globalvoices.org/2016/11/27/2049/) · Amira Al Hussaini, Rai Azlan · 2016
+- [ویتنامی محبت سے بھرپور ایک عالمی چٹننی – سریراچا](https://ur.globalvoices.org/2016/11/26/2045/) · Loa, Rai Azlan · 2016
+- [کوٹاٹسو یا کرسی؟ یہ گرمی کا طریقہ جاپانی یا ایرانی ہے؟](https://ur.globalvoices.org/2016/11/22/2036/) · Mahsa Alimardani, Rai Azlan · 2016
+- [جدید افغانستان کی 32 تصاویر](https://ur.globalvoices.org/2016/11/21/2039/) · Aaquib Khan, Rai Azlan · 2016
+- [یہ کلاسک یوکرائنی کارٹون والدین کو بچوں سے انسانی سمگلنگ کے بارے میں بات کرنے میں مدد کر سکتے ہیں](https://ur.globalvoices.org/2016/07/27/2022/) · Filip Stojanovski, Rai Azlan · 2016
+- [سرد جنگ کے دور کے ہنگیرین کارٹون کی دلچسپ دنیا](https://ur.globalvoices.org/2016/07/25/2019/) · Filip Stojanovski, Rai Azlan · 2016
+- [بچوں کا ایک گیت اور آسٹریلیا کی مقامی زبان میں اس کے تراجم](https://ur.globalvoices.org/2016/07/22/2016/) · Eduardo Avila, Rai Azlan · 2016
+- [آئت اللہ خمینی تو 27 سال پہلے انتقال کر چکے، لیکن ٹرمپٹ کے مشیر کا تقاضا یہ کہ وہ نائیس حملہ کی مذمت کریں۔](https://ur.globalvoices.org/2016/07/21/2010/) · Mahsa Alimardani, Rai Azlan · 2016
+- [تاجکستان میں سبزی خوری بدی کے مترادف](https://ur.globalvoices.org/2016/07/20/2004/) · Iskandar, Rai Azlan · 2016
+- [گلوبل وائسز پر اس ہفتہ: آزادی نہ کہ قبضہ](https://ur.globalvoices.org/2016/07/19/2007/) · Sahar Habib Ghazi, L. Finch, Rai Azlan · 2016
+- [یونان میں پھنسے شامی پناہ گزینوں کو رمضان میں اپنا گھر کہیں ذیادہ یاد آتا ہے](https://ur.globalvoices.org/2016/06/27/1993/) · PRI/PRX's The World, Rai Azlan · 2016
+- [سری لنکا میں رمضان المبارک آپ کے تصور سے بھی آگے](https://ur.globalvoices.org/2016/06/26/1989/) · GroundViews, Rai Azlan · 2016
+- [مقبول پاکستانی قوال امجد صابری کا دن دہاڑے قتل](https://ur.globalvoices.org/2016/06/24/1998/) · Faisal Kapadia, Rai Azlan · 2016
+- [گزشتہ 100 سالوں کے دوران جاپان میں تبدیل ہوتے ہوئے خوبصورتی کے رجھانات](https://ur.globalvoices.org/2016/06/22/1982/) · Nevin Thompson, Rai Azlan · 2016
+- [نیویارک پبلک لائبریری کی بدولت برصغیر کی بیتے دنوں کی یادیں اب صرف ایک کلک کی دوری پر](https://ur.globalvoices.org/2016/06/21/1977/) · Rezwan, Rai Azlan · 2016
+- [بنگلا دیش کی پانی پر تیرتی امرودوں کی منڈی کا تصویری سفر](https://ur.globalvoices.org/2016/05/06/1960/) · Rezwan, Rai Azlan · 2016
+- [ایرانی کارٹونسٹ ہادی حیدری جیل سے رہا](https://ur.globalvoices.org/2016/04/27/1955/) · Tori Egherman, Qurratulain Zaman · 2016
+- [ایسٹر اتوار کو تباہ کن پارک بم دھماکے کے بعد خون کے عطیہ دہندگان کی لاہور کے اسپتالوں کے باہر بھیڑ](https://ur.globalvoices.org/2016/03/28/1940/) · Sana Saleem, Sahar Habib Ghazi, Rai Azlan · 2016
+- [دیوارمہربانی: ایک ایسی دیوار جو لوگوں کو متحد کر رہی ہے تقسیم نہیں](https://ur.globalvoices.org/2016/02/14/1929/) · Sheema Khan, Sana Saleem, Rai Azlan · 2016
+- [میں پیرس کی سڑکوں سے بیروت کی سڑکوں کی طرح واقف ہوں](https://ur.globalvoices.org/2015/11/15/1915/) · Elia J. Ayoub, Qurratulain Zaman · 2015
+- [کھلا خط : فیس بک کو اپنی کھوکھلی “حقیقی نام” کی پالیسی کو تبدیل کرنا ہوگا](https://ur.globalvoices.org/2015/10/09/1891/) · Advox, GV تنظیم وکالتی · 2015
+- [کڑے یونیورسٹی ہوسٹل اصولوں سے تنگ بھارتی خواتین کو ملی PinjraTod# (پنجرہ توڑ) سے آواز](https://ur.globalvoices.org/2015/09/30/1866/) · Sakshi Rai, Waqas Naeem · 2015
+- [بنگلادیشی گارمنٹ مزدوروں کی اکثریت عورتیں اور یونین رہنما مرد ۔۔۔ لیکن صرف اب تک](https://ur.globalvoices.org/2015/09/30/1839/) · PRI/PRX's The World, Waqas Naeem · 2015
+- [کینیڈا کے شہرٹورنٹو میں”حلال” انٹرنیٹ کے اشتہارات](https://ur.globalvoices.org/2015/09/27/1874/) · Mahsa Alimardani, Waqas Naeem · 2015
+- [بلوچستان وفاقی ملازمتوں میں ایک بار پھرمحرومی کا شکار](https://ur.globalvoices.org/2015/09/22/1752/) · Balochistan Point, Waqas Naeem · 2015
+- [اسکوپٹارا: موسیقی کاانوکھاآلہ](https://ur.globalvoices.org/2015/09/14/1787/) · Global Voices Latin America, Nicholas Cumberbatch, Haider Amjad · 2015
+- [شراب کی فروخت پر ممانعت کے خلاف بھارتی طلبا کا احتجاج](https://ur.globalvoices.org/2015/08/19/1769/) · Winnan Tirunallur, Haider Amjad · 2015
+- [بے دخلی بند کرو: پاکستانی حکومت کے اقدام پر احتجاج](https://ur.globalvoices.org/2015/08/12/1780/) · Faisal Kapadia, Rai Azlan · 2015
+- [بنگلادیش کا روایتی افطار ،،بارہ تصویروں میں](https://ur.globalvoices.org/2015/08/04/1740/) · পান্থ রহমান রেজা (Pantha), Pantha Rahman Reza, Tasbiha Zaidi · 2015
+- [’فدوی کو ترقی پر مجبور نہ کیا جائے‘](https://ur.globalvoices.org/2015/05/29/1705/) · Pak Voices · 2015
+- [شیعوں کے قتل عام پر حکومتی خاموشی ،،پاکستانی سراپا احتجاج](https://ur.globalvoices.org/2015/03/14/1681/) · Sana Jamal, Tasbiha Zaidi · 2015
+- [پیٹرول کی گھٹتی قیمتیں ،پاکستان کو ایک اور بحران کی طرف دھکیل رہی ہیں](https://ur.globalvoices.org/2015/02/16/1669/) · Aisha, Tasbiha Zaidi · 2015
+- [ایرانی خواتین کی حقوق کی وکیل مدیحہ گلرو جیل سے رہا](https://ur.globalvoices.org/2015/02/03/1665/) · Mahsa Alimardani, Rai Azlan · 2015
+- [سانحہ پشاور کو کبھی نہیں بھولیں گے ،پاکستانیوں کا وعدہ](https://ur.globalvoices.org/2015/01/27/1663/) · Sana Jamal, Tasbiha Zaidi · 2015
+- [پشاور اسکول پر خوفناک حملے کے بعد پاکستانیوں نے تاریکی کے بجائے روشنی کا انتخاب کیا](https://ur.globalvoices.org/2015/01/11/1656/) · Sahar Habib Ghazi, Tasbiha Zaidi · 2015
+- [آرمی پبلک اسکول پشاور پر حملہ اور ایے پی ایس کے تعلیمی نظام پر ایک تجزیہ](https://ur.globalvoices.org/2014/12/19/1650/) · Sahar Habib Ghazi, Tasbiha Zaidi · 2014
+- [#IndiaWithPakistan: پشاور حملے کے بعد بھارتی شہریوں کا اپنےغمزدہ پڑوسیوں کے ساتھ اظہار یکجہتی](https://ur.globalvoices.org/2014/12/17/1644/) · Rezwan, Rai Azlan · 2014
+- [لاطینی امریکاخواتین پر تشدد کے خلاف ٹوئٹر پر سرگرم](https://ur.globalvoices.org/2014/12/15/1639/) · Cati Restrepo, Mary Aviles, Tasbiha Zaidi · 2014
+- [2014 کے ورلڈ کپ پر خاتون کا نقطہ نظر](https://ur.globalvoices.org/2014/07/01/1635/) · Gabriela García Calderón Orbe, Gabriela García Calderón, Rai Azlan · 2014
+- [چین بھی “دی بگ بینگ تھیوری” کا مداح نکلا](https://ur.globalvoices.org/2014/06/18/1621/) · Oiwan Lam, Rai Azlan · 2014
+- [چھا جاؤ ارجنٹینا – ارجنٹینا کی قومی فٹ بال ٹیم کے نام خط](https://ur.globalvoices.org/2014/06/14/1615/) · Juan Arellano, Gabriela García Calderón, Rai Azlan · 2014
+- [ایک ٹوئٹر اکاؤنٹ جو برازیلیوں کی نوکرانیوں کے بارے میں شرم آمیز ٹویٹس کو منظر عام پر لاتا ہے](https://ur.globalvoices.org/2014/06/13/1575/) · Fernanda Canofre, Ahsan Saeed · 2014
+- [کراچی ہوائی اڈے پر بے باک حملہ، ہلاکتوں کی تعداد 35 ہو گئی](https://ur.globalvoices.org/2014/06/09/1588/) · Sana Saleem, Rai Azlan · 2014
+- [الوداع ہندوستان ایمبیسیڈر](https://ur.globalvoices.org/2014/06/07/1585/) · Rezwan, Rai Azlan · 2014
+- [سنووڈن کے 365دن: اس 5 جون کو ماس سرویلنس کا مقابلہ کیجئے](https://ur.globalvoices.org/2014/06/04/1567/) · Advox, Shaikh Rafia · 2014
+- [1942 کے یوکرائن کی روز مرہ زندگی کے حوالے سے پچاس تصاویر](https://ur.globalvoices.org/2014/03/16/1559/) · Danica Radisic, Rai Azlan · 2014
+- [پاکستان میں امریکی ڈرونز کی “خفیہ” جنگ کے حوالے سے دستاویزی فلمی](https://ur.globalvoices.org/2014/03/09/1556/) · Faisal Kapadia, Muhammad Yousaf · 2014
+- [بالی ووڈ فلم غنڈے میں تحریک آزادی کی غلط عکاسی پر بنگلہ دیش میں احتجاج](https://ur.globalvoices.org/2014/03/06/1547/) · Pantha Rahman Reza, Rai Azlan · 2014
+- [#OccupyMyself: سماجی میڈیا بھگوڑے کا اعتراف](https://ur.globalvoices.org/2014/02/27/1470/) · Paula Góes, Qurratulain Zaman · 2014
+- [اکیس فروری کو اپنی مادری زبان میں ٹویٹ کریں](https://ur.globalvoices.org/2014/02/18/1541/) · Eddie Avila, Rai Azlan · 2014
+- [شرلاک کی واپسی پر روسیوں کا رد عمل](https://ur.globalvoices.org/2014/02/16/1535/) · Daniel Alan Kennedy, Rai Azlan · 2014
+- [فروری 11: انٹرنیٹ کا بڑے پیمانے پر ماس نگرانی کے خلاف اپنے موقف کا اعلان](https://ur.globalvoices.org/2014/02/11/1531/) · Advox, Rai Azlan · 2014
+- [چین- پروپیگنڈہ سے بھرپور نئے سال کا عظیم جشن ناظرین کو متا ثر کرنے میں ناکام](https://ur.globalvoices.org/2014/02/09/1526/) · Jenny Liang Feng, Muhammad Yousaf · 2014
+- [کی کڑی نگرانی پر کارٹون جمع کرائیں اور1000 ڈالر جیتیں NSA](https://ur.globalvoices.org/2014/02/04/1522/) · Solana Larsen, Muhammad Yousaf · 2014
+- [تصاویر: ہیومنز آف ساؤتھ ایشیا (جنوبی ایشیا کے انسان)۔](https://ur.globalvoices.org/2014/02/02/1517/) · Rezwan, Rai Azlan · 2014
+- [!نیٹیزن رپورٹ: مجھے انکرپشن نہیں ملسکتی؟ ایران نے کریپٹوکٹ کو بلاک کر ڈالا](https://ur.globalvoices.org/2014/01/19/1491/) · Netizen Report Team, Shaikh Rafia · 2014
+- [نہ کوئی آپوزیشن، انتہائی کم ٹرن آؤٹ، اور پر تشدد ماحول میں ہوئے بنگلہ دیش کے عام انتخابات](https://ur.globalvoices.org/2014/01/08/1510/) · পান্থ রহমান রেজা (Pantha), Rezwan, Rai Azlan · 2014
+- [نیلسن منڈیلا کی یاد میں](https://ur.globalvoices.org/2013/12/23/1493/) · Sahar Habib Ghazi, Ahsan Saeed · 2013
+- [ویڈیو: آنسو ساز گوگل ‘ری یونین’ اشتہار نے بھارت اور پاکستان بھر میں دل گرما دئیے](https://ur.globalvoices.org/2013/12/17/1497/) · Annie Zaman, Rai Azlan · 2013
+- [انتخاب پر اثرانداز ہونے کے لیے جنوبی کوریا کے جاسوسی کے ادارے اور فوج نے 24.2 ملین ٹوئٹس کیے](https://ur.globalvoices.org/2013/12/10/1487/) · Lee Yoo Eun, Waqar Azam · 2013
+- [جرات ۔دہلی اجتماعی عصمت دری کو ایک برس](https://ur.globalvoices.org/2013/12/10/1480/) · Annie Zaman, Qurratulain Zaman · 2013
+- [پورتو ریکو کے سیاسی قیدی اوسکر لوپز رویرا کی آزادی کے لیے ہزاروں افراد کا مارچ](https://ur.globalvoices.org/2013/12/03/1465/) · Firuzeh Shokooh Valle, Shoaib Ghumman · 2013
+- [وڈیو: نا کوئی خاتون، نا ہی کوئی ڈرائیو! جب ایک سعودی خاتون نے دنیا کو حیران کردیا](https://ur.globalvoices.org/2013/10/30/1460/) · Rayna St., Shaikh Rafia · 2013
+- [خوشحالی کی تلاش میں ایک ملک گنی بساؤ کے لئے تازہ ہوا کا جھونکا](https://ur.globalvoices.org/2013/10/29/1448/) · Asociación Extremeña de Comunicación Social - AECOS, Eleanor Staniforth, Rai Azlan · 2013
+- [چین نے ’’ چین کے خواب‘‘ مہم کے لیے فنڈ مقرر کر دیا۔](https://ur.globalvoices.org/2013/09/17/1423/) · Abby Liu, Nagia Ahmed · 2013
+- [ایتھوپیا – عید الفطر کے احتجاج پر مسلمانوں کی ایتھوپیا میں گرفتاریاں اور تشدد](https://ur.globalvoices.org/2013/09/17/1435/) · Ndesanjo Macha, Rai Azlan · 2013
+- [!سٹوریمیکر کے ذریعے اپنی کہانی بتائیں اور 1,000€ جیتیں](https://ur.globalvoices.org/2013/08/20/1429/) · Rising Voices, Shaikh Rafia · 2013
+- [پیرو میں سورج کا تہوار منایا گیا.](https://ur.globalvoices.org/2013/07/23/1417/) · Gabriela García Calderón Orbe, Gabriela García Calderón, Irteza Ubaid · 2013
+- [شام: یارا شمس کی رہائی](https://ur.globalvoices.org/2013/07/17/2288/) · رامي الهامس, Mohamed ElGohary, Anas Saleem · 2013
+- [انٹرنیٹ کی سکیور براؤزنگ کرنے کے لئے نعے سال کے ١٠عزم](https://ur.globalvoices.org/2013/06/28/1347/) · Hisham Almiraat, Shaikh Rafia · 2013
+- [گلوبل وائسز بنگلہ دیش مے بلاگرز پے حملے کی مذمت کرتی ہے](https://ur.globalvoices.org/2013/04/10/1405/) · Advox, Qurratulain Zaman · 2013
+- [پاکستان کی سب سے تاریک رات سوشل میڈیا پر](https://ur.globalvoices.org/2013/03/20/1401/) · Faisal Kapadia · 2013
+- [سعودی عرب میں اصلاحات پسندوں پر مقدمہ](https://ur.globalvoices.org/2013/02/06/1354/) · Sahar Habib Ghazi, Meherzade · 2013
+- [وہ مصر میں درختوں کو قتل کرتے ہیں](https://ur.globalvoices.org/2013/01/30/1350/) · Eman AbdElRahman, Ahsan Saeed · 2013
+- [فلسطین کا اقوام متحدہ میں علامتی درجہ](https://ur.globalvoices.org/2012/12/09/1322/) · Amira Al Hussaini, Shaikh Rafia · 2012
+- [افغانستان و پاکستان کا مشترقہ بلاگ : پڑوسی کو سمجھنا](https://ur.globalvoices.org/2012/11/24/1278/) · Annie Zaman, Shaikh Rafia · 2012
+- [شام: انقلاب اور وسیم الجزايري کی مصوری](https://ur.globalvoices.org/2012/11/17/1174/) · Thalia Rahme, Kumail.Ahmed · 2012
+- [بنگلادیش میں “ایک ارب لوگ ساتھ کھرے ہیں” مہم کی شروعات](https://ur.globalvoices.org/2012/11/08/1105/) · পান্থ রহমান রেজা (Pantha), Rezwan, Faisal Kapadia · 2012
+- [بلاگ فیسٹ ایشیا 2012 کی کمبوڈیا میں شروع](https://ur.globalvoices.org/2012/11/07/1228/) · Sopheap Chak, Shaikh Rafia · 2012
+- [پاکستان: فساد کے بعد – صفائی مہم برائے امن](https://ur.globalvoices.org/2012/10/12/1177/) · Faisal Kapadia, Shaikh Rafia · 2012
+- [بنگلادیش: ساحل سمندر کی صفائی](https://ur.globalvoices.org/2012/10/09/1155/) · Rezwan, Ahsan Saeed · 2012
+- [“ایران: “شام کو اکیلا چھوڑ دو، ہمارے بارے میں سوچو](https://ur.globalvoices.org/2012/10/08/1119/) · Fred Petrossian, Ahsan Saeed · 2012
+- [بحرین: کیا اسلام اور جمہوریت ساتھ چل سکتے ہیں؟](https://ur.globalvoices.org/2012/10/07/1108/) · Amira Al Hussaini, Kumail.Ahmed · 2012
+- [افغانستان کی ان دیکھی تصاویر](https://ur.globalvoices.org/2012/10/03/1080/) · Omid Bidar, Kumail.Ahmed · 2012
+- [میکسیکو: زندان کا لکھاری](https://ur.globalvoices.org/2012/10/01/1068/) · Andrea Arzaba, Kumail.Ahmed · 2012
+- [شام: انقلاب اور کیلسیفیکیشن](https://ur.globalvoices.org/2012/09/28/2353/) · رامي الهامس, Mohamed ElGohary, Anas Saleem · 2012
+- [بحرین: دو بچوں کی حراست میں توسیع کے بعد عدالت میں افراتفری](https://ur.globalvoices.org/2012/09/15/1017/) · Mohammed AlMaskati, Fahad Kehar · 2012
+- [سعودی عرب: حقوق انسانی کے معروف کارکنوں نے مقدمے کو چیلنج کر دیا](https://ur.globalvoices.org/2012/09/15/1020/) · Anas Soliman, Fahad Kehar · 2012
+- [پاکستان میں شیعہ برادری کا قتل جاری](https://ur.globalvoices.org/2012/09/13/967/) · Faisal Kapadia · 2012
+- [گوئٹے مالا: مقامی گاؤں کا یہ اعلان کے انٹرنیٹ تک رسائی ایک انسانی حقوق ہے](https://ur.globalvoices.org/2012/08/27/964/) · Renata Avila, Afia Salam · 2012
+- [زیمبیا: ‘غربت’ پر خطبہ دینے کی پاداش میں کیتھولک پادری ملک بدر](https://ur.globalvoices.org/2012/08/25/957/) · Gershom Ndhlovu, Fahad Kehar · 2012
+- [مراکش ۔ طالبِ علموں کا فرسودہ تعلیمی نظام کو تبدیل کرنے کا مطالبہ۔](https://ur.globalvoices.org/2012/08/19/961/) · Hisham Almiraat, Umme Kulsoom · 2012
+- [مصر: خلائی گاڑی ‘کیوروسٹی’ اور ڈاکٹرعصام محمد کوخراج تحسین](https://ur.globalvoices.org/2012/08/10/930/) · Amira Al Hussaini, Kumail.Ahmed · 2012
+- [یوکرین: آندرے شیوشنکو فٹ بال سے رخصت، سیاست میں داخل](https://ur.globalvoices.org/2012/08/09/936/) · Veronica Khokhlova, Fahad Kehar · 2012
+- [انٹرنیٹ کی آزادی کے لئے ایک اعلامیہ](https://ur.globalvoices.org/2012/08/02/742/) · Jillian York, Faisal Kapadia · 2012
+- [پاکستان: براہ راست نشریات کے دوران ایک ہندو لڑکے کا قبولِ اسلام](https://ur.globalvoices.org/2012/08/01/839/) · Annie Zaman, Kumail.Ahmed · 2012
+- [فلسطین: سیاسی نقش نگار ناجی العلی کی یاد میں](https://ur.globalvoices.org/2012/07/29/755/) · Afef Abrougui, Faisal Kapadia · 2012
+- [افریقہ: نیلسن منڈیلا، تعصبات سے ماورا ایک شخصیت](https://ur.globalvoices.org/2012/07/28/797/) · Rakotomalala, Andrew Kowalczuk, Kumail.Ahmed · 2012
+- [افغانستان: کالج کے طالبِ علم کی ریاضی کے فارمولے کی دریافت](https://ur.globalvoices.org/2012/07/25/779/) · Omid Bidar, Kumail.Ahmed · 2012
+- [اردن: حقوقِ نسواں کے مظاہرین پر شدید تنقید](https://ur.globalvoices.org/2012/07/23/722/) · Diana Aqra, Kumail.Ahmed · 2012
+- [یمن: یمن ہماری نظر سے، ایک نمائش](https://ur.globalvoices.org/2012/07/22/707/) · Global Voices MENA, Kumail.Ahmed · 2012
+- [مصر: ُمرسی میٹر کیا ہے؟](https://ur.globalvoices.org/2012/07/21/686/) · Tarek Amr, Kumail.Ahmed · 2012
+- [مصر: مصریوں کی طرف سے شامیوں کو مشورے](https://ur.globalvoices.org/2012/07/20/661/) · Amira Al Hussaini, Kumail.Ahmed · 2012
+- [مصر: جنسی تشدد کے خلاف پیغامات](https://ur.globalvoices.org/2012/07/19/651/) · Ahmed Awadalla, Kumail.Ahmed · 2012
+- [کیا عرب کے مرد عورتوں سے نفرت کرتے ہیں؟ مونا الطحاوا پر سوالوں کی بوچھاڑ](https://ur.globalvoices.org/2012/05/05/625/) · Solana Larsen, Kumail.Ahmed · 2012
+- [پاکستان: اپنا کچرا ہم پرمت پھینکیں!](https://ur.globalvoices.org/2012/04/26/606/) · Faisal Kapadia, Kumail.Ahmed · 2012
+- [ویڈیو جھلکیاں: شام میں احتجاج، بچوں کے مسائل اور ڈولفن اموات](https://ur.globalvoices.org/2012/04/25/590/) · Juliana Rincón Parra, Kumail.Ahmed · 2012
+- [بحرین: ایک عورت کا احتجاج!](https://ur.globalvoices.org/2012/04/24/571/) · Tarek Amr, Kumail.Ahmed · 2012
+- [ایران: احمدی نژاد کی گاڑی، ایک عورت اور ایک بزرگ بھوکا آدمی](https://ur.globalvoices.org/2012/04/23/579/) · Fred Petrossian, Kumail.Ahmed · 2012
+- [بحرین: فارمولا ون گاڑیوں کی ریس آنسو گیس اور تشدد کے گرداب میں](https://ur.globalvoices.org/2012/04/23/555/) · Salah Almhamdi, Kumail.Ahmed · 2012
+- [پاکستان: کراچی میں تشدد کا عروج](https://ur.globalvoices.org/2012/04/22/544/) · Kumail Ahmed, Kumail.Ahmed · 2012
+- [یمن: شام اور یمن کیلئے فتح یافتہ جمعہ](https://ur.globalvoices.org/2011/10/03/508/) · Noon Arabia, Muhammad Farhan · 2011
+- [یمن 2011 کے مظاہرے](https://ur.globalvoices.org/2011/06/08/501/) · Emma Brewin, Hina Suleman · 2011
+- [روس : مائیکروسافٹ کے نمائندے کو اسکائپ ماخذ کوڈ کے ساتھ ایف ایس بی فراہم کرنےپر'اچھا لگے گا’](https://ur.globalvoices.org/2011/06/08/495/) · Alexey Sidorenko, Hina Suleman · 2011
+- [شام : بچوں کے مستقبل کے لئے احتجاج](https://ur.globalvoices.org/2011/06/04/491/) · Amira Al Hussaini, Hina Suleman · 2011
+- [یمن :ثنا امد کی صالح پر متضاد خبروں میں برہمی](https://ur.globalvoices.org/2011/06/03/487/) · Amira Al Hussaini, Hina Suleman · 2011
+- [ایران : ماحولیاتی حکام کی طرف سے بلاگرز پر مقدمہ](https://ur.globalvoices.org/2011/06/02/484/) · Fred Petrossian, Hina Suleman · 2011
+- [یوگنڈا : سملینگک کارکن کو امریکہ میں پناہ دے دی گئی](https://ur.globalvoices.org/2011/06/01/480/) · Ndesanjo Macha, Hina Suleman · 2011
+- [مصر : مبارک پر انقلاب کے دوران انٹرنیٹ اندکار کے لئے جرمانہ عائد کیا گیا](https://ur.globalvoices.org/2011/06/01/474/) · Amira Al Hussaini, Hina Suleman · 2011
+- [بھارت : لاپتہ بچے، ان کی سمگلنگ اور غلامی میں اضافہ](https://ur.globalvoices.org/2011/05/31/470/) · Rezwan, Hina Suleman · 2011
+- [میسیڈونیا : یوگنڈا سے الیکشن کی نگرانی کے لیے ٹیکنالوجی کی ترتیب کے شعور کی بیداری](https://ur.globalvoices.org/2011/05/31/465/) · Filip Stojanovski, Hina Suleman · 2011
+- [یوگنڈا : پولیس کےاخبار پرنٹنگ پریس پر چھاپے](https://ur.globalvoices.org/2011/05/30/461/) · Ndesanjo Macha, Hina Suleman · 2011
+- [یوگینڈا : یہ کلمات گانے ، نغمے اور موسیقی کے ساتھ شروع ہوئے](https://ur.globalvoices.org/2011/05/29/457/) · Ndesanjo Macha, Hina Suleman · 2011
+- [میکسیکو : شوٹنگ کے دوران استانی طالب علموں کے ساتھ گاتی ہے](https://ur.globalvoices.org/2011/05/29/453/) · Juliana Rincón Parra, Hina Suleman · 2011
+- [پاکستان : اسامہ بن لادن کی موت پر ایبٹ آباد سے لائیو ٹویٹنگ -](https://ur.globalvoices.org/2011/05/28/446/) · Amira Al Hussaini, Hina Suleman · 2011
+- [افریقہ : وسطی افریقہ میں موبائل ویب کا مواد](https://ur.globalvoices.org/2011/05/24/442/) · Ndesanjo Macha, Hina Suleman · 2011
+- [یوگنڈا / کینیا : انسداد کینیا کی ایئر ویز کی مہم میں ناکامی](https://ur.globalvoices.org/2011/05/24/436/) · Ndesanjo Macha, Hina Suleman · 2011
+- [یوگنڈا : پارلیمنٹ کی پہلی خاتون اسپیکر :کیا ہمیں جشن منانا چاہئے؟](https://ur.globalvoices.org/2011/05/20/431/) · Ndesanjo Macha, Hina Suleman · 2011
+- [پانی کے مسائل پر عالمی بلاگنگ مقابلہ](https://ur.globalvoices.org/2011/05/19/427/) · Andrea Arzaba, Hina Suleman · 2011
+- [پاکستان : جوہری طاقتوں کو محفوظ کریں](https://ur.globalvoices.org/2011/05/15/420/) · Hina Suleman · 2011
+- [سعودی عرب : “اس ملک میں مظاہرے کرنے کی ممانعت ہے”](https://ur.globalvoices.org/2011/03/09/404/) · Haifa Alrasheed, Hina Suleman · 2011
+- [بحرین : مظاہرین پر براہراست کارتوس فائرنگ (ویڈیو)](https://ur.globalvoices.org/2011/02/19/394/) · Juliana Rincón Parra, Hina Suleman · 2011
+- [پاکستان: امریکی ڈپلومیٹ ریمنڈ ڈیوس کے مستثنی کے خلاف احتجاج](https://ur.globalvoices.org/2011/02/16/379/) · Farhan Janjua, Hina Suleman · 2011
+- [تیونس : بغاوت کی سرگوشیاں صرف افواہ ہیں](https://ur.globalvoices.org/2011/01/12/363/) · Jillian C. York, Hina Suleman · 2011
+- [سوڈان : تصاویر میں جنوبی سوڈان کے ریفرنڈم](https://ur.globalvoices.org/2011/01/11/354/) · Ndesanjo Macha, Hina Suleman · 2011
+- [عرب ممالک : “سوڈان پر رونا بند کرو”](https://ur.globalvoices.org/2011/01/10/349/) · Amira Al Hussaini, Hina Suleman · 2011
+- [آئیوری کوسٹ : سب سے زیادہ آبادی والی جیل میں تشدد کے مناظر](https://ur.globalvoices.org/2011/01/09/341/) · Julie Owono, Hina Suleman · 2011
+- [میکسیکو : تین شاہ کیک کا جشن منانا گیا](https://ur.globalvoices.org/2011/01/08/335/) · Andrea Arzaba, Hina Suleman · 2011
+- [ہنگری : آئس ٹی اور نیا ہنگیرین میڈیا کا قانون](https://ur.globalvoices.org/2011/01/06/292/) · Marietta Le, Hina Suleman · 2011
+- [تیونس : وکلاء نے اپنےسیدی بوزد کے سٹینڈ کےلئے حملہ کر دیا](https://ur.globalvoices.org/2011/01/05/287/) · Lina Ben Mhenni, Hina Suleman · 2011
+- [چارطریقوں سے آپ گلوبل وائسز کی حمایت کر سکتے ہیں (اور ایک نیا سال مبارک ہو!)](https://ur.globalvoices.org/2011/01/04/282/) · Georgia Popplewell, Hina Suleman · 2011
+- [جنوبی افریقہ : سداراتمک عصمت دری ایک نفاق جرم ہے](https://ur.globalvoices.org/2011/01/03/275/) · Haute Haiku, Hina Suleman · 2011
+- [میانمار : “بائیکاٹ انتخابات” کی مہم](https://ur.globalvoices.org/2010/10/29/263/) · tan, Hina Suleman · 2010
+- [میکسیکو : 20 سالہ عورت شمالی میکسیکو ٹاؤن کی نئی پولیس سربراہ ہے](https://ur.globalvoices.org/2010/10/27/255/) · Andrea Arzaba, Hina Suleman · 2010
+- [یونان : آفیسر کے لئے عمر قید کی سزا جس نے 2008 کے غمگین زَن پسَند فسادات کو نشانہ بنایا۔](https://ur.globalvoices.org/2010/10/27/246/) · Asteris Masouras, Hina Suleman · 2010
+- [پاناما نے بولیویرین کھیلوں کی میزبانی کے حقوق کھو دیے](https://ur.globalvoices.org/2010/10/26/238/) · Clotilde Castillo, Hina Suleman · 2010
+- [انڈونیشیا : مغربی پاپوا میں اچانک رونُما ھونے والا سیلاب](https://ur.globalvoices.org/2010/10/10/227/) · Mong Palatino, Hina Suleman · 2010
+- [کویت : ٹماٹروں کو سڑنے دو !](https://ur.globalvoices.org/2010/10/08/211/) · Abdullatif AlOmar, Hina Suleman · 2010
+- [پاکستان : ڈاکٹر عافیہ صدیقی کیس کا — ایک پوشیدہ راز](https://ur.globalvoices.org/2010/10/06/193/) · Sana Jamal, Hina Suleman · 2010
+- [ایران : ‘گرین تحریک’ کا فن اور ڈیزائن](https://ur.globalvoices.org/2010/10/03/178/) · Fred Petrossian, Hina Suleman · 2010
+- [سعودی عرب : بلاگ کو لائسنس دینا!](https://ur.globalvoices.org/2010/09/30/169/) · Haifa Alrasheed, Hina Suleman · 2010
+- [جمعرات کو فیس بک کی بندش پر ویب کا مزاخیہ ردعمل](https://ur.globalvoices.org/2010/09/29/138/) · Oluniyi D. Ajao, Hina Suleman · 2010
+- [بحرین : اسکا خاتمَہ کر رہا ہے!](https://ur.globalvoices.org/2010/07/15/114/) · Amira Al Hussaini, Hina Suleman · 2010
+- [یوگنڈا : بلاگرز کا دھماکوں پر ردعمل](https://ur.globalvoices.org/2010/07/13/103/) · Rebekah Heacock, Hina Suleman · 2010
+- [کیوبا : رہائی کے لئے تیار ہے؟](https://ur.globalvoices.org/2010/07/12/78/) · Janine Mendes-Franco, Hina Suleman · 2010
+- [عالمی: یونانی زبان کا انگریزی میں ترجمہ، چینی زبان کا روسی میں ترجمہ، اور ہسپانوی کا مقدونيائی میں](https://ur.globalvoices.org/2010/07/02/56/) · Elena Ignatova, Hina Suleman · 2010
+- [دنیا بھر میں: تیل کے اخراج جو خبر نہیں بنتے](https://ur.globalvoices.org/2010/06/29/42/) · Juliana Rincón Parra, Hina Suleman · 2010
+- [جاپان:بٹھو علامت کزواہنو انتقال کر گیے۔](https://ur.globalvoices.org/2010/06/26/27/) · Tomomi Sasaki, Hina Suleman · 2010
+- [پاکستان: بلوچستان زلزلہ](https://ur.globalvoices.org/2008/11/03/10/) · Teeth Maestro, Muhammad Farhan · 2008
+- [بھارت: ویڈیو وولنٹیئرز کے ساتھ عوامی صحافت](https://ur.globalvoices.org/2008/10/17/9/) · Juliana Rincón Parra, Muhammad Farhan · 2008
+- [امریکی انتخاب پر بین الاقوامی نظر](https://ur.globalvoices.org/2008/10/17/8/) · Juliana Rincón Parra, Muhammad Farhan · 2008
+- [افریکہ:چلیں امریکہ کی سیاست کے بارے میں بات کریں](https://ur.globalvoices.org/2008/10/07/7/) · Jon Gosier, Muhammad Farhan · 2008
+- [چائل: طلباء نے دنگا فساد کرنے والوں کے بارے میں مختصراً آگاہی دی۔](https://ur.globalvoices.org/2008/10/06/6/) · Juliana Rincón Parra, Hina Suleman · 2008
