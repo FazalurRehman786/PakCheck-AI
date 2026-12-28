@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#0d211c">
   <meta name="description" content="Check English and Urdu documents for matching passages. Download separate similarity and English AI writing reports.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site https://api.crossref.org https://api.datacite.org https://api.openalex.org https://doaj.org https://api.semanticscholar.org https://export.arxiv.org https://www.ebi.ac.uk https://eutils.ncbi.nlm.nih.gov https://api.plos.org https://en.wikipedia.org https://ur.wikipedia.org https://mastodon.social https://public.api.bsky.app https://api.stackexchange.com https://mastodon.online https://hn.algolia.com https://lemmy.world https://techcrunch.com https://www.popsci.com https://www.sciencealert.com https://www.carbonbrief.org https://earth.org https://www.sciencenews.org https://scienceblog.com https://grist.org https://www.factcheck.org https://api.mwmbl.org https://api.archives-ouvertes.fr https://api.ies.ed.gov https://zenodo.org https://archive.org https://globalvoices.org https://ur.globalvoices.org https://wenews.pk https://dailyausaf.com https://www.urduchannel.in https://urdu.siasat.com https://www.humsub.com.pk https://urdu.app.com.pk https://urdu.pamirtimes.net https://dailyintekhab.pk https://urdu.voiceofsindh.com.pk https://www.baseeratonline.com https://ibcurdu.com https://humgaam.net https://www.mukaalma.com https://www.jasarat.com https://dailyswail.com https://www.tajziat.com https://www.aikrozan.com https://www.urdunews.com.pk https://dailyqudrat.pk https://ur.shafaqna.com https://ar.wikipedia.org https://hi.wikipedia.org https://bn.wikipedia.org https://ru.wikipedia.org https://de.wikipedia.org https://fr.wikipedia.org https://es.wikipedia.org https://pt.wikipedia.org https://tr.wikipedia.org https://it.wikipedia.org; object-src 'none'; base-uri 'none'; form-action 'self'">
-  <link rel="icon" href="./icon192.png?v=1.14.0">
-  <link rel="apple-touch-icon" href="./icon192.png?v=1.14.0">
-  <link rel="manifest" href="./manifest.webmanifest?v=1.14.0">
-  <link rel="stylesheet" href="./instructor.css?v=1.14.0">
+  <link rel="icon" href="./icon192.png?v=1.15.0">
+  <link rel="apple-touch-icon" href="./icon192.png?v=1.15.0">
+  <link rel="manifest" href="./manifest.webmanifest?v=1.15.0">
+  <link rel="stylesheet" href="./instructor.css?v=1.15.0">
   <link rel="canonical" href="https://fazalurrehman786.github.io/PakCheck-AI/">
   <title>PakCheck AI · Instructor reports</title>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand"><img src="./icon192.png?v=1.14.0" width="44" height="44" alt=""><span>PakCheck <em>AI</em></span></div>
+      <div class="brand"><img src="./icon192.png?v=1.15.0" width="44" height="44" alt=""><span>PakCheck <em>AI</em></span></div>
       <div class="tagline">Academic Integrity. Authentic Research.</div>
     </div>
   </header>
@@ -24,10 +24,10 @@
     <section class="intro">
       <p class="eyebrow"><i></i> Instructor reports</p>
       <h1>Check a document</h1>
-      <p class="lead" id="lead">Check English and Urdu writing against research, websites and Pakistani newspapers.</p>
+      <p class="lead" id="lead">Check English and Urdu writing against research, newspapers and religious publications.</p>
     </section>
     <section class="paper">
-      <div class="notice" id="notice">Choosing a file sends overlapping phrases from the searchable text to NCBI, Europe PMC and PLOS. PakCheck retrieves public articles by link. Search providers and social sites may log selected phrases or links. Only use documents you have permission to share.</div>
+      <div class="notice" id="notice">Choosing a file sends overlapping phrases from the searchable text to NCBI, Europe PMC and PLOS. PakCheck also checks public links and may send a matching subject from a fixed list to publisher archives. Search providers and social sites may log selected phrases or links. Only use documents you have permission to share.</div>
       <div class="scan-settings">
         <label class="bibliography"><input type="checkbox" id="exclude-bibliography"> Exclude bibliography</label>
         <label for="retention">Save on this device
@@ -42,11 +42,12 @@
         <p id="cloud-explain">PakCheck can search for up to 30 seconds after you leave. It receives up to six groups of overlapping phrases that could reveal your writing. Encrypted results expire after 24 hours. Wait for confirmation, then return in this browser to finish.</p>
       </div>
       <details class="extra press-options" id="press-options">
-        <summary>Pakistani newspapers and Urdu websites</summary>
-        <p>Urdu searches run automatically. PakCheck compares the document with available articles from Daily Jang, Express Urdu, Dawn News, Geo Urdu, Daily Pakistan, Dunya News, Aaj, Radio Pakistan, UrduPoint, ARY and Mashriq, alongside other public Urdu sources.</p>
+        <summary>Newspapers, madrasas and Urdu publications</summary>
+        <p>Automatic searches include Dawn, The Express Tribune, Jang, Banuri Town and Darul Uloom Deoband. PakCheck uses public listings, selected archives and article fingerprints. An indexed match verifies at least ten consecutive words from a previously retrieved page when the live article is unavailable.</p>
         <label for="press-links">Specific article links (optional)</label>
-        <textarea id="press-links" maxlength="3950" rows="2" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://jang.com.pk/news/…"></textarea>
-        <p>For an older story, paste a direct link from any of the 11 outlets above. Use one link per line, up to ten. Only retrieved article text can count. Coverage varies by publisher.</p>
+        <textarea id="press-links" maxlength="14000" rows="2" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://www.banuri.edu.pk/readquestion/…"></textarea>
+        <p>For older pages, paste up to ten direct article links, one per line. Search coverage varies by publisher. The report shows which sources were checked.</p>
+        <details class="source-directory"><summary id="provider-count">Supported publishers</summary><div id="publisher-list"></div></details>
       </details>
       <details class="extra" id="external">
         <summary>Compare a Facebook post or website</summary>
@@ -99,7 +100,7 @@
     <p class="scope" id="scope">Article matches require retrieved body text. Abstracts and search snippets alone never count. Some sources may be unavailable. AI screening is experimental and limited to English.</p>
     <noscript>Enable JavaScript to check documents on this device.</noscript>
   </main>
-  <footer><nav aria-label="Downloads and credits"><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/download/v1.11.0/PakCheck_AI_Android_v1.11.0.apk">Download Android APK</a><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.14</footer>
-  <script type="module" src="./pakcheck-9e54ebb2a4d8.js"></script>
+  <footer><nav aria-label="Downloads and credits"><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases/download/v1.11.0/PakCheck_AI_Android_v1.11.0.apk">Download Android APK</a><a href="https://github.com/FazalurRehman786/PakCheck-AI/releases">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered by Fazal ur Rehman <span>·</span> © 2026 <span>·</span> v1.15</footer>
+  <script type="module" src="./pakcheck-ecb72df6153b.js"></script>
 </body>
 </html>

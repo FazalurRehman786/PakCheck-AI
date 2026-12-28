@@ -6,7 +6,7 @@ PakCheck AI compares English and Urdu documents with available sources. Download
 
 [Open the website](https://fazalurrehman786.github.io/PakCheck-AI/) · [Second website](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/) · [Android downloads](https://github.com/FazalurRehman786/PakCheck-AI/releases)
 
-## Website 1.14
+## Website 1.15
 
 Choose one paper to begin searching. You do not need to supply a reference abstract, title or DOI. Open a numbered source on the results page to read the two passages side by side. Select **Download similarity PDF** for the full report with the highlighted submission, linked sources and search coverage.
 
@@ -15,15 +15,26 @@ Choose one paper to begin searching. You do not need to supply a reference abstr
 - NCBI retrieval allows up to 48 article IDs per document. Europe PMC and PLOS also have result limits. Long articles may be shortened. Access rules, language, search ranking, connection failures and API limits affect coverage. PakCheck has no access to Turnitin's private submission database. Its similarity scores are independent.
 - Citation and quotation groups reflect nearby markers and require review. For large papers, wait for the final report. An early PDF may contain only partial results.
 
-## Pakistani newspapers and Urdu websites
+## Newspapers, madrasas and Urdu publications
 
-Choose an Urdu file to start the search. For a specific article, open **Pakistani newspapers and Urdu websites** before choosing the document. Paste up to ten direct public article URLs, one per line, without query parameters. You can also leave this field empty. After the check, expand **Urdu press** and **Search coverage** to see the publishers reached and any failed retrievals.
+Upload an English, Urdu or mixed-language document. PakCheck selects the relevant publisher lists automatically. For an older article or fatwa, open **Newspapers, madrasas and Urdu publications** and paste up to ten public article links, one per line, before uploading. The expandable directory lists the supported publishers. To check a different site, paste its link and text in the website comparison panel. Pasted text is labelled as supplied material.
 
-Supported direct article routes include Daily Jang, Express Urdu, Dawn News Urdu, Geo Urdu, Daily Pakistan, Dunya News Urdu, Aaj News Urdu, Radio Pakistan Urdu, UrduPoint, ARY News Urdu and Mashriq TV. Other Urdu services, including Hum Sab, APP Urdu, WE News and Daily Ausaf, use public search endpoints where available.
+The web release supports direct article links from 51 publishers, including the following groups.
 
-PakCheck looks for candidate links using a compact index of 256 articles, including 57 Daily Jang pages, and accessible publisher feeds and listings. Jang sections include national news, international news, health, special reports, Iqra, editorials, literature, Sunday magazine, science, analysis and Islam. Geo uses indexed articles and direct links. A candidate must yield article text to contribute a match. The press service receives publisher names and public article URLs. The app compares article text with the document in the browser.
+- **12 Pakistani English outlets** include Dawn, The Express Tribune, The News International, The Nation, Business Recorder, Geo News, Pakistan Today, Daily Times, Pakistan Observer, APP, Daily Pakistan English and ARY News.
+- **11 Pakistani Urdu outlets** include Daily Jang, Express Urdu, Dawn News Urdu, Geo Urdu, Daily Pakistan, Dunya News Urdu, Aaj, Radio Pakistan Urdu, UrduPoint, ARY News Urdu and Mashriq TV.
+- **18 religious and educational sources** include Banuri Town Fatawa and Bayyinat, Jamia Farooqia, Darul Ifta Al-Ikhlas, Al Mufti Online, Darul Ifta Ahle Sunnat, Minhaj, Urdu Fatwa, Mohaddis, Sistani, Al-Shia Urdu, WikiShia Urdu, Al-Sharia, Darul Uloom Deoband Urdu Articles and Jamia Akkalkuwa. They represent a selection of publishers across traditions. The app does not classify an author’s beliefs.
+- **10 Indian and international Urdu sources** include Inquilab, The Wire Urdu, Siasat Daily, Baseerat Online, VOA Urdu, Urdu News, Independent Urdu, Islam Times, BBC Urdu and DW Urdu.
 
-**Coverage limits** — The index is a snapshot. Live listings change. Older articles, e-paper scans, private material, changed page formats and inaccessible or paywalled stories can be missed. A report covers the sources it lists. Only matching text from retrieved bodies counts. A failure to find a match does not establish originality.
+The 28 December 2026 index contains fingerprints of 1,019 public pages including 93 from Banuri and 57 from Jang. The browser uses the index and available publisher listings to rank articles. Ten sites support additional subject lookups from a predefined list. Public URLs and a matching subject, when available, go to the search service. Journal checks and other web providers can receive actual phrases as explained on the upload page.
+
+The publisher pass has a time budget and attempts at most 36 candidate article bodies per check. It compares retrieved text and reports unavailable pages, partial coverage and listings separately. Names, titles, links and fingerprint hits alone contribute zero matching words. Access restrictions, missing archive pages, changes to sites and slow responses can reduce coverage. The directory does not represent every madrasa, website, tradition, back issue or social post. Saved reports keep their original results. Upload a file again for a fresh search.
+
+### Live access and indexed matches
+
+During a test on 28 December, the hosted service could retrieve a sample article from 48 of the 51 publishers. The three unavailable publishers were Dawn in English, Business Recorder and the English Associated Press of Pakistan. The app can verify exact text from 51 previously retrieved articles from those three outlets. It checks SHA-256 fingerprints of ten consecutive normalized words. The report explicitly identifies indexed wording, which omits original capitalization and punctuation. This fallback cannot assess new or unindexed pages. A live article takes priority when available.
+
+The controlled test used one 17-word excerpt from a previously indexed article per publisher. With those articles accessible locally, the checker recovered all 51 source links in four batches. This checks retrieval of known passages. It does not measure accuracy across the web, AI detection accuracy or the percentage of any publisher’s archive covered.
 
 ## Saved checks and background searches
 
@@ -57,7 +68,7 @@ Choose **Exclude bibliography** before selecting a paper to leave recognized ref
 - Similarity highlights matching wording. Review each passage and its citation before drawing conclusions. Coverage depends on reachable public services and local collections. The report lists the services that responded.
 - English AI screening is experimental. It requires at least 300 eligible words. Both missed detections and false alarms occur. A flagged share describes screened passages and cannot prove authorship. Urdu AI scores are withheld.
 - To compare a specific public Facebook post, supply its address and text in the optional comparison panel. The app identifies pasted material separately and cannot independently authenticate it.
-- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). The [editable web and search service source](https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.14.0) is in the named ZIP under Assets.
+- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). The [editable web and search service source](https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.15.0) is in the named ZIP under Assets.
 
 Powered by Fazal ur Rehman  
 © 2026 Fazal ur Rehman
