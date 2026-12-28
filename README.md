@@ -6,7 +6,7 @@ PakCheck AI compares English and Urdu documents with available sources. Download
 
 [Open the website](https://fazalurrehman786.github.io/PakCheck-AI/) · [Second website](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/) · [Android downloads](https://github.com/FazalurRehman786/PakCheck-AI/releases)
 
-## Website 1.15
+## Website 1.16
 
 Choose one paper to begin searching. You do not need to supply a reference abstract, title or DOI. Open a numbered source on the results page to read the two passages side by side. Select **Download similarity PDF** for the full report with the highlighted submission, linked sources and search coverage.
 
@@ -14,6 +14,16 @@ Choose one paper to begin searching. You do not need to supply a reference abstr
 - The online journal checks compare article body text, excluding records containing only abstracts, descriptions or index snippets. An identical passage found through more than one database counts once in the overall score. An optional comparison against a pasted post is labeled separately.
 - NCBI retrieval allows up to 48 article IDs per document. Europe PMC and PLOS also have result limits. Long articles may be shortened. Access rules, language, search ranking, connection failures and API limits affect coverage. PakCheck has no access to Turnitin's private submission database. Its similarity scores are independent.
 - Citation and quotation groups reflect nearby markers and require review. For large papers, wait for the final report. An early PDF may contain only partial results.
+
+## Optional OpenAI source search
+
+Use the website for this update. When the owner has connected an OpenAI key, **Search with OpenAI first** appears above the upload control. It applies to one file. Choosing it authorizes PakCheck to send up to three short excerpts to OpenAI and allows queries to reach search providers. The file itself stays on the device for this step. Excerpts can reveal confidential information. Use only writing you are authorized to share. Standard online searches have their own disclosure on the upload screen.
+
+The application samples writing across the file after the selected bibliography exclusion and basic identifier filtering. It looks for candidate URLs using one multilingual web search and continues with the standard comparison engine. A supported article URL can trigger a publication lookup, a DOI or PubMed Central identifier check, or retrieval from a supported Wikimedia project. You can review other returned links separately. Link titles, generated prose and translations do not contribute words to the score.
+
+The existing engine still runs if the key is absent or rejected, an API request times out, quota runs out or no usable source is found. The report lists the search method. The shared maximum is 20 OpenAI attempts per day, resetting at midnight in Pakistan. Standard online checks remain subject to connectivity and publisher access.
+
+Text segmentation also handles several scripts that do not normally put spaces between words when the browser supports Unicode word segmentation. No claim of comprehensive coverage, translation detection or equal accuracy across languages is made. The separate experimental English AI-writing screen is unchanged.
 
 ## Newspapers, madrasas and Urdu publications
 
@@ -68,7 +78,7 @@ Choose **Exclude bibliography** before selecting a paper to leave recognized ref
 - Similarity highlights matching wording. Review each passage and its citation before drawing conclusions. Coverage depends on reachable public services and local collections. The report lists the services that responded.
 - English AI screening is experimental. It requires at least 300 eligible words. Both missed detections and false alarms occur. A flagged share describes screened passages and cannot prove authorship. Urdu AI scores are withheld.
 - To compare a specific public Facebook post, supply its address and text in the optional comparison panel. The app identifies pasted material separately and cannot independently authenticate it.
-- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). The [editable web and search service source](https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.15.0) is in the named ZIP under Assets.
+- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). The [editable web and search service source](https://github.com/FazalurRehman786/PakCheck-AI/releases/tag/v1.16.0) is in the named ZIP under Assets.
 
 Powered by Fazal ur Rehman  
 © 2026 Fazal ur Rehman

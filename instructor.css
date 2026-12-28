@@ -144,4 +144,10 @@ main{padding:0 14px;margin:25px auto 20px}.lead{font-size:.92rem;max-width:345px
 #publisher-list p {font-size:13px;line-height:1.7;margin:3px 0 15px}
 #press-links {unicode-bidi:plaintext}
 
+#discovery-choice[hidden]{display:none}
+.method-note{color:#416176;font-size:.82rem;line-height:1.5;margin:8px 0 0}
+.source-leads{margin:12px 0;line-height:1.45}
+.source-leads summary{cursor:pointer;color:#00684e;font-weight:650}
+.source-leads a{display:block;margin:9px 0;overflow-wrap:anywhere;line-height:1.5;color:#075b99}
+
 footer a{color:#00684e;display:inline-block;padding:7px 2px;font-weight:600;text-underline-offset:3px}footer a:hover{color:#163451}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-bottom:5px}
