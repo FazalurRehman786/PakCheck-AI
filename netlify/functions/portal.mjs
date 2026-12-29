@@ -2,13 +2,13 @@ import {getUser} from '@netlify/identity';
 import {getStore} from '@netlify/blobs';
 import {readFile} from 'node:fs/promises';
 import {serve} from '../../worker/index.js';
-import {googleAccount} from '../../worker/access.mjs';
+import {resolveGoogle} from '../../worker/session.mjs';
 import {blobDB} from '../../worker/store.mjs';
 export const config={path:['/check','/checker.js','/api/*']};
 export default async function portal(request,context){
  const url=new URL(request.url);
  const payment=url.pathname==='/api/stripe/webhook';
- const viewer=payment?null:googleAccount(await getUser());
+ const viewer=payment?null:await resolveGoogle(request,context,await getUser());
  const env={viewer,PUBLIC_ORIGIN:process.env.URL,PAKCHECK_WHATSAPP:'923010810571',
   getProtected:path=>readFile(path==='/check'?'private/check.html':'private/checker.js'),
   STRIPE_WEBHOOK_SECRET:process.env.STRIPE_WEBHOOK_SECRET,STRIPE_PRICE_ID:process.env.STRIPE_PRICE_ID,

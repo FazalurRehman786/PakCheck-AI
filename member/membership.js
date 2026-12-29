@@ -27,7 +27,7 @@ function signIn(){
 $('sign').onclick=signIn;
 $('signout').onclick=()=>run(async()=>{await logout();location.replace('/membership')});
 function render(a){
- $('identity').hidden=false;$('signout').hidden=!a.authenticated;$('sign').hidden=a.authenticated;
+ $('identity').hidden=false;$('signout').hidden=!a.authenticated&&!$('message').textContent;$('sign').hidden=a.authenticated;
  $('checker').hidden=!a.pro;$('adminNav').hidden=!a.issuer;$('dashboard').hidden=!admin||!a.issuer;
  $('heading').textContent=admin?'Admin dashboard':redeem?'Redeem your code':a.pro?'Your membership':'PakCheck Pro';
  $('intro').textContent=admin?'Manage members and monthly access codes.':redeem?'One code unlocks a month of unlimited checks.':'Check English and Urdu documents and download reports with an active Pro plan.';
@@ -53,7 +53,7 @@ function render(a){
  $('subscribe').hidden=!live||a.pro||!a.joined||!['none','canceled','incomplete_expired'].includes(a.billingState);
  $('manage').hidden=!a.canManage;
  $('stripeNote').textContent=a.source==='pass'?'Your code will not renew or charge you.':!live?'Card subscriptions are unavailable. You can request a code on WhatsApp.':'Stripe processes payments using your account email.';
- $('details').textContent=a.source==='pass'?'Your pass includes all Pro features.':a.willCancel?'This subscription will not renew.':'Renews monthly until cancelled. Manage your subscription in Stripe.';
+ $('details').textContent=!live&&a.source!=='pass'?'A code gives you the same unlimited checks for one calendar month.':a.source==='pass'?'Your pass includes all Pro features.':a.willCancel?'This subscription will not renew.':'Renews monthly until cancelled. Manage your subscription in Stripe.';
 }
 if(!admin&&!redeem){
  $('subscribeLogin').onclick=signIn;
@@ -140,7 +140,7 @@ run(async()=>{
  }
  const identity=await getUser();
  let a=await call('account');
- if(identity&&!a.authenticated){note('Sign in with a verified Google account to continue.',true)}
+ if(identity&&!a.authenticated){$('signout').hidden=false;note('We couldn’t verify your Google account. Sign out and try again.',true)}
  if(a.authenticated&&!a.joined)a=await call('join',{});
  if(!redeem&&!admin&&a.joined&&a.mode==='live'&&['success','return'].includes(status))a=await call('refresh',{});
  render(a);

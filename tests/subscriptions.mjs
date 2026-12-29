@@ -277,3 +277,18 @@ test('encrypted background search replies are stored separately and removed with
  await db.batch([db.prepare('DELETE FROM pc_answer WHERE task=?').bind(id),db.prepare('DELETE FROM pc_task WHERE id=?').bind(id)]);
  assert.deepEqual([...s.rows.keys()],['search-v1']);
 });
+
+import {resolveGoogle} from '../worker/session.mjs';
+test('the identity service must confirm a Google profile when session claims omit the confirmation date',async()=>{
+ const request=new Request(origin+'/api/account',{headers:{cookie:'nf_jwt=test.session.example'}});
+ const service=(id='u',provider='google',confirmed='2026-01-01')=>async(url,opts)=>{
+  assert.equal(url,'https://pakcheck.netlify.app/.netlify/identity/user');
+  assert.equal(opts.redirect,'error');
+  return Response.json({id,email:'member@example.net',app_metadata:{provider},confirmed_at:confirmed});
+ };
+ assert.equal((await resolveGoogle(request,{}, {id:'u'},service())).uid,'u');
+ assert.equal(await resolveGoogle(request,{}, {id:'mismatch'},service()),null);
+ assert.equal(await resolveGoogle(request,{},null,service('u','email')),null);
+ assert.equal(await resolveGoogle(request,{},null,service('u','google',null)),null);
+ assert.equal(await resolveGoogle(new Request(origin),{},null,service()),null);
+});
