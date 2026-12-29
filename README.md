@@ -6,7 +6,11 @@ PakCheck AI compares English and Urdu documents with available sources. Download
 
 [Open the website](https://fazalurrehman786.github.io/PakCheck-AI/) · [Second website](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/) · [Android downloads](https://github.com/FazalurRehman786/PakCheck-AI/releases)
 
-## Website 1.18
+## Website 1.19
+
+The GitHub Pages edition is a free browser checker. It runs without an account. Use **Upload file**, **Paste text** or **Compare files**. The separate [member website](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/) handles signup and single-use codes. There is no payment processing on GitHub Pages.
+
+For private comparisons, choose **Offline** before selecting your file. While still online, open **Offline access** and wait until all files are ready. Use **Prepare offline access** if any are missing. Reopen this address in the same browser, or install the site from the browser menu. Clearing site data removes the offline files and local reports. **Compare files** checks only the two chosen documents. Live sources, account features and optional background requests require the internet.
 
 Choose one paper to begin searching. You do not need to supply a reference abstract, title or DOI. Open a numbered source on the results page to read the two passages side by side. Select **Download similarity PDF** for the full report with the highlighted submission, linked sources and search coverage.
 
@@ -19,7 +23,7 @@ Choose one paper to begin searching. You do not need to supply a reference abstr
 
 The original PDF or rendered Word pages appear alongside numbered sources. Select a source to jump to the matching text. On Word files this opens the corresponding text section. Choose **Page view** to return to the rendered file. Layout depends on available fonts. Text-only files use reading sections. Zoom and page navigation do not change the submitted document.
 
-An early match overview can appear while live searches continue. Wait for the finished report before using a score. The separate similarity and AI downloads remain available under **Saved checks** in this browser. AI writing analysis runs locally and is experimental for eligible English prose. Urdu similarity is supported. No external AI key is needed.
+An early match overview can appear while live searches continue. Wait for the finished report before using a score. The separate similarity and AI downloads remain available under **Saved reports** in this browser. AI writing analysis runs locally and is experimental for eligible English prose. Urdu similarity is supported. No external AI key is needed.
 
 ## Publisher and journal coverage
 
@@ -41,14 +45,14 @@ The test suite passed 53 browser-engine and storage checks plus worker checks fo
 
 A three-page sample PDF kept the same page dimensions, searchable headings and pixel-identical logo regions in the document pages of both exported reports. The browser tests included desktop and phone-sized windows, Word and PDF rendering, mixed Urdu and English, downloads and reopening saved reports. No claim of speed or coverage parity with a commercial product is made.
 
-## Saved checks and background searches
+## Saved reports and background searches
 
 1. Choose **Save on this device** before selecting the document. The default is seven days. You can choose 24 hours, 30 days or Off. PakCheck encrypts the original, progress and results in this browser. Another person using this browser profile can open them. On a shared device, choose Off.
 2. For a brief server search while the site is closed, select **Continue when I leave** for that upload. This sends up to 18 groups of overlapping phrases to PakCheck’s server for public article searches. They can reveal your writing. The original document and its images stay on the device.
 3. Wait for the message **You can leave now**. You can close the tab or turn the phone off. The server can work for up to about 30 seconds. Encrypted server results expire after 24 hours. Reopen the same website online in the same browser for the remaining searches, comparison and report generation. Unanswered requests may be retried. This option requires local saving.
-4. In **Saved checks**, select **Resume** for an interrupted check or **Open** for a completed one. Use **Original** for the unchanged file, **Similarity PDF** or **AI PDF** for separate reports, or **Delete** and **Confirm delete** to remove an entry.
+4. In **Saved reports**, select **Resume** for an interrupted check or **Open** for a completed one. Use **Original** for the unchanged file, **Similarity PDF** or **AI PDF** for separate reports, or **Delete** and **Confirm delete** to remove an entry.
 
-The latest unfinished saved search resumes automatically on return. Server work requires the optional setting. Saved checks use local browser storage and can be lost if you clear it, switch profiles, use private browsing or run out of space. Expired checks are removed when the site next refreshes the history. Download important reports separately.
+The latest unfinished saved search resumes automatically on return. Server work requires the optional setting. Saved reports use local browser storage and can be lost if you clear it, switch profiles, use private browsing or run out of space. Expired checks are removed when the site next refreshes the history. Download important reports separately.
 
 ## Document logos
 
@@ -73,7 +77,7 @@ Choose **Exclude bibliography** before selecting a paper to leave recognized ref
 - Similarity highlights matching wording. Review each passage and its citation before drawing conclusions. Coverage depends on reachable public services and local collections. The report lists the services that responded.
 - English AI screening is experimental. It requires at least 300 eligible words. Both missed detections and false alarms occur. A flagged share describes screened passages and cannot prove authorship. Urdu AI scores are withheld.
 - To compare a specific public Facebook post, supply its address and text in the optional comparison panel. The app identifies pasted material separately and cannot independently authenticate it.
-- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). [Download the editable web and server source](https://github.com/FazalurRehman786/PakCheck-AI/archive/refs/heads/web-source-v1.18.0.zip).
+- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). [Download the editable web and server source](https://github.com/FazalurRehman786/PakCheck-AI/archive/refs/heads/web-source-v1.19.0.zip).
 
 Powered by Fazal ur Rehman  
 © 2026 Fazal ur Rehman
