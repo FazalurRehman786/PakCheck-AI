@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10384a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; worker-src 'self'; connect-src https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="./icon192.png">
 <title>PakCheck AI · Member access</title>
 <style>
@@ -13,7 +13,9 @@
 .bar span{color:#00674e}.bar img{border-radius:10px}main{margin-top:clamp(38px,10vh,105px)}.card{display:grid;grid-template-columns:1.24fr 1fr;background:white;box-shadow:0 13px 48px #143c4410;border:1px solid #dfebe9;border-radius:24px;overflow:hidden}
 section{padding:clamp(26px,4.5vw,54px)}.dark{color:white;background:linear-gradient(120deg,#113047,#094f50)}h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,47px);line-height:1.1;letter-spacing:-1.7px;margin:14px 0 20px}h2{font-size:25px;line-height:1.2;letter-spacing:-.7px;margin:14px 0}p{color:#526975}.dark p{color:#d4e5e9}.tag{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#00674e}.dark .tag{color:#91e9c4}a{color:#00674e;font-weight:650;text-underline-offset:3px}.action{display:block;padding:13px 15px;color:white;text-decoration:none;text-align:center;border-radius:10px;background:#00674e;margin:20px 0 14px}.action:hover{background:#00513e}.small{font-size:14px}.foot{font-size:14px;margin:20px 0;text-align:center}.price{display:flex;gap:9px;align-items:baseline;margin-top:24px;color:#d9efee}.price strong{font-size:37px;color:#fff;letter-spacing:-1px}.extra{display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){main{margin-top:24px}.card{grid-template-columns:1fr}.bar{min-height:63px}.price{margin-top:14px}}
+.access{color:#516879;font-size:.89rem;line-height:1.55;margin:19px 0 0}.access summary{cursor:pointer;font-weight:600}.access p{margin-top:10px}.price{flex-wrap:wrap}.price strong{font-size:clamp(29px,3.3vw,37px)}.dark .small{margin-top:9px;font-size:.93rem;color:#cbebe0}.tag{font-size:14px}.extra{gap:10px 17px}.foot a{white-space:nowrap}
 </style>
+<script src="./member.js" defer></script>
 </head>
 <body>
 <header><div class="bar"><img src="./icon192.png" width="40" height="40" alt="">PakCheck <span>AI</span></div></header>
@@ -21,13 +23,15 @@ section{padding:clamp(26px,4.5vw,54px)}.dark{color:white;background:linear-gradi
 <div class="card">
 <section class="dark"><div class="tag">PakCheck Pro</div><h1>Document checks for members</h1>
 <p>Check English and Urdu documents for matching passages and download detailed reports. An active monthly subscription or access code is required for every check.</p>
-<div class="price"><strong>$10</strong> USD / month</div></section>
+<div class="price"><strong id="price">PKR 2,000</strong> / 30 days</div>
+<p class="small">One code per month. No automatic renewal.</p></section>
 <section><div class="tag">Member access</div><h2>Open your Pro workspace</h2>
-<p>Sign in to check a document or activate your single-use monthly code. A code works without a card or automatic renewal.</p>
-<a href="https://pakcheck.fazal-ur-reh-4234.chatgpt.site/membership" class="action">Open PakCheck Pro</a>
-<div class="extra"><a href="https://pakcheck.fazal-ur-reh-4234.chatgpt.site/redeem">Redeem code</a><a href="https://wa.me/923010810571?text=Hello%2C%20I%20would%20like%20a%20one-month%20PakCheck%20Pro%20code." rel="noreferrer">Request on WhatsApp</a></div>
+<p>Sign in to use your plan. New members can create an account and redeem a code from the owner.</p>
+<a href="https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/" class="action">Open PakCheck Pro</a>
+<div class="extra"><a href="https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/?panel=signup">Sign up</a><a href="https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/?panel=redeem">Redeem code</a><a href="https://wa.me/923010810571?text=Hello%2C%20I%20would%20like%20a%20one-month%20PakCheck%20Pro%20code." rel="noreferrer">Request on WhatsApp</a></div>
+<details class="access"><summary>Already on the separate USD plan?</summary><p>That portal uses different accounts and codes. <a href="https://pakcheck.fazal-ur-reh-4234.chatgpt.site/membership">Manage your USD subscription</a> or <a href="https://pakcheck.fazal-ur-reh-4234.chatgpt.site/redeem">redeem its code</a>.</p></details>
 </section>
 </div>
-<p class="foot">PakCheck AI · <a href="./THIRD_PARTY_NOTICES.txt">Credits</a></p>
+<p class="foot">Powered by Fazal ur Rehman · © 2026 · <a href="./THIRD_PARTY_NOTICES.txt">Credits</a></p>
 </main>
 </body></html>

@@ -1,9 +1,15 @@
-// Updated installations fetch the member entry page over the network.
-// Do not change local documents, reports or account storage.
+// Retire free app caches on update. Do not erase IndexedDB papers or reports.
+const scope=new URL(self.registration.scope);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const keys=await caches.keys();
+ await Promise.all(keys.filter(k=>k.startsWith('pakcheck-pages-v')).map(k=>caches.delete(k)));
+ await self.clients.claim();
+})()));
 self.addEventListener('fetch',event=>{
- if(event.request.mode==='navigate'&&new URL(event.request.url).pathname.startsWith(new URL(self.registration.scope).pathname)){
-   event.respondWith(fetch(event.request,{cache:'no-store'}).catch(()=>new Response('Connect to the internet to verify your PakCheck Pro membership.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));
+ const u=new URL(event.request.url);
+ if(u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+ if(event.request.mode==='navigate'){
+  event.respondWith(fetch(event.request,{cache:'no-store'}).catch(()=>new Response('Connect to verify your PakCheck Pro membership. If you prepared offline access, open the member site from this browser.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));
  }
 });
