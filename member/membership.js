@@ -115,7 +115,7 @@ $('generate').onclick=()=>run(async()=>{
 async function copyPass(withMessage){
  const code=$('issued').textContent;
  if(!code)return;
- const message=['Here is your PakCheck Pro code for one month of unlimited checks.',code,'','Sign in or create a free account at '+location.origin+'/redeem','Paste the code and select Redeem code. No card is required. This code works once and does not renew automatically.'].join('\n');
+ const message=['Here is your PakCheck Pro code for one month of unlimited checks.',code,'','Continue with Google at '+location.origin+'/redeem','Paste the code and select Redeem code. No card is required. This code works once and does not renew automatically.'].join('\n');
  const value=withMessage?message:code;
  $('manualCopy').hidden=true;
  try{
