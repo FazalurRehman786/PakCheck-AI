@@ -14,3 +14,8 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[redirects]]
+  from = "/existing-pkr"
+  to = "https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/"
+  status = 302
