@@ -1,11 +1,11 @@
-import {addUrduAnchors,hasUrduAnchor} from './urdu-match.mjs?v=1.18.0';
+import {addUrduAnchors,hasUrduAnchor} from './urdu-match.mjs?v=1.19.0';
 // The full pass works in offsets of the *same* normalized tokens used to score.
 // Query terms stay in memory and never go in the saved coverage ledger.
-import {pmcPass} from './sources.mjs?v=1.18.0';
-import {tokenize} from './engine.mjs?v=1.18.0';
-import {distinct} from './academic.mjs?v=1.18.0';
-import {ncbiPass,metadataOnly} from './article-search.mjs?v=1.18.0';
-import {plosBodySearch,sourceKey} from './public-web.mjs?v=1.18.0';
+import {pmcPass} from './sources.mjs?v=1.19.0';
+import {tokenize} from './engine.mjs?v=1.19.0';
+import {distinct} from './academic.mjs?v=1.19.0';
+import {ncbiPass,metadataOnly} from './article-search.mjs?v=1.19.0';
+import {plosBodySearch,sourceKey} from './public-web.mjs?v=1.19.0';
 
 const WIDTH=5, STRIDE=4;
 const BLOCK=/(?:\b(?:student[ \t]*(?:id|number)|roll[ \t]*(?:no|number)|reg(?:istration)?[ \t]*(?:no|number)|passport|CNIC|password|api[ _-]?key|submitted by|supervised by|supervisor)\b|نگران|رول نمبر|شناختی کارڈ|پاس ورڈ|فون نمبر|ای میل|طالب علم|محقق|رجسٹریشن نمبر|(?:\b(?:name|student|author|token|secret|e-?mail|phone|tel|address)|نام)[ \t]*[:：#=])/iu;

@@ -1,5 +1,5 @@
 import { PDFDocument, PDFName, rgb } from './assets/vendor/pdf-export.mjs';
-import { highlights, overlapping } from './markings.mjs?v=1.18.0';
+import { highlights, overlapping } from './markings.mjs?v=1.19.0';
 
 export function pdfColor(hex) {
   return rgb(...[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255));

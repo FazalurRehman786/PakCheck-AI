@@ -1,4 +1,4 @@
-# PakCheck AI web source 1.18.0
+# PakCheck AI web source 1.19.0
 
 [Use the live website](https://fazalurrehman786.github.io/PakCheck-AI/) · [Project on GitHub](https://github.com/FazalurRehman786/PakCheck-AI)
 
@@ -7,16 +7,47 @@ Powered by Fazal ur Rehman
 
 ## Use the checker
 
-1. Open the website and select **Exclude bibliography** if needed.
+1. Choose Online or Offline before uploading. Select **Exclude bibliography** if needed.
 2. Choose an English or Urdu PDF, DOCX, TXT, RTF or ODT document. The search begins when you select it. An online check sends overlapping short phrases, terms and public identifiers to third-party search providers. Together these queries can disclose much of the text. They may be logged by providers. Only use files you have permission to share.
 3. Wait for the completed comparison. Look at **Search coverage** to see the services that responded and how many article bodies were available. Open a numbered source to read matching passages side by side. Individual source percentages can overlap.
 4. Choose **Download similarity PDF** or **Download AI PDF**. To preserve an original print layout, upload a searchable PDF. Word page rendering can differ according to fonts and layout. Use the marked Word copy when you need the original DOCX structure. English AI screening is experimental. It needs at least 300 eligible words in continuous passages of at least 160 words each. No Urdu AI percentage is issued.
 
-## Instructor workspace
+## Instructor workspace 1.19
+
+Use **Upload file**, **Paste text** or **Compare files**. No payment or account is required to check a document. The original and both reports are saved in this browser by default for seven days. Change **Save on device** to 24 hours, 30 days or Off before submitting. Open **Saved reports** to search by file name. Open a report to use the numbered source panel or use the three-dot menu to download, recover the original or delete the entry. On a phone, the menu is at the top left. The new interface is available on the web and in the installable web app. The older Android APK has a separate release history.
+
+### Offline
+
+1. Open the website online in your usual browser. Select **Offline access**. Wait for the file check and select **Prepare offline access** if anything is missing. Keep approximately 35 MB free for the app, plus working space for documents. Save or install the site from the browser menu.
+2. Wait for the complete file count. Return to the same address on this device. Select **Offline** before choosing your paper. The offline choice remains in this browser until changed. An automatic fallback is also used if the browser reports no connection.
+3. **Upload file** and **Paste text** use the local indexes when offline. To measure overlap with one specific document, choose **Compare files**, select the reference first, then the submission. This mode compares only those two texts, even online.
+4. Download local reports as usual. Local storage and the offline pack are browser-specific. Browsers can evict stored data. Check readiness again after clearing data, changing browsers or updating. Internet searches, account actions, optional cloud summaries and background searches require a connection.
+
+### Member access
+
+[Create an account](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/?panel=signup) on the member site, continue with ChatGPT, choose a display name and review the account terms. Use **Redeem code** to request a code or apply a code already received. Send a contact address only if you want the owner to follow up. Never send passwords, payment PINs, private documents or the owner invitation in a contact request.
+
+The initial Pro offer is PKR 2,000 for 30 days. The owner handles payments independently and can change the public offer. There is no automatic charge. Each monthly code can be redeemed once within 30 days of issue. A renewal adds 30 days to the remaining active time. Subscribers can opt in to saving up to 100 summaries, export activity to CSV and save default bibliography and retention preferences. To use these features, check the document on the signed-in member site. The free site's local history does not transfer between addresses. The service does not sync original documents or report pages.
+
+### Owner access
+
+Open the [owner setup and dashboard](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/?panel=admin) using the account you intend to keep. Complete signup, then **Activate owner access** with the private invitation delivered separately. It works once. Store your account recovery information securely. There is no default administrator password or public owner recovery endpoint.
+
+1. Under **Offer settings**, publish a business contact or short payment instructions and confirm the displayed monthly price. This text is public.
+2. Review activation requests. Confirm payment independently. Use **Generate codes** to issue between 1 and 25 codes. Copy them immediately, then send one privately to each approved member. Only the last four characters remain visible. Revoke unused lost codes.
+3. Use the member list to pause access, restore access or end a plan. The dashboard also lists activity, pending requests, unused and redeemed codes and a count of running background jobs. It does not open members' files or private summaries. Use the same signed-in account for all future visits.
+
+### Verification on 29 December 2026
+
+The automated suite passed 58 tests, including five offline and pair checks. The worker suite separately exercised 52 account endpoint assertions against isolated SQLite, including invitation handling, access restrictions, expiry, reuse, renewals, suspension and summary isolation. In browser checks the same Urdu paragraph in two files matched 20 of 20 words. The partial English example matched 18 of 26 words. Both were controlled workflow checks. They provide no estimate of accuracy on independent papers. The tests do not establish parity with a third-party database or human authorship.
+
+Run the packaged offline tests against each built directory using `PAKCHECK_BUILD=/absolute/build/path node --test tests/offline.test.mjs`. These tests run the service worker with local build files, interrupt a download, check repair and disable the test transport to verify offline reads. A real phone's available storage and browser behavior can vary.
+
+## Reviewing a paper
 
 The original PDF or rendered Word pages appear alongside numbered sources. Select a source to jump to the matching text. On Word files this opens the corresponding text section. Choose **Page view** to return to the rendered file. Layout depends on available fonts. Text-only files use reading sections. Zoom and page navigation do not change the submitted document.
 
-An early match overview can appear while live searches continue. Wait for the finished report before using a score. The separate similarity and AI downloads remain available under **Saved checks** in this browser. AI writing analysis runs locally and is experimental for eligible English prose. Urdu similarity is supported. No external AI key is needed.
+An early match overview can appear while live searches continue. Wait for the finished report before using a score. The separate similarity and AI downloads remain available under **Saved reports** in this browser. AI writing analysis runs locally and is experimental for eligible English prose. Urdu similarity is supported. No external AI key is needed.
 
 ## Publisher and journal coverage
 
@@ -38,14 +69,14 @@ The test suite passed 53 browser-engine and storage checks plus worker checks fo
 
 A three-page sample PDF kept the same page dimensions, searchable headings and pixel-identical logo regions in the document pages of both exported reports. The browser tests included desktop and phone-sized windows, Word and PDF rendering, mixed Urdu and English, downloads and reopening saved reports. No claim of speed or coverage parity with a commercial product is made.
 
-## Saved checks and background searches
+## Saved reports and background searches
 
 1. Choose **Save on this device** before selecting the document. The default is seven days. You can choose 24 hours, 30 days or Off. PakCheck encrypts the original, progress and results in this browser. Another person using this browser profile can open them. On a shared device, choose Off.
 2. For a brief server search while the site is closed, select **Continue when I leave** for that upload. This sends up to 18 groups of overlapping phrases to PakCheck’s server for public article searches. They can reveal your writing. The original document and its images stay on the device.
 3. Wait for the message **You can leave now**. You can close the tab or turn the phone off. The server can work for up to about 30 seconds. Encrypted server results expire after 24 hours. Reopen the same website online in the same browser for the remaining searches, comparison and report generation. Unanswered requests may be retried. This option requires local saving.
-4. In **Saved checks**, select **Resume** for an interrupted check or **Open** for a completed one. Use **Original** for the unchanged file, **Similarity PDF** or **AI PDF** for separate reports, or **Delete** and **Confirm delete** to remove an entry.
+4. In **Saved reports**, select **Resume** for an interrupted check or **Open** for a completed one. Use **Original** for the unchanged file, **Similarity PDF** or **AI PDF** for separate reports, or **Delete** and **Confirm delete** to remove an entry.
 
-The latest unfinished saved search resumes automatically on return. Server work requires the optional setting. Saved checks use local browser storage and can be lost if you clear it, switch profiles, use private browsing or run out of space. Expired checks are removed when the site next refreshes the history. Download important reports separately.
+An unfinished saved search can resume on return to the online inbox. Server work requires the optional setting. Saved reports use local browser storage and can be lost if you clear it, switch profiles, use private browsing or run out of space. Expired checks are removed when the site next refreshes the history. Download important reports separately.
 
 ## Document logos
 

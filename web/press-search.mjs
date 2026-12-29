@@ -1,5 +1,5 @@
-import {tokenize,normalize} from './engine.mjs?v=1.18.0';
-import {articleLink,papers,pressKeys,scrapeLinks,topicList,lookupCode,proofWidth} from './press-list.mjs?v=1.18.0';
+import {tokenize,normalize} from './engine.mjs?v=1.19.0';
+import {articleLink,papers,pressKeys,scrapeLinks,topicList,lookupCode,proofWidth} from './press-list.mjs?v=1.19.0';
 import {gunzipSync} from './assets/vendor/fflate.mjs';
 
 const endpoint='https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/api/pakcheck/press';

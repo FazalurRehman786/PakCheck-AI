@@ -1,5 +1,5 @@
-import { scan } from './engine.mjs?v=1.18.0';
-import { detectAI } from './ai.mjs?v=1.18.0';
+import { scan } from './engine.mjs?v=1.19.0';
+import { detectAI } from './ai.mjs?v=1.19.0';
 
 export function checkSubmission(data, progress) {
   const result={};

@@ -1,8 +1,8 @@
-import {addUrduAnchors,hasUrduAnchor} from './urdu-match.mjs?v=1.18.0';
-import {tokenize,scan} from './engine.mjs?v=1.18.0';
-import {detectAI} from './ai.mjs?v=1.18.0';
+import {addUrduAnchors,hasUrduAnchor} from './urdu-match.mjs?v=1.19.0';
+import {tokenize,scan} from './engine.mjs?v=1.19.0';
+import {detectAI} from './ai.mjs?v=1.19.0';
 import {gunzipSync} from './assets/vendor/fflate.mjs';
-import {doajRecord,distinct} from './academic.mjs?v=1.18.0';
+import {doajRecord,distinct} from './academic.mjs?v=1.19.0';
 
 const gram=5;
 function key(ts,i){return ts[i].word+' '+ts[i+1].word+' '+ts[i+2].word+' '+ts[i+3].word+' '+ts[i+4].word;}
@@ -53,7 +53,7 @@ export function compare(text,structure,rows,progress=()=>{},settings={}){
  const sim=scan(text,candidates,{minimum:threshold,singleEdit:true,doubleEdit:true,urduSpacing:true,bibliography:!!settings.bibliography,references:false,quotes:false,lexical:false,sources:[],terms:[]},structure,progress);
  const skipped=rows.reduce((n,r)=>n+Math.max(0,(r.screened||0)-r.sources.length),0);
  sim.searched=usable.length+skipped;
- sim.bundledOnly=!!sim.searched&&!rows.some(r=>!r.local&&(r.sources.length||r.screened));
+ sim.bundledOnly=!!sim.searched&&!rows.some(r=>(r.fileComparison||!r.local)&&(r.sources.length||r.screened));
  sim.similarity=sim.considered>=threshold&&sim.searched?100*sim.exactWords/sim.considered:null;
  sim.candidates=candidates.length;
  sim.candidateMethod='normalized 5-word or 18-letter Urdu anchor';

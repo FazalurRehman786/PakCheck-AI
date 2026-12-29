@@ -1,7 +1,7 @@
 // PMC via NCBI E-Utilities. Only fixed endpoints receive the masked phrases.
 // Search results identify candidates. They are never positive evidence by themselves.
-import {fetchPublic,articleLicense,doiURL} from './sources.mjs?v=1.18.0';
-import {sourceKey} from './public-web.mjs?v=1.18.0';
+import {fetchPublic,articleLicense,doiURL} from './sources.mjs?v=1.19.0';
+import {sourceKey} from './public-web.mjs?v=1.19.0';
 const BASE='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
 const idRE=/^[1-9]\d{0,10}$/;
 const doiRE=/^10\.\d{4,9}\/[\w.()/:;+-]{1,170}$/i;

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/test-api.mjs && node scripts/test-press.mjs",
+    "test": "node scripts/test-api.mjs && node scripts/test-press.mjs && node scripts/test-members.mjs",
     "build": "esbuild worker/index.js --format=esm --platform=browser --target=es2022 --bundle --minify --legal-comments=inline --outfile=dist/index.js"
   },
   "dependencies": {

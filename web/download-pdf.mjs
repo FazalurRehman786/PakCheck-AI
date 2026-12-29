@@ -1,11 +1,11 @@
-import {screenSummary,sourceKind,kindNames,groupNames,GROUP_COLORS,KINDS} from './audit.mjs?v=1.18.0';
+import {screenSummary,sourceKind,kindNames,groupNames,GROUP_COLORS,KINDS} from './audit.mjs?v=1.19.0';
 import { PDFDocument, PDFArray, PDFName, PDFString, StandardFonts, fontkit, makeBidi, rgb } from './assets/vendor/pdf-export.mjs';
 import { QRCode } from './assets/vendor/qr.mjs';
-import { safeUrl } from './sources.mjs?v=1.18.0';
-import { appendOriginal, pdfColor } from './pdf-markup.mjs?v=1.18.0';
-import { sourcePages, sourceColor, aiColor, highlights, overlapping, limitedScope, percentage } from './markings.mjs?v=1.18.0';
-import { saveCopy } from './exports.mjs?v=1.18.0';
-import { screeningView } from './screening-view.mjs?v=1.18.0';
+import { safeUrl } from './sources.mjs?v=1.19.0';
+import { appendOriginal, pdfColor } from './pdf-markup.mjs?v=1.19.0';
+import { sourcePages, sourceColor, aiColor, highlights, overlapping, limitedScope, percentage } from './markings.mjs?v=1.19.0';
+import { saveCopy } from './exports.mjs?v=1.19.0';
+import { screeningView } from './screening-view.mjs?v=1.19.0';
 
 const Black=pdfColor('#181C20'), Gray=pdfColor('#515A62');
 const BOTTOM = 61;
@@ -129,7 +129,7 @@ export async function buildPDF(report, language = 'en', resources = {}, verifica
   const office=!!(report.instructor&&report.inputFormat==='docx'&&submission?.file&&!original);
   let officeIssue='';
   const [latinBytes,arabicBytes,logoBytes] = await Promise.all([
-    resources.latin || asset('pdf-latin.ttf'), resources.arabic || asset('pdf-arabic.ttf'), resources.logo || asset('icon192.png?v=1.18.0')
+    resources.latin || asset('pdf-latin.ttf'), resources.arabic || asset('pdf-arabic.ttf'), resources.logo || asset('icon192.png?v=1.19.0')
   ]);
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -326,7 +326,7 @@ export async function buildPDF(report, language = 'en', resources = {}, verifica
   async function insertPaper(){
     if(office){
       try{
-        const {renderOfficePages}=await import('./office-pages.mjs?v=1.18.0');
+        const {renderOfficePages}=await import('./office-pages.mjs?v=1.19.0');
         originals=await renderOfficePages(report,submission,doc,(pg,r,scale,height)=>{
           let left=r.x/scale;
           const text=r.text.replace(/[\r\n\t]/g,' ').slice(0,5000);

@@ -27,69 +27,39 @@ urdu['records']=[r for r in urdu['records'] if not r.get('abstractOnly') and r['
 (root/'urdu-pages.bin').write_bytes(gzip.compress(json.dumps(urdu,separators=(',',':'),ensure_ascii=False).encode(),mtime=0))
 asset('assets/vendor/word-layout.mjs','word-layout.js')
 asset('pkc21-pdf-worker.js')
-asset('pkc21-instructor-worker.js','pkc28-instructor-worker.js')
+asset('pkc21-instructor-worker.js','pkc29-instructor-worker.js')
 entry=next(dist.glob('pkc21-instructor-??????????.js'))
 js=entry.read_text()
 assert js.count('./assets/')==5, js.count('./assets/')
-js=js.replace('pkc21-instructor-worker.js','pkc28-instructor-worker.js').replace('urdu-open.bin','urdu-pages.bin')
+js=js.replace('pkc21-instructor-worker.js','pkc29-instructor-worker.js').replace('urdu-open.bin','urdu-pages.bin')
 js=js.replace('./assets/vendor/word-layout.mjs','./word-layout.js').replace('./assets/vendor/docx-parser.bin','./docx-parser.bin').replace('./assets/ocr/','./').replace('./assets/','./')
 bundle='pakcheck-'+sha256(js.encode()).hexdigest()[:12]+'.js'
 put(bundle,js)
 css=(dist/'instructor.css').read_text().replace('./assets/','./')+'\nfooter a{color:#00684e;display:inline-block;padding:7px 2px;font-weight:600;text-underline-offset:3px}footer a:hover{color:#163451}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-bottom:5px}\n'
-put('instructor.css',css)
+put('instructor.css',css+'\n.other-members{max-width:580px;margin:0 auto 9px;font-size:.8rem}.other-members summary{cursor:pointer}.other-members a{font-size:.83rem}\n')
 html=(dist/'index.html').read_text().replace('./assets/','./').replace(entry.name,bundle).replace('PakCheck AI academic integrity workspace. Compare sources, screen English text and verify references.','Check English and Urdu documents for matching passages. Download separate similarity and English AI writing reports.')
-html=html.replace('<footer>Powered','<footer><nav aria-label="Downloads and credits"><a href="'+apk+'">Download Android APK</a><a href="'+gh+'/releases">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered')
+# Preserve the previously linked portal for its existing members. Its
+# accounts and passes are separate and it cannot claim this site's owner.
+existing='https://pakcheck.fazal-ur-reh-4234.chatgpt.site'
+previous='<details class="other-members"><summary>Existing account on the separate PakCheck portal?</summary><p>Use the original portal for its accounts and codes. It has a separate subscription offer.</p><nav aria-label="Separate PakCheck portal"><a href="'+existing+'/membership#signup">Original signup</a><a href="'+existing+'/membership">Original sign-in and plan</a><a href="'+existing+'/redeem">Original code redemption</a></nav></details>'
+html=html.replace('<footer>Powered','<footer>'+previous+'Powered')
+html=html.replace('</details>Powered','</details><nav aria-label="Downloads and credits"><a href="'+apk+'">Download Android APK</a><a href="'+gh+'/releases">Release notes</a><a href="./THIRD_PARTY_NOTICES.txt">Credits</a></nav>Powered')
 html=html.replace('<title>PakCheck','<link rel="canonical" href="'+home+'">\n  <title>PakCheck')
 put('index.html',html)
 put('manifest.webmanifest',(dist/'manifest.webmanifest').read_text().replace('./assets/','./'))
-assert all('chatgpt.site' not in f.read_text(errors='ignore').lower().replace('https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site','') for f in root.iterdir() if f.is_file() and f.suffix in {'.html','.js','.css','.webmanifest'})
-swsrc="""const CACHE='pakcheck-pages-v1.18.0-'+STAMP;
-const paths=FILES;
-const root=new URL(self.registration.scope);
-const approved=new Set(paths.map(p=>new URL(p,root).href));
-const first=paths.filter(p=>!/traineddata|tesseract-core|worker.min.js|word-layout|docx-parser|\\.ttf/.test(p));
-self.addEventListener('install',event=>event.waitUntil((async()=>{
- const cache=await caches.open(CACHE);
- for(let i=0;i<first.length;i+=3)await Promise.allSettled(first.slice(i,i+3).map(async name=>{
-   const file=new URL(name,root);
-   const res=await fetch(file,{cache:'no-cache'});
-   if(res.ok&&res.type==='basic')await cache.put(file,res);
- }));
- await self.skipWaiting();
-})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('pakcheck-pages-v')&&key!==CACHE)await caches.delete(key);
- await self.clients.claim();
-})()));
-self.addEventListener('fetch',event=>{
- const r=event.request,u=new URL(r.url);
- if(r.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
- if(r.mode==='navigate'){
-  if(![root.pathname,root.pathname+'index.html'].includes(u.pathname))return;
-  event.respondWith(fetch(r).catch(async()=>await (await caches.open(CACHE)).match(new URL('index.html',root))||Response.error()));
-  return;
- }
- if(!approved.has(u.href))return;
- event.respondWith((async()=>{
-  const cache=await caches.open(CACHE),hit=await cache.match(r);
-  if(hit)return hit;
-  const res=await fetch(r);
-  if(res.ok&&res.type==='basic')try{await cache.put(r,res.clone());}catch{}
-  return res;
- })());
-});
-"""
+assert all('chatgpt.site' not in f.read_text(errors='ignore').lower().replace('https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site','').replace(existing,'') for f in root.iterdir() if f.is_file() and f.suffix in {'.html','.js','.css','.webmanifest'})
+swsrc=(app/'web/sw.js').read_text().replace('pakcheck-assets-v','pakcheck-pages-v')
+notices=[p for p in sorted((app/'licenses').glob('*')) if p.is_file()]
+(root/'THIRD_PARTY_NOTICES.txt').write_text(''.join(p.name+'\n\n'+p.read_text(encoding='utf-8')+'\n\n' for p in notices),encoding='utf-8')
 files=sorted(f.name for f in root.iterdir() if f.is_file() and f.name!='sw.js')
-paths=[x if x not in ('pk-press.bin','pk-en.bin','pk-ur.bin','ai-model.json','instructor.css','icon192.png','icon512.png','manifest.webmanifest') else x+'?v=1.18.0' for x in files]
+paths=[x if x not in ('pk-press.bin','pk-en.bin','pk-ur.bin','ai-model.json','instructor.css','icon192.png','icon512.png','manifest.webmanifest') else x+'?v=1.19.0' for x in files]
 stamp=sha256(b''.join((root/f).read_bytes() for f in files)).hexdigest()[:12]
-put('sw.js',swsrc.replace('STAMP',repr(stamp)).replace('FILES',json.dumps(paths)))
-assert len(files)==24,len(files)
+swsrc=swsrc.replace("const build='source';","const build='"+stamp+"';")
+put('sw.js',re.sub(r'^const paths=.*$',"const paths="+json.dumps(paths)+";",swsrc,flags=re.M))
+assert len(files)==25,len(files)
 assert (root/bundle).is_file() and bundle in html and "chatgpt.com" not in html
 assert [x for x in root.iterdir() if x.suffix.lower() in ['.pem','.apk','.zip','.docx','.pdf','.aab','.env']]==[]
 for f in root.glob('*.js'):
  subprocess.run(['node','--input-type=module','--check'],stdin=f.open('rb'),stderr=subprocess.PIPE,check=True)
 print('Checked',len(files)+1,'public app files,',sum(f.stat().st_size for f in root.iterdir()),'bytes. Entry point',bundle)
 print(sorted(f.name for f in root.iterdir()))
-
-notices=[p for p in sorted((app/'licenses').glob('*')) if p.is_file()]
-(root/'THIRD_PARTY_NOTICES.txt').write_text(''.join(p.name+'\n\n'+p.read_text(encoding='utf-8')+'\n\n' for p in notices),encoding='utf-8')

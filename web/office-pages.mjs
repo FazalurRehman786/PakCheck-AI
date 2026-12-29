@@ -1,7 +1,7 @@
 // Draw the actual Word layout in a detached canvas. No Office file is
 // uploaded for conversion. Keep a searchable layer below each painted page.
-import {markedWord} from './word-export.mjs?v=1.18.0';
-import {checkZip} from './extract.mjs?v=1.18.0';
+import {markedWord} from './word-export.mjs?v=1.19.0';
+import {checkZip} from './extract.mjs?v=1.19.0';
 let parser=null;
 async function loadEngine(){
  const moduleURL=new URL('./assets/vendor/word-layout.mjs',import.meta.url);

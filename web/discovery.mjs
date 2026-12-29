@@ -1,4 +1,4 @@
-import { tokenize } from './engine.mjs?v=1.18.0';
+import { tokenize } from './engine.mjs?v=1.19.0';
 
 const BOILERPLATE = /^(?:references|bibliography|works cited|literature cited|حوالہ[ \t]*جات|کتابیات|مراجع)[ \t:]*$/imu;
 const COMMON = new Set('the a an in on at to for of from or and but that this is was are were as it with by which these those their can may be has have had will also may would authors study results paper research fig figure'.split(' '));

@@ -2,16 +2,34 @@
 
 The GitHub Pages app uses this HTTPS worker for public listings and supported article links. Background phrase searching is opt-in. The worker uses fetch, Web Crypto, a D1-compatible SQL binding named `DB` and `ctx.waitUntil`. The static build has a separate lifecycle. Hosting its files alone does not create a worker.
 
+## Accounts and owner administration
+
+This service also serves optional membership at the account origin. Apply both SQL migrations in order on the same D1 binding. Serve the member app and API together behind the supported Sites authentication boundary. The public GitHub Pages app remains a free checker and links to the separate member origin. The owner dashboard is at `/?panel=admin`.
+
+**Deployment boundary.** The host must strip untrusted identity headers and supply a stable authenticated visitor ID in `oai-authenticated-user-id`. Never expose an unprotected worker with this header trusted directly from the internet. On a different host, replace that boundary with a validated server-side authentication integration before enabling accounts. Do not accept identity, plan or role in the client body. Set the hosted origin in `web/portal.mjs`, the allowed public site in `worker/members.mjs` and the other URL and CSP settings when forking. The static preview alone cannot perform account management.
+
+**Private owner enrollment.** For a new instance generate a long random, single-use invitation with a secure password manager. Compute the lowercase hexadecimal SHA-256 digest of the UTF-8 text `pakcheck/owner/v1/` followed immediately by the trimmed invitation. Store the digest in the server secret `PAKCHECK_OWNER_DIGEST`. Do not store the plaintext invitation in source, logs, a command line, a query string or a client variable. After enrollment a unique database row prevents a second claim. Existing owner access depends on the original sign-in identity and production database. Preserve both on upgrades. Rotating an invitation cannot take over an assigned dashboard.
+
+| Endpoint | Access and purpose |
+| --- | --- |
+| GET /api/pakcheck/offer | Public offer title, amount in PKR and optional contact |
+| GET /api/pakcheck/account | Sign-in state and the signed-in visitor's profile and summaries |
+| POST /api/pakcheck/account | Same-origin JSON with the X-PakCheck header set to dashboard. The server authorizes every action. |
+
+Account actions include join, profile, claim, redeem, request, cancelRequest, defaults, summary, removeSummary and close. Owner actions include dashboard, issue, revoke, resolve, offer, pause, restore and end. See `scripts/test-members.mjs` for request and response examples using test identities and an in-memory database. Never run the test fixtures against production. Responses are marked private and no-store. The application service worker excludes the account and sign-in endpoints. Summary records are member-supplied, so they cannot certify the authenticity of a report.
+
+**Maintenance.** Back up the database privately before migrations. Preserve `pc_management`, activation history and redeemed code state. Run the automated checks before updates and test with a separate staging instance and its own invitation. Switch back to the prior known-good app version on a failed release. Keep membership tables in place and do not restore an old list of unclaimed codes. After recovery, reconcile unused codes and memberships before issuing new codes. No payment provider or OpenAI API key is required.
+
 ## Run the checks
 
 Use Node 24. In this directory run `npm ci`, `npm test`, then `npm run build`. Tests use an in-memory SQLite database and isolated network fixtures. The built server calls real external providers. No user file or production credential is needed.
 
 ## Deploy your own service
 
-1. Choose a worker host with the bindings above and create an empty D1 database. Run the SQL in `drizzle/0000_search.sql` on it once. Ensure foreign keys are enforced. Bind this database as `DB` to the worker.
+1. Choose a worker host with the bindings above and create an empty D1 database. Apply `drizzle/0000_search.sql` followed by `drizzle/0001_members.sql` once. Ensure foreign keys are enforced. Bind this database as `DB` to the worker.
 2. In `worker/index.js`, set `at` to your HTTPS website origin without a path and `home` to your site URL. Build and publish `dist/index.js` as a module worker. The optional ASSETS binding serves existing site assets outside the API path. Without it, other paths redirect to the configured website.
 3. Visit the worker path `/api/pakcheck/v1` and verify that the response contains `"available":true`. Update the client URL and Content Security Policy as described in the parent README. Build and host the web app over HTTPS. Test with a public sample before enabling it for other users.
-4. Monitor request limits, error counts, CPU and storage. Keep request and response bodies out of logs. For a larger installation, implement independent scheduled deletion, stronger admission controls, a durable work queue and a cost limit before increasing traffic. The included service has no account system or billing. Use separate origins for projects with different trust levels.
+4. Monitor request limits, error counts, CPU and storage. Keep request and response bodies out of logs. For a larger installation, implement independent scheduled deletion, stronger admission controls, a durable work queue and a cost limit before increasing traffic. The member service uses the trusted host for authentication and has no automatic billing. Use separate origins for projects with different trust levels.
 
 ## Protocol and retention
 

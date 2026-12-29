@@ -1,3 +1,4 @@
+import {members} from "./members.mjs";
 import {pressService} from './press.mjs';
 import {providers} from './lib/full-text.mjs';
 import {tokenize} from './lib/engine.mjs';
@@ -97,6 +98,7 @@ async function work(db,id,key,batches,begin){
 }
 async function api(request,env,ctx){
  const url=new URL(request.url);
+ if(url.pathname==='/api/pakcheck/account'||url.pathname==='/api/pakcheck/offer')return members(request,env,ctx);
  if(url.pathname==='/api/pakcheck/discover')return response({error:'retired'},410);
  if(url.pathname==='/api/pakcheck/press'){
   const origin=request.headers.get('origin');

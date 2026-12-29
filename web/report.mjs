@@ -1,9 +1,9 @@
-import {screenSummary} from './audit.mjs?v=1.18.0';
+import {screenSummary} from './audit.mjs?v=1.19.0';
 import { QRCode } from './assets/vendor/qr.mjs';
-import { safeUrl } from './sources.mjs?v=1.18.0';
-import { reportPart, highlights, sourceColor, sourcePages, limitedScope, percentage } from './markings.mjs?v=1.18.0';
-import { saveCopy } from './exports.mjs?v=1.18.0';
-import { screeningView } from './screening-view.mjs?v=1.18.0';
+import { safeUrl } from './sources.mjs?v=1.19.0';
+import { reportPart, highlights, sourceColor, sourcePages, limitedScope, percentage } from './markings.mjs?v=1.19.0';
+import { saveCopy } from './exports.mjs?v=1.19.0';
+import { screeningView } from './screening-view.mjs?v=1.19.0';
 
 export function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -42,10 +42,10 @@ export function downloadButtons(report,language,actions={},verification=()=>veri
       try {
         const part=reportPart(report,mode);
         if (extension==='docx') {
-          const {markedWord}=await import('./word-export.mjs?v=1.18.0');
+          const {markedWord}=await import('./word-export.mjs?v=1.19.0');
           saveCopy(await markedWord(part,mode,actions.submission),part,'docx');
         } else {
-          const {downloadPDF}=await import('./download-pdf.mjs?v=1.18.0');
+          const {downloadPDF}=await import('./download-pdf.mjs?v=1.19.0');
           await downloadPDF(part,language,verification(),actions.submission);
         }
       } catch (error) {
@@ -380,7 +380,7 @@ export async function renderReport(region, report, language, actions = {}) {
         visible=panel;reader.append(panel);
         panel.append(el('p',local('Preparing preview…','رپورٹ تیار ہو رہی ہے…'),'muted'));
         try{
-          const {renderPreview}=await import('./preview.mjs?v=1.18.0');
+          const {renderPreview}=await import('./preview.mjs?v=1.19.0');
           if(panel!==visible||!panel.isConnected)return;
           panel.replaceChildren();
           await renderPreview(panel,part,actions.submission,language,verificationValue);

@@ -33,21 +33,12 @@ html=(src/'index.html').read_text()
 html=re.sub(r'src="\./instructor\.mjs\?v=[^"]+"','src="./'+entry+'"',html)
 for name in ['index.html','check.html','instructor.html','worldwide.html','full-text.html','reports.html','instructor-review.html','english-reports.html','preserve-layout.html']:
  (dst/name).write_text(html)
-sw=(src/'sw.js').read_text()
-sw=sw.replace("const VERSION = 'pakcheck-assets-v' + RELEASE;","const VERSION = 'pakcheck-assets-v' + RELEASE + '-"+stamp+"';")
-sw=re.sub(r'const VERSIONED = \[.*?\];',"const VERSIONED = ['./instructor.css','./assets/ai-model.json'];",sw,flags=re.S)
-sw=sw.replace("const HOME = [","const HOME = [\n  './"+entry+"','./pkc21-instructor-worker.js','./pkc21-pdf-worker.js','./instructor.html','./check.html','./worldwide.html','./full-text.html','./reports.html','./instructor-review.html','./english-reports.html','./preserve-layout.html',")
-sw=sw.replace("'./assets/vendor/pdf.mjs','./assets/vendor/pdf.worker.mjs',","")
-sw=sw.replace("    .then(()=>self.skipWaiting())","""    .then(async()=>{
-      const cache=await caches.open(VERSION);
-      for(const url of HOME){
-        const response=await cache.match(url);
-        const type=response?.headers.get('Content-Type')||'';
-        if(!response||(!url.endsWith('.html')&&url!=='./'&&type.includes('text/html'))){
-          await caches.delete(VERSION);throw new Error('Release unavailable');
-        }
-      }
-      return self.skipWaiting();
-    })""")
+
+assets=sorted(str(f.relative_to(src)) for f in (src/'assets').rglob('*') if f.is_file() and f.suffix!='.txt' and (f.suffix!='.mjs' or f.name=='word-layout.mjs'))
+files=['index.html','instructor.css','manifest.webmanifest',entry,'pkc21-instructor-worker.js','pkc21-pdf-worker.js',*assets]
+paths=[x+'?v=1.19.0' if x.split('/')[-1] in ('pk-press.bin','pk-en.bin','pk-ur.bin','ai-model.json','instructor.css','icon192.png','icon512.png','manifest.webmanifest') else x for x in files]
+fingerprint=hashlib.sha256(b''.join((dst/f).read_bytes() for f in files)).hexdigest()[:12]
+sw=(src/'sw.js').read_text().replace("const build='source';","const build='"+fingerprint+"';")
+sw=re.sub(r'^const paths=.*$',"const paths="+json.dumps(paths)+";",sw,flags=re.M)
 (dst/'sw.js').write_text(sw)
 print('Hosted entry',entry)

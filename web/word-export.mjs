@@ -1,6 +1,6 @@
 import { unzipSync,zipSync } from './assets/vendor/fflate.mjs';
-import { checkZip, readOffice } from './extract.mjs?v=1.18.0';
-import { highlights, overlapping } from './markings.mjs?v=1.18.0';
+import { checkZip, readOffice } from './extract.mjs?v=1.19.0';
+import { highlights, overlapping } from './markings.mjs?v=1.19.0';
 
 const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const XML='http://www.w3.org/XML/1998/namespace';

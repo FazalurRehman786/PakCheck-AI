@@ -1,4 +1,4 @@
-import {execute} from './instructor-engine.mjs?v=1.18.0';
+import {execute} from './instructor-engine.mjs?v=1.19.0';
 self.onmessage=async ({data})=>{
  const {seq}=data;
  try{

@@ -1,6 +1,6 @@
-import {matchSpacing} from './urdu-match.mjs?v=1.18.0';
-import {auditMatches} from './audit.mjs?v=1.18.0';
-export const VERSION = 'pakcheck-match/1.18.0';
+import {matchSpacing} from './urdu-match.mjs?v=1.19.0';
+import {auditMatches} from './audit.mjs?v=1.19.0';
+export const VERSION = 'pakcheck-match/1.19.0';
 export const MAX_WORDS = 150_000;
 // Keep the offsets of discretionary hyphenation, including the line break.
 const WORD = /[\p{L}\p{Nd}](?:[\p{L}\p{M}\p{Nd}\u200b-\u200f\u2060\ufeff]|\u00ad|[-\u2010][ \t]*\r?\n[ \t]*(?=\p{Ll}))*/gu;

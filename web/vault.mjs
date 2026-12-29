@@ -53,7 +53,7 @@ export async function historyList(){
  for(const entry of rows){
   if(entry.expires<=Date.now()){await discard(entry.id);continue;}
   const {id,key,created,expires,state,info}=entry;
-  try{out.push({id,created,expires,state,hasAI:!!entry.hasAI,...await unseal(key,id,'info',info)});}
+  try{out.push({id,created,expires,state,hasAI:!!entry.hasAI,summary:entry.summary?await unseal(key,id,'summary',entry.summary):null,...await unseal(key,id,'info',info)});}
   catch{out.push({id,created,expires,state:'unreadable',name:'Unreadable saved item'});}
  }
  return out.sort((a,b)=>b.created-a.created);
@@ -69,6 +69,10 @@ function wrap(db,entry){
  async function write(part,value,state){
   check();
   const sealed=await seal(key,id,part,value);
+  const report=state==='ready'?value?.similarity:null,match=report?.similarity;
+  const summary=match?await seal(key,id,'summary',{words:report.words,
+   mode:report.fullSearch?.offline?'Local':'Online',
+   similarity:match.bundledOnly&&!match.exactWords?null:match.similarity}):null;
   const tx=db.transaction(['jobs','parts'],'readwrite');
   const jobs=tx.objectStore('jobs'),parts=tx.objectStore('parts');
   const lookup=jobs.get(id);
@@ -83,7 +87,7 @@ function wrap(db,entry){
     parts.delete([id,'preliminary']);
     parts.delete([id,'settings']);
    }
-   if(state)jobs.put({...saved,state,hasAI:state==='ready'&&!!value.ai});
+   if(state)jobs.put({...saved,state,summary,hasAI:state==='ready'&&!!value.ai});
   };
   await done(tx);
   if(!active)throw Error('This check has expired, completed or been deleted.');

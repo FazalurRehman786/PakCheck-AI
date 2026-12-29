@@ -1,7 +1,7 @@
 // Direct, credential-free public APIs. No user-supplied URL is fetched here.
 // Keep results as plain text and require on-device positional verification.
-import {fetchPublic,doiURL,safeUrl} from './sources.mjs?v=1.18.0';
-import {wikiResults,stackPost,blueskyPost,sourceKey,mastodonPost} from './public-web.mjs?v=1.18.0';
+import {fetchPublic,doiURL,safeUrl} from './sources.mjs?v=1.19.0';
+import {wikiResults,stackPost,blueskyPost,sourceKey,mastodonPost} from './public-web.mjs?v=1.19.0';
 
 const list=x=>Array.isArray(x)?x:x==null?[]:[x];
 const endpoint=(url,args)=>url+'?'+new URLSearchParams(args);

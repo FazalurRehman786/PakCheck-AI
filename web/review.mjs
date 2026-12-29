@@ -1,6 +1,6 @@
-import {sourceColor,percentage,limitedScope} from './markings.mjs?v=1.18.0';
-import {safeUrl} from './sources.mjs?v=1.18.0';
-import {kindNames,sourceKind,KINDS,groupNames} from './audit.mjs?v=1.18.0';
+import {sourceColor,percentage,limitedScope} from './markings.mjs?v=1.19.0';
+import {safeUrl} from './sources.mjs?v=1.19.0';
+import {kindNames,sourceKind,KINDS,groupNames} from './audit.mjs?v=1.19.0';
 
 function el(tag,parent,value,css){
  const item=document.createElement(tag);

@@ -1,5 +1,5 @@
 import { unzipSync } from './assets/vendor/fflate.mjs';
-import { pageText, ocrText, protectedImages } from './pdf-layout.mjs?v=1.18.0';
+import { pageText, ocrText, protectedImages } from './pdf-layout.mjs?v=1.19.0';
 
 const MAX_FILE = 26 * 1024 * 1024;
 const MAX_XML = 24 * 1024 * 1024;

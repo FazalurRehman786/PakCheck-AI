@@ -1,4 +1,4 @@
-import { tokenize } from './engine.mjs?v=1.18.0';
+import { tokenize } from './engine.mjs?v=1.19.0';
 
 export const FEATURE_VERSION = 'stylometry-1';
 export const MIN_AI_WORDS = 160;

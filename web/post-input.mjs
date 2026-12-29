@@ -1,5 +1,5 @@
-import {tokenize} from './engine.mjs?v=1.18.0';
-import {safeUrl} from './sources.mjs?v=1.18.0';
+import {tokenize} from './engine.mjs?v=1.19.0';
+import {safeUrl} from './sources.mjs?v=1.19.0';
 export function postComparison(link,excerpt){
  const text=String(excerpt||'').trim();
  const raw=String(link||'').trim();

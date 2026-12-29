@@ -1,9 +1,9 @@
-import {scheduleWorldwide,spread,urduTopics,socialTopics,halLookup} from './world.mjs?v=1.18.0';
+import {scheduleWorldwide,spread,urduTopics,socialTopics,halLookup} from './world.mjs?v=1.19.0';
 // Only public records with readable comparison text are eligible for a match.
-import {suggestPhrases} from './discovery.mjs?v=1.18.0';
-import {tokenize} from './engine.mjs?v=1.18.0';
-import {safeUrl,doiURL,fetchPublic,pmcRecords} from './sources.mjs?v=1.18.0';
-import {searchPlosPhrases,suggestedLinks,fetchSourceLinks,sourceKey,clearPublicCache} from './public-web.mjs?v=1.18.0';
+import {suggestPhrases} from './discovery.mjs?v=1.19.0';
+import {tokenize} from './engine.mjs?v=1.19.0';
+import {safeUrl,doiURL,fetchPublic,pmcRecords} from './sources.mjs?v=1.19.0';
+import {searchPlosPhrases,suggestedLinks,fetchSourceLinks,sourceKey,clearPublicCache} from './public-web.mjs?v=1.19.0';
 
 const plain=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 const urdu=/\p{Script=Arabic}/u;

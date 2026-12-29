@@ -1,5 +1,5 @@
-import {highlights,matchRanges,overlapping,percentage,limitedScope,sourceColor} from './markings.mjs?v=1.18.0';
-import {safeUrl} from './sources.mjs?v=1.18.0';
+import {highlights,matchRanges,overlapping,percentage,limitedScope,sourceColor} from './markings.mjs?v=1.19.0';
+import {safeUrl} from './sources.mjs?v=1.19.0';
 
 // Text sections preserve every offset, including spaces, newlines and surrogate pairs.
 export function sections(text,size=2300){
@@ -82,7 +82,7 @@ export function createReader(){
      const ctx=canvas.getContext('2d');
      await pg.render({canvasContext:ctx,viewport:vp}).promise;
      if(ticket!==render)return;
-     const {markedRectangles}=await import('./pdf-markup.mjs?v=1.18.0');
+     const {markedRectangles}=await import('./pdf-markup.mjs?v=1.19.0');
      if(ticket!==render)return;
      const measure=document.createElement('canvas').getContext('2d');
      for(const box of markedRectangles(ranges[page],marks,model.text,measure)){
@@ -153,7 +153,7 @@ export function createReader(){
     if(key!==serial){await doc.destroy();return;}
     pdf=doc;if(!selected)mode='pdf';
    }else if(entry.file.name.toLowerCase().endsWith('.docx')){
-    const {openWord}=await import('./office-pages.mjs?v=1.18.0');
+    const {openWord}=await import('./office-pages.mjs?v=1.19.0');
     const doc=await openWord(marked,entry);
     if(key!==serial){doc.destroy();return;}
     if(word)word.destroy();

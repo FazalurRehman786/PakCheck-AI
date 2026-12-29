@@ -1,5 +1,5 @@
-import { doiURL, fetchPublic, safeUrl, pmcRecords } from './sources.mjs?v=1.18.0';
-import { cleanPhrase, MAX_PHRASES } from './discovery.mjs?v=1.18.0';
+import { doiURL, fetchPublic, safeUrl, pmcRecords } from './sources.mjs?v=1.19.0';
+import { cleanPhrase, MAX_PHRASES } from './discovery.mjs?v=1.19.0';
 
 const plos = 'https://api.plos.org/search';
 const mastodon = 'https://mastodon.social/api/v1';
