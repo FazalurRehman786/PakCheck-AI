@@ -1,0 +1,19 @@
+{
+  "name": "pakcheck-members",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/subscriptions.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.6",
+    "@netlify/identity": "^2.0.1",
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.12",
+    "stripe": "^22.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}

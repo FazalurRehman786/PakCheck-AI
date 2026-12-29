@@ -1,0 +1,12 @@
+dist/
+site.tar.gz
+node_modules/
+.dev.vars*
+.env*
+*.sqlite*
+.wrangler/
+.preview-*/
+
+public/
+private/
+.netlify/

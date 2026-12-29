@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123449"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'">
+<title>Membership · PakCheck AI</title>
+<link rel="icon" href="/icon192.png"><link rel="stylesheet" href="/membership.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="/"><img src="/icon192.png" width="40" height="40" alt="">PakCheck <span>AI</span></a><nav><a href="/membership">Membership</a><a href="/redeem">Redeem code</a><a id="adminNav" href="/admin" hidden>Admin</a><button class="quiet" id="signout" hidden>Sign out</button></nav></div></header>
+<main>
+<div class="top"><h1 id="heading">PakCheck Pro</h1><p id="intro">Sign in with Google and activate Pro to check documents.</p></div>
+<div id="message" role="status" hidden></div>
+<section id="identity" class="identity panel" hidden>
+  <div class="identity-copy"><div class="eyeline"><span class="label">Account</span><span class="pill" id="tier"></span></div>
+    <h2 id="name">Sign up or sign in</h2>
+    <p id="accountNote">Use your Google account. Checks require a subscription or a monthly code.</p>
+  </div>
+  <div class="align">
+    <button id="sign" class="secondary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.6 12.3q0-1.2-.22-2.3H12v4.3h6q-.45 2.15-2.25 3.34v2.8h3.6q3.25-3 3.25-8.14"/><path fill="#34a853" d="M12 23q4.44 0 7.35-2.56l-3.6-2.8A6.68 6.68 0 0 1 5.8 14H2v2.9Q5.2 23 12 23"/><path fill="#fbbc05" d="M5.8 14a6.61 6.61 0 0 1 0-4.1V7.05H2a11 11 0 0 0 0 9.85z"/><path fill="#ea4335" d="M12 5.3q2.55 0 4.23 1.62L19.4 3.8A10.9 10.9 0 0 0 2 7.05L5.8 10Q7.6 5.3 12 5.3"/></svg>Continue with Google</button>
+    <a href="/check" class="action primary" id="checker" hidden>Check a document</a>
+  </div>
+</section>
+<div class="plans" id="panels" hidden>
+<section aria-labelledby="plan-heading" class="pro">
+  <svg class="art" aria-hidden="true" width="180" height="180" viewBox="0 0 180 180" fill="none"><g stroke="#79dfbc" opacity=".42"><circle cx="109" cy="73" r="78"/><circle cx="109" cy="73" r="63"/><circle cx="109" cy="73" r="48"/></g><g transform="rotate(12 112 73)"><rect x="75" y="30" width="65" height="82" rx="7" fill="#164f57" stroke="#8ac6b5" stroke-width="2"/><rect x="84" y="23" width="65" height="82" rx="7" fill="#ecfffa"/><path d="M96 41h26m-26 12h40m-40 11h33m-33 11h15" stroke="#5e9589" stroke-width="4" stroke-linecap="round"/></g><circle cx="141" cy="99" r="20" fill="#8de8bf" stroke="#13464d" stroke-width="4"/><path d="m132 99 6 6 12-13" stroke="#064639" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 id="plan-heading">Pro with Stripe</h2>
+  <div class="price"><b>$10</b><span>USD / month</span></div>
+  <ul><li>Unlimited checks and reports</li><li>Live searches across supported publishers</li><li>Background searches for up to 30 seconds after you leave</li></ul>
+  <p class="info" id="details">Renews monthly until cancelled. Manage or cancel your subscription in Stripe.</p>
+  <button class="light" id="inactive" disabled hidden>Subscribe with Stripe</button>
+  <button id="subscribe" class="light" hidden>Subscribe with Stripe</button>
+  <button id="manage" class="light" hidden>Manage billing</button>
+  <button class="light" id="subscribeLogin" hidden>Sign in to subscribe</button>
+  <p id="stripeNote" class="small"></p>
+</section>
+<div class="right">
+<section class="panel" id="redeem" aria-labelledby="redeem-title">
+  <div class="mark"><svg viewBox="0 0 26 26" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6h20v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6z"/><path d="M16 6v3m0 2v4m0 2v3"/></svg></div>
+  <h2 id="redeem-title">Redeem a code</h2>
+  <p id="redeemNote">Got a code on WhatsApp? Unlock all Pro tools for one month. No card, checkout or automatic renewal.</p>
+  <a class="action primary" id="openCode" href="/redeem">Redeem code</a>
+  <form id="redeemForm" hidden>
+    <label for="code">PakCheck access code</label>
+    <input id="code" name="code" required autocomplete="off" spellcheck="false" maxlength="46" placeholder="PC-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters">
+    <button class="primary" type="submit">Redeem code</button>
+  </form>
+  <p id="passStatus" role="status" hidden></p>
+
+  <div id="requestRow" hidden>
+    <a id="request" target="_blank" rel="noopener noreferrer" class="action secondary">Request a code on WhatsApp</a>
+  </div>
+</section>
+</div></div>
+<div id="dashboard" hidden>
+<div class="stats" aria-label="Account summary">
+<div><span>Members</span><b id="totalMembers">0</b></div>
+<div><span>Active Pro</span><b id="active">0</b></div>
+<div><span>Unused codes</span><b id="unused">0</b></div>
+<div><span>Redeemed</span><b id="used">0</b></div>
+</div>
+<section id="issue" class="panel" hidden>
+ <span class="label">Owner tools</span><h2>Issue a Pro code</h2>
+ <p>Generate a single-use code, then copy the message and send it privately on WhatsApp. The month starts when the recipient redeems it. Save your copy before leaving this page.</p>
+ <button class="secondary" id="generate">Generate one code</button>
+ <div id="newPass" hidden><output id="issued"></output><div class="copyActions"><button class="primary" id="copyMessage">Copy WhatsApp message</button><button class="secondary" id="copy">Copy code only</button></div>
+ <p id="copyResult" role="status" hidden></p><textarea id="manualCopy" rows="6" readonly aria-label="Select and copy this message" hidden></textarea></div>
+</section>
+<section class="panel ledger">
+<div class="ledgerHead"><h2>Account activity</h2><button id="refresh" class="quiet">Refresh</button></div>
+<div class="tabs"><button id="showCodes" aria-pressed="true">Access codes</button><button id="showMembers" aria-pressed="false">Members</button></div>
+<div class="scroll"><table><thead id="cols"></thead><tbody id="entries"></tbody></table></div>
+<div class="pager"><button id="prev" class="quiet">Previous</button><span id="page"></span><button id="next" class="quiet">Next</button></div>
+</section>
+</div>
+<p class="privacy">Documents and saved reports stay in this browser. Signing out does not clear saved reports on this device. Online searches may share phrases with search services.</p>
+<noscript>Enable JavaScript to manage your account.</noscript>
+</main>
+<script type="module" src="/membership.js"></script>
+</body></html>

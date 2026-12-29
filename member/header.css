@@ -1,0 +1,4 @@
+.links #accountLink{background:#00664e;color:white;padding:10px 15px;border-radius:9px}
+.links a[hidden]{display:none!important}
+.header-inner .links{gap:15px}
+@media(max-width:800px){.header-inner{flex-wrap:wrap;gap:10px}.header-inner .page-kind{display:none}.links{flex-wrap:wrap}}

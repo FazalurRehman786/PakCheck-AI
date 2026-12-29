@@ -1,79 +1,19 @@
-# PakCheck AI
+# PakCheck Pro
 
-**Academic Integrity. Authentic Research.**
+This is the Google sign-in edition of PakCheck AI for Netlify. The checker and its JavaScript are served by a function after a server-side membership check. Public pages include /membership, /redeem and /admin. Administration uses a verified Google account, an exact normalized email match and a permanent identity binding. The administrator also needs a subscription or a code to check documents.
 
-PakCheck AI compares English and Urdu documents with available sources. Download a similarity report to review text matches and a separate AI writing report to examine patterns in eligible English prose.
+## Hosting
 
-[Open the website](https://fazalurrehman786.github.io/PakCheck-AI/) · [Second website](https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site/) · [Android downloads](https://github.com/FazalurRehman786/PakCheck-AI/releases)
+Use Node 24, npm ci and npm run build. The production branch for this edition is pakcheck-pro. Netlify publishes public/ and includes private/ only in the portal function. Enable Netlify Identity with open registration, confirmed email addresses and Google as an external provider. Netlify Database handles Postgres migrations from netlify/database/migrations. Check login, a single-use code and a Pro check before switching old links.
 
-## Website 1.18
+## Accounts
 
-Choose one paper to begin searching. You do not need to supply a reference abstract, title or DOI. Open a numbered source on the results page to read the two passages side by side. Select **Download similarity PDF** for the full report with the highlighted submission, linked sources and search coverage.
+Sign in at /admin with the designated Google account. Use Generate one code and copy the WhatsApp message before leaving. Only the last four characters and a digest are retained. A code lasts one calendar month from redemption, with no card or automatic renewal. The dashboard shows subscriptions, expiry and code use. Revocation applies only to unused codes. Check volume has no monthly quota. The original per-document, background processing and abuse protections still apply.
 
-- PakCheck sends overlapping five-word queries to [NCBI PubMed Central](https://pmc.ncbi.nlm.nih.gov/tools/developers/), [Europe PMC](https://europepmc.org/RestfulWebService) and [PLOS](https://api.plos.org/). Other providers receive selected terms. A successful search can return zero candidate articles.
-- The online journal checks compare article body text, excluding records containing only abstracts, descriptions or index snippets. An identical passage found through more than one database counts once in the overall score. An optional comparison against a pasted post is labeled separately.
-- NCBI retrieval allows up to 48 article IDs per document. Europe PMC and PLOS also have result limits. Long articles may be shortened. Access rules, language, search ranking, connection failures and API limits affect coverage. PakCheck has no access to Turnitin's private submission database. Its similarity scores are independent.
-- Citation and quotation groups reflect nearby markers and require review. For large papers, wait for the final report. An early PDF may contain only partial results.
+## Subscription setup
 
-## Instructor workspace
+Use a separate sandbox and database for testing. Keep payment keys in server runtime secrets. Set STRIPE_MODE, STRIPE_SECRET_KEY, STRIPE_PRICE_ID and STRIPE_WEBHOOK_SECRET to enable the integration in the correct environment. The URL variable comes from Netlify. Configure a licensed USD 10 monthly price and Stripe customer portal. Enable checkout.session.completed, checkout.session.expired, customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, customer.subscription.paused, customer.subscription.resumed, invoice.paid and invoice.payment_failed at /api/stripe/webhook. Verify webhook signatures and confirm renewals and cancellation in sandbox before enabling live billing.
 
-The original PDF or rendered Word pages appear alongside numbered sources. Select a source to jump to the matching text. On Word files this opens the corresponding text section. Choose **Page view** to return to the rendered file. Layout depends on available fonts. Text-only files use reading sections. Zoom and page navigation do not change the submitted document.
+## Local tests
 
-An early match overview can appear while live searches continue. Wait for the finished report before using a score. The separate similarity and AI downloads remain available under **Saved checks** in this browser. AI writing analysis runs locally and is experimental for eligible English prose. Urdu similarity is supported. No external AI key is needed.
-
-## Publisher and journal coverage
-
-The 28 December 2026 index contains 1,225 unique public pages and papers across 64 sources. It covers selected content and is not a complete archive. The source directory lists supported publications. **Publishers and article links** accepts up to ten supported direct links to help locate older material.
-
-- 16 English news sources in Pakistan include Dawn, The Express Tribune, The News International, The Nation, Business Recorder, Geo News, Pakistan Today, Daily Times, Pakistan Observer, APP, Daily Pakistan English, ARY News, Aaj English, Radio Pakistan, Profit and ProPakistani.
-- 18 Pakistani Urdu sources include Jang, Express Urdu, Dawn News Urdu, Geo Urdu, Daily Pakistan, Dunya News Urdu, Aaj, Radio Pakistan Urdu, UrduPoint, ARY News Urdu, Mashriq TV, WE News, HumSub, Jasarat, Daily Ausaf, Daily Qudrat, APP Urdu and IBC Urdu.
-- 18 educational and religious sources include Banuri Town, Jamia Farooqia, Darul Ifta Ahle Sunnat, Minhaj, Sistani, Mohaddis, Al-Sharia and Darul Uloom Deoband.
-- 10 Indian and international Urdu sources include The Wire Urdu, Inquilab, Siasat Daily, VOA Urdu, BBC Urdu and DW Urdu.
-- The two local journal indexes include main-text fingerprints from 42 Pakistan Journal of Medical Sciences papers and three South Asian Studies papers from the University of the Punjab. They are limited to indexed papers. Wider journal searches use available public databases. No proprietary institutional collections are included.
-
-The browser checks local fingerprints while the server retrieves groups of up to three public listings in parallel. It can attempt up to 36 article lookups. Publisher queries contain supported links, publisher IDs and optional preset subjects. Public academic and web services can receive actual phrases. A headline, DOI or abstract alone cannot increase similarity.
-
-The index ranks likely articles. Where stored verification data is available, a match requires the SHA-256 digest of ten consecutive normalized words. Journal digests are sampled every five words and can miss short passages or their edges. Other articles require retrieved body text. A missing result does not establish originality. Check **Search coverage** in each report.
-
-## Search checks on 28 December 2026
-
-The test suite passed 53 browser-engine and storage checks plus worker checks for access, encryption, deletion, grouped listings and rejected requests. In an offline regression check, passages from all 13 newly indexed sources were located, matching 405 of 415 normalized words. Those passages came from the index. This checks lookup behavior and does not measure independent detection accuracy or live website availability.
-
-A three-page sample PDF kept the same page dimensions, searchable headings and pixel-identical logo regions in the document pages of both exported reports. The browser tests included desktop and phone-sized windows, Word and PDF rendering, mixed Urdu and English, downloads and reopening saved reports. No claim of speed or coverage parity with a commercial product is made.
-
-## Saved checks and background searches
-
-1. Choose **Save on this device** before selecting the document. The default is seven days. You can choose 24 hours, 30 days or Off. PakCheck encrypts the original, progress and results in this browser. Another person using this browser profile can open them. On a shared device, choose Off.
-2. For a brief server search while the site is closed, select **Continue when I leave** for that upload. This sends up to 18 groups of overlapping phrases to PakCheck’s server for public article searches. They can reveal your writing. The original document and its images stay on the device.
-3. Wait for the message **You can leave now**. You can close the tab or turn the phone off. The server can work for up to about 30 seconds. Encrypted server results expire after 24 hours. Reopen the same website online in the same browser for the remaining searches, comparison and report generation. Unanswered requests may be retried. This option requires local saving.
-4. In **Saved checks**, select **Resume** for an interrupted check or **Open** for a completed one. Use **Original** for the unchanged file, **Similarity PDF** or **AI PDF** for separate reports, or **Delete** and **Confirm delete** to remove an entry.
-
-The latest unfinished saved search resumes automatically on return. Server work requires the optional setting. Saved checks use local browser storage and can be lost if you clear it, switch profiles, use private browsing or run out of space. Expired checks are removed when the site next refreshes the history. Download important reports separately.
-
-## Document logos
-
-PakCheck keeps its own branding on report pages. PDF highlights avoid detected embedded image regions. The Word download keeps embedded media and page headers and footers. Word-to-PDF rendering uses lossless page images, but fonts, special drawing objects and page breaks can differ. For precise pagination and letterheads, export a searchable PDF in Word and check that PDF.
-
-## Android 10 and later
-
-The Android pre-release is still version 1.11.0. Use the website for saved checks and background searches.
-
-1. Open **Android downloads** and select the version you need.
-2. Under **Assets**, choose the file ending in **.apk**. GitHub’s automatic source archives contain the files in this distribution repository.
-3. Open the APK on your Android device. Version 1.11.0 is a pre-release signed with the PakCheck AI test certificate. The app package is `com.fazalurrehman.pakcheckai`. Installation on physical Android devices is still being evaluated.
-
-## Check a paper
-
-Choose **Exclude bibliography** before selecting a paper to leave recognized reference lists out of similarity searches. Choose a searchable PDF for stable pagination or a DOCX for editable highlighted copies. Other supported inputs include TXT, ODT and RTF. The interface and report labels are in English.
-
-**Privacy** — Selecting a document while online sends overlapping text phrases and selected search terms or links to external search providers. Together, queries may reveal much of the paper. Providers may log them. Only select documents you have permission to share. For a local comparison, open the installed app offline before selecting your file. Online coverage will be unavailable.
-
-## Interpret the reports
-
-- Similarity highlights matching wording. Review each passage and its citation before drawing conclusions. Coverage depends on reachable public services and local collections. The report lists the services that responded.
-- English AI screening is experimental. It requires at least 300 eligible words. Both missed detections and false alarms occur. A flagged share describes screened passages and cannot prove authorship. Urdu AI scores are withheld.
-- To compare a specific public Facebook post, supply its address and text in the optional comparison panel. The app identifies pasted material separately and cannot independently authenticate it.
-- This repository distributes PakCheck AI builds and [third-party notices](THIRD_PARTY_NOTICES.txt). [Download the editable web and server source](https://github.com/FazalurRehman786/PakCheck-AI/archive/refs/heads/web-source-v1.18.0.zip).
-
-Powered by Fazal ur Rehman  
-© 2026 Fazal ur Rehman
+Provide TEST_OWNER_EMAIL with the configured admin email only for the local test process. Run npm test. Tests use an isolated in-memory database, a local Postgres engine and mock billing data. No production user or Stripe charge is created.
