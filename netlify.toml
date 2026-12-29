@@ -6,7 +6,7 @@
   NODE_VERSION = "24"
 [functions]
   node_bundler = "esbuild"
-  included_files = ["private/check.html", "private/checker.js"]
+  included_files = ["private/check.html", "private/checker.js", "drizzle/*.sql"]
 [[headers]]
   for = "/*"
   [headers.values]

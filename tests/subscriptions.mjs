@@ -193,10 +193,10 @@ async function dashboardCase(f){
  assert.equal((await send('owner','admin',{})).stats.unused,0);
 }
 test('dashboard permissions, membership stats, single-use code revocation and masked codes',()=>dashboardCase(fixture()));
-test('Postgres migrations and access logic run with the production SQL adapter',async()=>{
+test('Optional Postgres adapter supports the same access logic',async()=>{
  const client=new PGlite();
  try{
-  await client.exec(readFileSync('netlify/database/migrations/20261229000000_members.sql','utf8'));
+  await client.exec(readFileSync('tests/fixtures/pg.sql','utf8'));
   const f=fixture();f.env.DB=database(client);
   await dashboardCase(f);
  }finally{await client.close()}
@@ -242,4 +242,38 @@ test('admin issues a code, Google user redeems without billing and dashboard ref
  assert.equal(owner.$('active').textContent,'1');assert.match(owner.$('entries').textContent,/a@example.test/);
  const denied=await renderPage(f,'admin','a');
  assert.equal(denied.$('dashboard').hidden,true);
+});
+
+import {blobDB} from '../worker/store.mjs';
+function memoryStore(){
+ const rows=new Map();let seq=0;
+ return {rows,async getWithMetadata(k){return rows.get(k)??null},async get(k){return rows.get(k)?.data??null},
+ async set(k,data,opt={}){
+  await new Promise(r=>setTimeout(r,1));
+  if((opt.onlyIfNew&&rows.has(k))||(opt.onlyIfMatch&&rows.get(k)?.etag!==opt.onlyIfMatch))return {modified:false};
+  rows.set(k,{data,etag:String(++seq)});return {modified:true};
+ },async delete(k){rows.delete(k)}};
+}
+test('Netlify storage persists member state across separate invocations and enforces admin access',async()=>{
+ const s=memoryStore(),f=fixture();f.env.DB=blobDB(s);
+ await dashboardCase(f);
+ f.env.DB=blobDB(s);
+ assert.equal((await f.send('owner','admin',{})).stats.active,1);
+});
+test('two simultaneous redeemers on independent servers cannot claim the same code',async()=>{
+ const s=memoryStore(),a=fixture(),b=fixture();a.env.DB=blobDB(s);b.env.DB=blobDB(s);
+ await Promise.all([a.join('a'),b.join('b')]);const code=await a.code();
+ const cases=await Promise.all([a.send('a','redeem',{code}),b.send('b','redeem',{code})]);
+ assert.deepEqual(cases.map(x=>x.status).sort(),[200,409]);
+ assert.equal((await a.send('owner','admin',{})).stats.active,1);
+});
+test('encrypted background search replies are stored separately and removed with their job',async()=>{
+ const s=memoryStore(),db=blobDB(s),id='random-test-job',t=Date.now();
+ await db.prepare('INSERT OR IGNORE INTO pc_task(id,started,expires,total) VALUES(?,?,?,?)').bind(id,t,t+50000,1).run();
+ const payload=new Uint8Array([11,33,77,99]).buffer;
+ await db.batch([db.prepare('INSERT INTO pc_answer(task,route,part,payload) SELECT id,?,?,? FROM pc_task WHERE id=? AND expires>?').bind(1,2,payload,id,t),db.prepare('UPDATE pc_task SET done=done+1 WHERE id=?').bind(id)]);
+ const r=await db.prepare('SELECT route,part,payload FROM pc_answer WHERE task=? ORDER BY route,part').bind(id).all();
+ assert.deepEqual(r.results[0].payload,payload);
+ await db.batch([db.prepare('DELETE FROM pc_answer WHERE task=?').bind(id),db.prepare('DELETE FROM pc_task WHERE id=?').bind(id)]);
+ assert.deepEqual([...s.rows.keys()],['search-v1']);
 });

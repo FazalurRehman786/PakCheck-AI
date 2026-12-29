@@ -7,7 +7,7 @@
     "test": "npm run build && node --test tests/subscriptions.mjs"
   },
   "dependencies": {
-    "@netlify/database": "^2.0.6",
+    "@netlify/blobs": "^11.1.15",
     "@netlify/identity": "^2.0.1",
     "esbuild": "0.28.2",
     "linkedom": "0.18.12",

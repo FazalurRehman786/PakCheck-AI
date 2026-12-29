@@ -4,7 +4,7 @@ This is the Google sign-in edition of PakCheck AI for Netlify. The checker and i
 
 ## Hosting
 
-Use Node 24, npm ci and npm run build. The production branch for this edition is pakcheck-pro. Netlify publishes public/ and includes private/ only in the portal function. Enable Netlify Identity with open registration, confirmed email addresses and Google as an external provider. Netlify Database handles Postgres migrations from netlify/database/migrations. Check login, a single-use code and a Pro check before switching old links.
+Use Node 24, npm ci and npm run build. The production branch for this edition is pakcheck-pro. Netlify publishes public/ and includes private/ only in the portal function. Enable Netlify Identity with open registration, confirmed email addresses and Google as an external provider. Netlify Blobs stores a private SQLite ledger and a separate search index using strong reads and conditional writes. Schema files in drizzle/ are applied when the store is initialized. The Postgres adapter is an optional migration target for larger deployments. Check login, a single-use code and a Pro check before switching old links.
 
 ## Accounts
 
@@ -12,7 +12,7 @@ Sign in at /admin with the designated Google account. Use Generate one code and 
 
 ## Subscription setup
 
-Use a separate sandbox and database for testing. Keep payment keys in server runtime secrets. Set STRIPE_MODE, STRIPE_SECRET_KEY, STRIPE_PRICE_ID and STRIPE_WEBHOOK_SECRET to enable the integration in the correct environment. The URL variable comes from Netlify. Configure a licensed USD 10 monthly price and Stripe customer portal. Enable checkout.session.completed, checkout.session.expired, customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, customer.subscription.paused, customer.subscription.resumed, invoice.paid and invoice.payment_failed at /api/stripe/webhook. Verify webhook signatures and confirm renewals and cancellation in sandbox before enabling live billing.
+Use a separate Netlify project and sandbox for payment testing. Keep payment keys in server runtime secrets. Set STRIPE_MODE, STRIPE_SECRET_KEY, STRIPE_PRICE_ID and STRIPE_WEBHOOK_SECRET to enable the integration in the correct environment. The URL variable comes from Netlify. Configure a licensed USD 10 monthly price and Stripe customer portal. Enable checkout.session.completed, checkout.session.expired, customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, customer.subscription.paused, customer.subscription.resumed, invoice.paid and invoice.payment_failed at /api/stripe/webhook. Verify webhook signatures and confirm renewals and cancellation in sandbox before enabling live billing.
 
 ## Local tests
 
