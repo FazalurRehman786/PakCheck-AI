@@ -41,7 +41,8 @@ export async function paint(doc,meta,settings,lib){
  const seen=new Set();
  for(const item of meta.pages){
   const page=pages[item.page];
-  if(!page||seen.has(page)||Math.abs(page.getWidth()-612)>.2||Math.abs(page.getHeight()-792)>.2)throw Error('This file uses a different report layout.');
+  const frame=item.framed&&page?.getMediaBox();
+  if(!page||seen.has(page)||(frame?(frame.width<420||frame.width>1300||frame.height<362||item.page===0):Math.abs(page.getWidth()-612)>.2||Math.abs(page.getHeight()-792)>.2))throw Error('This file uses a different report layout.');
   seen.add(page);
   const contents=page.node.Contents();
   if(contents?.size)for(let j=contents.size()-1;j>=0;j--){
@@ -51,18 +52,21 @@ export async function paint(doc,meta,settings,lib){
    }
   }
   page.getContentStream(false).dict.set(N.of('PakStyle'),N.of('V1'));
+  const scale=frame?Math.min(1,frame.width/612):1;
+  const dx0=frame?frame.x+(frame.width-612*scale)/2:0;
+  const py=top=>!frame?792-top:top<396?frame.y+frame.height-top*scale:frame.y+(792-top)*scale;
   const line=(v,x,top,size,max,heavy=false,col=ink,align='left')=>{
    let r=run(v,heavy);if(!r.value)return;
    const measure=()=>r.font.widthOfTextAtSize(r.value,size);
    const w=measure();if(w>max)size=Math.max(size*.73,size*max/w);
    if(measure()>max)r=run(wrap(v,size,max,1,heavy)[0],heavy);
    const dx=align==='right'?max-measure():align==='center'?(max-measure())/2:0;
-   page.drawText(r.value,{x:x+dx,y:792-top,size,font:r.font,color:col});
+   page.drawText(r.value,{x:dx0+(x+dx)*scale,y:py(top),size:size*scale,font:r.font,color:col});
   };
-  const box=(x,top,w,h,c)=>page.drawRectangle({x,y:792-top-h,width:w,height:h,color:c});
-  const image=(x,top,dim)=>page.drawImage(logo,{x,y:792-top-dim.height,...dim});
+  const box=(x,top,w,h,c)=>page.drawRectangle({x:dx0+x*scale,y:py(top)-h*scale,width:w*scale,height:h*scale,color:c});
+  const image=(x,top,dim)=>page.drawImage(logo,{x:dx0+x*scale,y:py(top)-dim.height*scale,width:dim.width*scale,height:dim.height*scale});
   // Older downloads have fixed text. Repaint only the reserved report bands.
-  if(meta.legacy){
+  if(meta.legacy&&!frame){
    box(30,11,551,40,white);box(30,739,551,39,white);
    if(item.page===0){box(30,60,552,357,white);box(30,705,552,20,white)}
   }
@@ -74,8 +78,8 @@ export async function paint(doc,meta,settings,lib){
     line(s.brand,42+size.width,t+3,9,143-size.width,true,accent);
    }else if(enabled)line(s.brand,36,t+3,9,146,true,accent);
    line('Page '+(item.page+1)+' of '+pages.length+'   /   '+text(item.label,52),190,t+2.6,7.5,168,false,muted);
-   line('Submission ID   '+meta.id,359,t+2.6,7.1,217,false,muted,'right');
-   if(s.line&&enabled)box(36,bottom?735:54,540,.8,accent);
+   line(meta.sample?'SAMPLE   /   Illustrative results only':'Submission ID   '+meta.id,359,t+2.6,meta.sample?8:7.1,217,!!meta.sample,meta.sample?color(rgb,'#974B19'):muted,'right');
+   if(s.line&&enabled)box(36,bottom?(frame?738:735):54,540,.8,accent);
   };
   bar(false);bar(true);
   if(item.page!==0)continue;
@@ -89,7 +93,12 @@ export async function paint(doc,meta,settings,lib){
   let top=74;
   if(logo){
    const d=fit(Math.min(275,s.size*2.1),Math.min(s.size,available));
-   image(ax(d.width),top,d);top+=d.height+16;
+   image(ax(d.width),top,d);
+   if(align!=='center'&&d.height>=38){
+    const area=540-d.width-17;
+    line(s.brand,align==='left'?53+d.width:36,top+d.height/2+6,18,area,true,accent,align);
+   }
+   top+=d.height+16;
   }else top+=15;
   line(type,36,top+11,13.5,540,true,accent,align);top+=22;
   for(const part of titleLines){top+=s.titleSize+6;line(part,36,top,s.titleSize,540,true,ink,align)}
@@ -117,4 +126,17 @@ export function getManifest(doc,N){
  if(obj.version!==1||!reportId(obj.meta?.id)||!Array.isArray(obj.meta.pages))throw Error('Unrecognized PakCheck file.');
  obj.style=checkStyle(obj.style,true);
  return obj;
+}
+
+// Reserve branding space OUTSIDE the supplied sheet. Keep original text,
+// images, highlights and link destinations in their existing coordinates.
+export function addFrames(meta,sheets,positions){
+ for(const [i,page] of sheets.entries()){
+  const media=page.getMediaBox(),crop=page.getCropBox();
+  if(page.getRotation().angle%360||media.width<420||media.width>1300||media.height<250||
+    ['x','y','width','height'].some(k=>Math.abs(media[k]-crop[k])>.01))continue;
+  const {x,y,width,height}=media;
+  page.setMediaBox(x,y-56,width,height+112);page.setCropBox(x,y-56,width,height+112);
+  meta.pages.push({page:positions.get(page)-1,label:'Submission '+(i+1),framed:true});
+ }
 }

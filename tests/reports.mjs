@@ -103,3 +103,50 @@ test('built checker hides Delete, ignores stale deletion and rejects late result
  assert.equal(await (await job.file()).text(),'sample');
  await ui.GD(job.id,'delete');await assert.rejects(ui.gA(job.id));
 });
+
+test('protected viewer switches between PDF-equivalent AI bands and ranked source matches without losing a newer result',async()=>{
+ const {window,document}=parseHTML(readFileSync('private/check.html','utf8'));
+ const src=readFileSync('private/checker.js','utf8'),get=id=>document.getElementById(id);
+ window.scrollTo=()=>{};get('viewport').scrollTo=()=>{};
+ const context={window,document,location:{hash:'',href:'https://pakcheck.example/check'},navigator:{onLine:false},
+  crypto,console,File,Blob,URL,TextEncoder,TextDecoder,Response,TextDecoderStream,DOMException,indexedDB,IDBKeyRange,atob,btoa,
+  setTimeout,clearTimeout,setInterval:()=>1,clearInterval(){},confirm:()=>true,performance,AbortController,
+  sessionStorage:{getItem(){},removeItem(){},setItem(){}}};
+ const viewer=runInNewContext(src.replaceAll('import.meta.url',JSON.stringify(context.location.href))+';Xo',context);
+ const text='This is an example with a passage for reading and another paragraph for comparison.';
+ viewer.open({file:new File([text],'paper.txt'),text},16);
+ assert.equal(get('pcAITab').disabled,true);
+ viewer.aiReport({mode:'ai',ai:{status:'screened',screenedWords:400,flaggedWords:160,passages:[
+  {words:160,band:'ai_signal',start:0,end:18},{words:240,band:'low_signal',start:19,end:78}]}});
+ assert.equal(get('pcAITab').disabled,false);get('pcAITab').click();
+ assert.equal(get('score').textContent,'40%');assert.equal(get('matches').children.length,2);
+ assert.equal(get('sheet').querySelector('mark').textContent,'This is an example');
+ viewer.results({mode:'similarity',similarity:{config:{minimum:8},similarity:20,exactWords:10,considered:50,searched:4,sources:[{exactWords:10,percent:20,title:'Comparison text',ranges:[[19,33]]}]}});
+ assert.equal(get('score').textContent,'40%');get('pcSimTab').click();
+ assert.equal(get('score').textContent,'20%');assert.equal(get('match-total').textContent,'1');
+ assert.match(get('matches').textContent,/Comparison text/);
+ get('pcAITab').click();assert.equal(get('score').textContent,'40%');viewer.close();
+ assert.equal(get('pcAITab').disabled,true);
+ viewer.open({file:new File([text],'another.txt'),text},16);
+ viewer.aiReport({mode:'ai',ai:{status:'insufficient',reason:'Too short'}});
+ get('pcAITab').click();assert.equal(get('score').textContent,'—');assert.match(get('matches').textContent,/Too short/);
+ viewer.close();
+});
+
+test('each sample includes evidence, all marked sheets and links after editing, with the example label retained',async t=>{
+ t.mock.method(globalThis,'fetch',async url=>new Response(readFileSync('public'+url)));
+ for(const mode of ['ai','similarity']){
+  const data=await createPDF(null,{brand:'Report design test',size:110,headerSize:23,layout:'right'},mode);
+  const {meta,style}=await inspectPdf(data);
+  assert.equal(meta.mode,mode);assert.equal(meta.sample,true);assert.equal(style.brand,'Report design test');
+  assert.equal(meta.pages.filter(p=>p.framed).length,2);
+  assert.ok(meta.pages.some(p=>p.label===(mode==='ai'?'Passage Review':'Top Sources')));
+  const doc=await PDFDocument.load(data),pages=doc.getPages();
+  assert.equal(pages.length,meta.pages.length);
+  assert.ok(pages.at(-1).node.lookup(PDFName.of('Annots')).size()>0);
+  for(const page of pages){
+   const marks=page.node.Contents().asArray().filter(ref=>doc.context.lookup(ref).dict.get(PDFName.of('PakStyle')));
+   assert.equal(marks.length,1);
+  }
+ }
+});

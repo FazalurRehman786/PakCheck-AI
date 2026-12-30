@@ -1,3 +1,5 @@
+import {patchReader} from './patch-reader.mjs';
+import {patchInsights} from './patch-insights.mjs';
 // Small anchored changes to the content-verified 1.18 distribution. A new
 // upstream version must pass each assertion before it can replace this one.
 export function patchReports(src,once){
@@ -8,13 +10,16 @@ export function patchReports(src,once){
   if(p<0||q<=p)throw Error('Missing report anchor '+start);
   sub(code.slice(p,q),body);
  }
- // Only replace the report cover's presentation and the two branding bands.
+ patchInsights(sub,span);
+ patchReader(sub);
+ // Apply the editable cover and the two branding bands.
  // Keep the submission, source evidence, findings, digest and QR untouched.
  span('let O=Qu.author||String(Pt)', 'uu(D,424)', '');
  sub(',J("Independent PakCheck AI report. Review the evidence before making an academic decision.",D,719,8.1,!1,Re,x)','');
  sub('M(S,Du.get(S),V.label,i[0],i[1]-32,!1),M(S,Du.get(S),V.label,i[0],34,!0);continue','continue');
  sub('return A.save()}async function _V',`if(e.instructor){
-   const pcMeta={id:e.id,mode:e.mode,name:e.name,title:Qu.title||e.name.replace(/\\.[a-z0-9]{2,5}$/i,'').replaceAll('_',' '),author:Qu.author||'',school:Qu.school||'',course:Qu.course||'',pages:N.map(item=>({page:Du.get(item.page)-1,label:item.label}))};
+   const pcMeta={sample:!!t.pcSample,id:e.id,mode:e.mode,name:e.name,title:Qu.title||e.name.replace(/\\.[a-z0-9]{2,5}$/i,'').replaceAll('_',' '),author:Qu.author||'',school:Qu.school||'',course:Qu.course||'',pages:N.map(item=>({page:Du.get(item.page)-1,label:item.label}))};
+   pcReports.addFrames(pcMeta,Iu,Du);
    await pcReports.paint(A,pcMeta,t.pcStyle||{},{PDFName:H,rgb:bt,bold:y,regular:E,arabic:B,icon:C});
   }return A.save()}async function _V`);
  sub('s=t[u],l=await o(s,J6,{onWordPage:', 's=t[u],pcStyle=await pcReports.forDownload(s.id),l=await o(s,J6,{pcStyle,onWordPage:');

@@ -5,3 +5,21 @@
 #pcCancel{display:inline-flex;margin:12px 0 2px;background:#fff6f4;color:#9b3528;border:1px solid #e5b9b0;border-radius:9px;padding:8px 15px;cursor:pointer;font-size:14px;font-weight:650}
 #pcCancel[hidden]{display:none}#pcCancel:disabled{opacity:.55;cursor:wait}
 .pcEdit{display:inline-flex;align-items:center;color:#05634c;text-decoration:underline;padding:5px 10px;font-size:14px}
+.pc-report-tabs{display:grid;grid-template-columns:1fr 1fr;margin:12px 12px 0;padding:4px;gap:4px;background:#edf3f5;border-radius:10px}
+.pc-report-tabs button{font:inherit;font-size:.83rem;background:transparent;color:#304b5c;border-radius:7px;padding:9px 3px;cursor:pointer;border:0;font-weight:650}
+.pc-report-tabs button:disabled{opacity:.55;cursor:wait}
+.pc-report-tabs button[aria-pressed=true]{background:#006553;color:white}
+#pcAITab[aria-pressed=true]{background:#066878}
+.pc-reading-ai .meter{background:conic-gradient(#027e90 var(--angle,0deg),#e4eff0 0)}
+#pcAIInfo,.pc-reading-ai #review{display:none!important}
+.pc-reading-ai #pcAIInfo:not(:empty){display:flex!important;flex-wrap:wrap;padding:0 15px 12px;gap:4px}
+#pcAIInfo span{font-size:.72rem;padding:4px 6px;background:var(--pc-tint);color:var(--pc-ink);border-radius:4px;font-weight:650}
+[data-band=ai_signal]{--pc-ink:#005668;--pc-tint:#acf1f5}
+[data-band=uncertain]{--pc-ink:#855018;--pc-tint:#fef0dd}
+[data-band=low_signal]{--pc-ink:#405267;--pc-tint:#eaf0f5}
+#matches .pc-passage{padding:11px 13px;display:block;text-align:left;color:#293b50;cursor:pointer;border:0;border-bottom:1px solid #e4ecef;border-left:4px solid var(--pc-tint);background:white;font:inherit;width:100%}
+#matches .pc-passage strong{font-size:.83rem;color:var(--pc-ink)}
+#matches .pc-passage span{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5;font-size:.8rem;margin-top:4px}
+#matches .pc-passage:is(:hover,.selected){background:#f4f8fa;border-left-color:var(--pc-ink)}
+#desk .metric{padding:13px 16px}
+@media(min-width:811px){#desk{min-height:640px}#desk .side{overflow:auto}#desk .side>div:not(#matches){flex-shrink:0}}

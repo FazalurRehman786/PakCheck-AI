@@ -47,3 +47,8 @@
 #edList button{width:100%;justify-content:space-between;margin:2px 0}
 #editor :focus-visible{outline:3px solid #28a780;outline-offset:2px}
 @media(max-width:760px){#editor{padding:15px}.ed-grid{display:flex;flex-direction:column;gap:13px}.ed-controls,.ed-side{width:100%;position:static}.ed-modes button{flex-basis:100%}.adminNav{gap:2px}.adminNav button{font-size:.9rem;padding-inline:9px}.ed-preview{padding:12px}.ed-actions{position:sticky;bottom:0;padding:10px 0;background:white}.ed-top h2{font-size:1.35rem}}
+.ed-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#40566a;font-size:.88rem}
+#editor .ed-pager label{margin:0}
+#editor #edPage{padding:4px 6px;width:64px;font-size:.9rem;margin:0}
+#editor .ed-pager button{font-size:1.3rem;min-height:30px;min-width:38px;padding:4px 10px}
+@media(min-width:761px){.ed-side{max-height:calc(100vh - 26px);overflow:auto;scrollbar-width:thin;padding:0 5px 8px}}

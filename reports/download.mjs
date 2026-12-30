@@ -8,3 +8,7 @@ export async function forDownload(id){
 }
 export {paint,filename};
 export * from './guard.mjs';
+
+export {insights} from './insights.mjs';
+export {addFrames} from './paint.mjs';
+export {reader} from './review.mjs';

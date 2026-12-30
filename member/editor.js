@@ -20,6 +20,8 @@ export function mountEditor(account){
  }
  const form=$('edForm'),body=$('edBody'),preview=$('edPreviewStatus');
  let scope='site',version=null,id='',file=null,logo='',dirty=false,busy=false,seq=0,renderId=0,timer,local=[],loading=false;
+ let page=1,total=1,previewBytes=null;
+ function resetPage(){page=1;total=1;previewBytes=null;$('edPager').hidden=true}
  const pdf=()=>import('/pc-pdf.mjs');
  function tell(msg='',error=false,where='edState'){
   const node=$(where);node.textContent=msg;node.classList.toggle('ed-error',error);
@@ -61,7 +63,8 @@ export function mountEditor(account){
   for(const [key,el] of controls)if(el.type==='checkbox')el.checked=data[key];else el.value=data[key];
   previewLater(5);
  }
- function previewLater(ms=300){
+ function previewLater(ms=300,reuse=false){
+  if(!reuse)previewBytes=null;
   const ticket=++renderId;clearTimeout(timer);
   $('edImage').src=logo||'/icon192.png';
   for(const k in limits)$('val-'+k).textContent=controls.get(k).value+' pt';
@@ -71,10 +74,16 @@ export function mountEditor(account){
    try{
     const style=fields(),lib=await pdf();
     if(ticket!==renderId)return;
-    const output=await lib.createPDF(file,style,$('edMode').value);
+    const output=previewBytes||await lib.createPDF(file,style,$('edMode').value);
     if(ticket!==renderId)return;
-    await lib.renderPreview(output,$('edCanvas'),()=>ticket===renderId);
-    if(ticket===renderId)preview.textContent=file?'Edited cover · original PDF unchanged':'Example only · no check performed';
+    previewBytes=output;
+    const result=await lib.renderPreview(output,$('edCanvas'),()=>ticket===renderId,page);
+    if(ticket!==renderId)return;
+    page=result.index;total=result.total;
+    $('edPage').value=page;$('edPage').max=total;$('edTotal').textContent='of '+total;
+    $('edPager').hidden=total<=1;
+    $('edPrev').disabled=page<=1;$('edNext').disabled=page>=total;
+    preview.textContent=file?'Edited preview · original PDF unchanged':'Sample report · illustrative paper and sources';
    }catch(e){if(ticket===renderId)preview.textContent='Preview unavailable. '+e.message}
   },ms);
  }
@@ -92,6 +101,7 @@ export function mountEditor(account){
  function wait(state){
   busy=state;
   for(const el of $('editor').querySelectorAll('button,input,select,textarea,fieldset'))el.disabled=state;
+  if(!state){$('edPrev').disabled=page<=1;$('edNext').disabled=page>=total}
  }
  function versions(){
   const list=$('edList');list.replaceChildren();
@@ -102,7 +112,7 @@ export function mountEditor(account){
   }
  }
  async function load(nextId='',source=null){
-  const ticket=++seq;id=nextId;
+  const ticket=++seq;id=nextId;resetPage();
   body.hidden=true;dirty=false;loading=true;version=null;file=null;++renderId;
   $('edDownloads').hidden=true;tell('Loading settings…');tell('',false,'edSaveStatus');
   try{
@@ -114,7 +124,7 @@ export function mountEditor(account){
    $('edSave').textContent=scope==='pdf'?'Download updated PDF':scope==='one'?'Save for this report':'Save defaults';
    $('edSample').hidden=scope==='pdf';
    $('edMode').hidden=!!file;
-   $('edPreviewLabel').textContent=file?'Updated cover':'Cover preview';
+   $('edPreviewLabel').textContent=file?'Edited PDF':'PDF preview';
    $('edReset').textContent=scope==='pdf'?'Revert to imported file':scope==='one'?'Use site defaults':'Reset to original design';
    if(scope==='one'){
     const item=local.find(x=>x.id===id);
@@ -178,7 +188,7 @@ export function mountEditor(account){
  }
  function changeScope(next,target=''){
   if(!mayLeave())return;
-  ++seq;++renderId;scope=next;version=null;file=null;dirty=false;loading=false;body.hidden=true;tell();
+  ++seq;++renderId;resetPage();scope=next;version=null;file=null;dirty=false;loading=false;body.hidden=true;tell();
   $('edScopeText').textContent=modeText[next];$('edFile').value='';$('edId').value=target;
   $('edLookup').hidden=next!=='one';$('edPick').hidden=next!=='pdf';$('edDownloads').hidden=true;
   for(const b of $('editor').querySelectorAll('[data-scope]'))b.setAttribute('aria-pressed',String(b.dataset.scope===next));
@@ -206,7 +216,14 @@ export function mountEditor(account){
  $('edLocal').onchange=()=>{const val=$('edLocal').value;if(val&&mayLeave()){$('edId').value=val;void load(val)}};
  $('edReload').onclick=()=>{if(mayLeave()){if(scope==='pdf'&&file)void load(id,file);else changeScopeUnchecked()}};
  function changeScopeUnchecked(){dirty=false;changeScope(scope,id)}
- $('edMode').onchange=()=>previewLater(0);
+ function goPage(value){
+  page=Math.max(1,Math.min(total,Math.floor(Number(value))||1));previewLater(0,true);
+ }
+ $('edNext').onclick=()=>goPage(page+1);
+ $('edPrev').onclick=()=>goPage(page-1);
+ $('edPage').onchange=e=>goPage(e.target.value);
+ $('edPage').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+ $('edMode').onchange=()=>{resetPage();previewLater(0)};
  form.onsubmit=e=>e.preventDefault();
  form.oninput=e=>{if(e.target.type!=='file')mark()};
  $('edSave').onclick=()=>save();$('edSample').onclick=()=>save('sample');

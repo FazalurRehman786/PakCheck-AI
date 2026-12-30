@@ -34,6 +34,12 @@ html=once(html,'<progress id="progress" hidden></progress>','<progress id="progr
 html=once(html,'<button type="button" id="new-file"','<a id="adminLink" href="/admin" target="_blank" rel="noopener" hidden>Admin</a><a href="/membership" id="accountLink">My account</a><button type="button" id="new-file"');
 html=once(html,'<script type="module" src="./pakcheck-a7657512f524.js">','<script type="module" src="/header.js"></script><script type="module" src="/checker.js">');
 html=html.replace(/<a href="https:\/\/github.com[^"]*apk">[^<]*<\/a>/g,'');
+html=once(html,'<aside class="side">',`<aside class="side">
+ <div class="pc-report-tabs" role="group" aria-label="Report view">
+  <button type="button" id="pcSimTab" aria-pressed="true">Similarity</button>
+  <button type="button" id="pcAITab" aria-pressed="false" disabled>AI writing</button>
+ </div>`);
+html=once(html,'<div class="src-title">','<div id="pcAIInfo"></div><div class="src-title">');
 write('private/check.html',html);
 const template=read('member/membership.html');
 const membership=template.replace(/  <form id="redeemForm"[\s\S]*?<\/form>/,'');
@@ -61,3 +67,7 @@ for(const [file,out] of [['pdf.min.mjs','pc-pdf-reader.mjs'],['pdf.worker.min.mj
 }
 await build({entryPoints:['member/editor.js'],outfile:'public/editor.js',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,external:['/pc-pdf.mjs']});
 await build({entryPoints:['reports/pdf.mjs'],outfile:'public/pc-pdf.mjs',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,external:['/pc-pdf-reader.mjs']});
+
+// Samples use the same renderer as Pro downloads, with fictional content.
+const {samples}=await import('./samples.mjs');
+try{await samples(code)}catch(err){console.error('Sample export failed',String(err.stack).slice(0,800));process.exitCode=1}

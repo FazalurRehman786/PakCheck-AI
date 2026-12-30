@@ -20,13 +20,16 @@ async function readPdf(bytes){
  const js=await engine();
  return js.getDocument({data:bytes.slice(),isEvalSupported:false,useSystemFonts:true,disableAutoFetch:true,disableStream:true,enableXfa:false}).promise;
 }
-export async function renderPreview(bytes,canvas,current){
+export async function renderPreview(bytes,canvas,current,number=1){
  const pdf=await readPdf(bytes);
  try{
-  const page=await pdf.getPage(1),view=page.getViewport({scale:1.5});
+  const index=Math.min(pdf.numPages,Math.max(1,Math.floor(number)||1));
+  const page=await pdf.getPage(index),base=page.getViewport({scale:1});
+  const view=page.getViewport({scale:Math.min(1050/base.width,1500/base.height)});
   const frame=document.createElement('canvas');frame.width=view.width;frame.height=view.height;
   await page.render({canvasContext:frame.getContext('2d'),viewport:view}).promise;
   if(current()){canvas.width=frame.width;canvas.height=frame.height;canvas.getContext('2d').drawImage(frame,0,0)}
+  return {index,total:pdf.numPages};
  }finally{await pdf.destroy()}
 }
 export async function inspectPdf(bytes){
@@ -59,21 +62,19 @@ export async function inspectPdf(bytes){
  if(!meta.id||meta.pages[0]?.page!==0)throw Error('This PDF has a different layout. Open the saved check to download the current report format.');
  return {meta,style:null};
 }
+const samples=new Map();
 export async function createPDF(source,style,mode='similarity'){
- const sample=!source?.bytes;
- const doc=sample?await PDFDocument.create():await PDFDocument.load(source.bytes,{updateMetadata:false});
- const meta=sample?{id:'PKC-00000000-0000-4000-8000-000000000000',mode,title:'Research paper',author:'Sample author',pages:[{page:0,label:'Cover Page'}]}:source.meta;
+ if(!source?.bytes){
+  const path=mode==='ai'?'example-ai.pdf':'example-similarity.pdf';
+  if(!samples.has(path))samples.set(path,asset(path).catch(e=>{samples.delete(path);throw e}));
+  source={bytes:await samples.get(path)};
+ }
+ const doc=await PDFDocument.load(source.bytes,{updateMetadata:false});
+ const meta=source.meta||getManifest(doc,PDFName)?.meta;
+ if(!meta)throw Error('The report layout could not be loaded.');
  doc.registerFontkit(fontkit);
  const [p,f,icon]=await (assets??=Promise.all(['pdf-latin.ttf','pdf-arabic.ttf','icon192.png'].map(asset)).catch(e=>{assets=null;throw e}));
  const [regular,arabic,bold]=await Promise.all([doc.embedFont(p,{subset:true}),doc.embedFont(f,{subset:true}),doc.embedFont(StandardFonts.HelveticaBold)]);
- if(sample){
-  const page=doc.addPage([612,792]),dark=rgb(.08,.18,.24);
-  page.drawLine({start:{x:36,y:368},end:{x:576,y:368},thickness:.7,color:rgb(.8,.87,.89)});
-  const msg=(t,y,size=10)=>page.drawText(t,{x:36,y:792-y,size,font:bold,color:dark});
-  msg('Document Details',454,11);msg('Submission ID',482,8);msg('Example only',496,9);
-  msg('File name',539,8);msg('research-paper.pdf',553,9);
-  msg('SAMPLE  /  No check was performed',650,13);
- }
  await paint(doc,meta,style,{PDFName,rgb,bold,regular,arabic,icon});
  return doc.save();
 }
