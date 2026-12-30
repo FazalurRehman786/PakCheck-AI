@@ -1,0 +1,50 @@
+<div class="adminNav" aria-label="Administration">
+ <button type="button" id="accountsTab" aria-pressed="true">Members &amp; codes</button>
+ <button type="button" id="editorTab" aria-pressed="false">Report editor</button>
+</div>
+<section id="editor" hidden aria-label="Report editor">
+ <div class="ed-top"><div><span class="label">Report editor</span><h2>Design your reports</h2></div><button class="quiet" type="button" id="edReload">Reload settings</button></div>
+ <div class="ed-modes">
+  <button type="button" data-scope="site" aria-pressed="true">Site-wide defaults</button>
+  <button type="button" data-scope="one" aria-pressed="false">One report</button>
+  <button type="button" data-scope="pdf" aria-pressed="false">Edit downloaded PDF</button>
+ </div>
+ <p id="edScopeText"></p>
+ <div id="edLookup" hidden>
+  <label for="edId">Submission ID</label><div class="ed-row"><input id="edId" dir="ltr" maxlength="40" placeholder="PKC-…" autocomplete="off"><button type="button" class="secondary" id="edFind">Load report</button></div>
+  <label for="edLocal">Completed checks saved in this browser</label><select id="edLocal"><option value="">Choose a saved check</option></select>
+  <div class="ed-row" id="edDownloads" hidden><a id="edSim" class="action secondary" target="_blank" rel="noopener">Download similarity PDF</a><a id="edAI" class="action secondary" target="_blank" rel="noopener">Download AI PDF</a></div>
+ </div>
+ <div id="edPick" hidden><label for="edFile">Choose a PakCheck PDF, up to 60 MB</label><span id="edFileSlot"></span></div>
+ <div id="edState" role="status" aria-live="polite"></div>
+ <div class="ed-grid" id="edBody" hidden>
+  <div class="ed-controls">
+   <form id="edForm" autocomplete="off">
+    <fieldset id="edInputs">
+     <div id="edPersonal" hidden><h3>Report details</h3><div id="edDetails"></div></div>
+     <h3>Logo &amp; layout</h3>
+     <div class="ed-logo"><img src="/icon192.png" id="edImage" alt="Report logo"><div><label for="edLogo">Replace logo</label><span id="edLogoSlot"></span><button class="quiet" type="button" id="edOriginalLogo">Use original logo</button></div></div>
+     <div id="edLook"></div>
+     <details open><summary>Branding &amp; titles</summary><div id="edText"></div></details>
+     <details><summary>Notes, footer &amp; download name</summary><div id="edNotes"></div></details>
+     <details><summary>Colours &amp; page elements</summary><div id="edColors"></div></details>
+    </fieldset>
+   </form>
+  </div>
+  <div class="ed-side">
+   <section class="ed-preview"><div class="ed-row"><b id="edPreviewLabel">Cover preview</b><select id="edMode" aria-label="Preview report type"><option value="similarity">Similarity</option><option value="ai">AI writing</option></select></div>
+    <div class="ed-sheet"><canvas id="edCanvas" width="612" height="792" aria-label="PDF cover preview"></canvas></div>
+    <p id="edPreviewStatus" role="status"></p>
+   </section>
+   <div class="ed-actions">
+    <button type="button" id="edSave" class="primary">Save defaults</button>
+    <button type="button" id="edSample" class="secondary">Download sample</button>
+    <button type="button" id="edReset" class="quiet">Reset draft</button>
+    <button type="button" id="edApply" class="quiet" hidden>Apply site defaults</button>
+    <p id="edSaveStatus" role="status"></p>
+   </div>
+   <details id="edHistory"><summary>Previous versions</summary><div id="edList"></div></details>
+   <p class="ed-help">Report settings change presentation. Scores, sources, flagged text, the submission ID and original document pages stay intact.</p>
+  </div>
+ </div>
+</section>

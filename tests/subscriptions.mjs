@@ -292,3 +292,38 @@ test('the identity service must confirm a Google profile when session claims omi
  assert.equal(await resolveGoogle(request,{},null,service('u','google',null)),null);
  assert.equal(await resolveGoogle(new Request(origin),{},null,service()),null);
 });
+
+test('only the owner can edit designs, Pro downloads inherit new defaults without changing other reports',async()=>{
+ const f=fixture(),s=memoryStore();s.setJSON=s.set;f.env.reportStore=s;
+ const id='PKC-12345678-1234-1234-1234-123456789ABC',second='PKC-'+('E'.repeat(32));
+ const settings=(uid,params={})=>f.send(uid,'report-settings',{action:'read',...params});
+ const admin=params=>settings('owner',params);
+ assert.equal((await settings(null)).status,401);
+ await f.join('a');
+ assert.equal((await settings('a')).status,403);
+ await f.send('a','redeem',{code:await f.code()});
+ assert.equal((await settings('a',{action:'save',style:{size:40},version:''})).status,403);
+ assert.equal((await f.send('owner','report-settings',{action:'reset',version:''},{origin:'https://elsewhere.example'})).status,403);
+ assert.equal((await admin({id:'../other'})).status,400);
+ for(const style of [{score:42},{size:300},{title:'private'}, {logo:'bad'},{line:'bad'},{filePrefix:'../file'}]){
+  assert.equal((await admin({action:'save',version:'',style})).status,400);
+ }
+ const logo='data:image/png;base64,'+readFileSync('orig/icon192.png').toString('base64');
+ const initial={action:'save',version:'',style:{brand:'Faculty',size:92,logo}};
+ const attempts=await Promise.all([admin(initial),admin(initial)]);
+ assert.deepEqual(attempts.map(x=>x.status).sort(),[200,409]);
+ const v=(await admin()).version;
+ assert.equal((await admin({id,action:'save',version:'',baseVersion:v,style:{title:'Corrected title',size:40}})).status,200);
+ const one=await admin({id});
+ assert.equal(one.style.logo,logo);
+ assert.equal((await admin({action:'save',version:v,style:{size:102,brand:'Library'}})).status,200);
+ const result=await settings('a',{id}),other=await settings('a',{id:second});
+ assert.equal(result.style.brand,'Library');assert.equal(result.style.title,'Corrected title');assert.equal(result.style.size,40);
+ assert.equal(other.style.title,undefined);assert.equal(other.style.size,102);assert.equal(result.history,undefined);
+ assert.equal((await admin({id,version:one.version,baseVersion:v,action:'reset'})).status,409);
+ const global=await admin();
+ assert.equal((await admin({id,version:one.version,baseVersion:global.version,action:'reset'})).status,200);
+ assert.deepEqual((await settings('a',{id})).style,other.style);
+ assert.equal((await admin({action:'restore',version:global.version,target:v})).status,200);
+ assert.equal((await settings('a',{id})).style.logo,logo);
+});

@@ -21,7 +21,7 @@ async function call(route,params){
  return result;
 }
 function signIn(){
- sessionStorage.setItem('pc-next',admin?'/admin':redeem?'/redeem':'/membership');
+ sessionStorage.setItem('pc-next',admin?(location.hash==='#reports'?'/admin#reports':'/admin'):redeem?'/redeem':'/membership');
  try{oauthLogin('google')}catch(e){if(!e.message.includes('Redirecting'))note('Google sign-in is unavailable. Please try again later.',true)}
 }
 $('sign').onclick=signIn;
@@ -30,13 +30,13 @@ function render(a){
  $('identity').hidden=false;$('signout').hidden=!a.authenticated&&!$('message').textContent;$('sign').hidden=a.authenticated;
  $('checker').hidden=!a.pro;$('adminNav').hidden=!a.issuer;$('dashboard').hidden=!admin||!a.issuer;
  $('heading').textContent=admin?'Admin dashboard':redeem?'Redeem your code':a.pro?'Your membership':'PakCheck Pro';
- $('intro').textContent=admin?'Manage members and monthly access codes.':redeem?'One code unlocks a month of unlimited checks.':'Check English and Urdu documents and download reports with an active Pro plan.';
+ $('intro').textContent=admin?'Manage members, monthly access codes and report design.':redeem?'One code unlocks a month of unlimited checks.':'Check English and Urdu documents and download reports with an active Pro plan.';
  $('name').textContent=a.email||'Sign up or sign in';
  $('tier').textContent=a.pro?'Pro':a.authenticated?'Inactive':'';
  if(a.authenticated)$('accountNote').textContent=a.pro?(a.source==='pass'?'Pass expires ':a.willCancel?'Access ends ':'Subscription period ends ')+date(a.expires):'Activate a monthly code or subscribe to start checking documents.';
  if(admin){
   if(!a.issuer)$('accountNote').textContent=a.authenticated?'This account does not have administrator access.':'Sign in with the authorized Google account.';
-  else $('accountNote').textContent='Administrator · Access codes and membership status';
+  else $('accountNote').textContent='Administrator · Members, access codes and reports';
   $('issue').hidden=!a.issuer;return;
  }
  $('panels').hidden=false;$('requestRow').hidden=!a.whatsapp||a.pro;
@@ -134,9 +134,10 @@ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 run(async()=>{
  const result=await handleAuthCallback();
  const next=sessionStorage.getItem('pc-next');
- if(result?.user&&next&&['/admin','/redeem','/membership'].includes(next)){
+ if(result?.user&&next&&['/admin','/admin#reports','/redeem','/membership'].includes(next)){
    sessionStorage.removeItem('pc-next');
-   if(path!==next){location.replace(next);return}
+   if(path!==next.split('#')[0]){location.replace(next);return}
+   if(next==='/admin#reports')history.replaceState(null,'',next);
  }
  const identity=await getUser();
  let a=await call('account');
@@ -144,7 +145,10 @@ run(async()=>{
  if(a.authenticated&&!a.joined)a=await call('join',{});
  if(!redeem&&!admin&&a.joined&&a.mode==='live'&&['success','return'].includes(status))a=await call('refresh',{});
  render(a);
- if(a.issuer&&admin)await refresh();
+ if(a.issuer&&admin){
+  if($('editor'))import('/editor.js').then(m=>m.mountEditor(a)).catch(()=>note('Could not load the report editor. Refresh the page to try again.',true));
+  await refresh();
+ }
  if(status==='success'&&!a.pro&&!redeem&&!admin)note('Waiting for payment confirmation. Refresh your membership shortly.');
  if(a.pro&&path==='')location.replace('/check');
 });

@@ -17,3 +17,11 @@ Use a separate Netlify project and sandbox for payment testing. Keep payment key
 ## Local tests
 
 Provide TEST_OWNER_EMAIL with the configured admin email only for the local test process. Run npm test. Tests use an isolated in-memory database, a local Postgres engine and mock billing data. No production user or Stripe charge is created.
+
+## Report editor
+
+Use /admin#reports with the designated Google account. Site-wide defaults apply when either PDF is downloaded. One report stores just the differences under its PKC submission ID. Load a completed local check or enter its exact ID. The preview in these modes is a sample. Review and save the draft, then download the report again. The previous four saved revisions can be restored. Only an authorized owner can change settings. The editor does not grant access to the checker.
+
+For an existing PakCheck PDF, choose Edit downloaded PDF. Only the submission ID is sent to retrieve settings. The PDF stays in this browser. Download updated PDF produces a separate file. Earlier 1.18 reports use overlays and the original text can still be extracted. This is not a redaction tool. The new layout preserves the measured results, evidence, verification data and uploaded pages. Word copies of the manuscript are unaffected.
+
+The Netlify store pakcheck-reports holds the default design and per-ID overrides, including supplied logos and cover text. Do not enter confidential notes. It is independent of check storage. A cancelled check retains its saved original until its original expiry time or explicit deletion. Unsaved checks require a fresh upload after cancellation. The checker patch is tied to the hash-verified release in orig/. Recheck the build anchors and run npm test before changing upstream versions.

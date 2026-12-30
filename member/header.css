@@ -2,3 +2,6 @@
 .links a[hidden]{display:none!important}
 .header-inner .links{gap:15px}
 @media(max-width:800px){.header-inner{flex-wrap:wrap;gap:10px}.header-inner .page-kind{display:none}.links{flex-wrap:wrap}}
+#pcCancel{display:inline-flex;margin:12px 0 2px;background:#fff6f4;color:#9b3528;border:1px solid #e5b9b0;border-radius:9px;padding:8px 15px;cursor:pointer;font-size:14px;font-weight:650}
+#pcCancel[hidden]{display:none}#pcCancel:disabled{opacity:.55;cursor:wait}
+.pcEdit{display:inline-flex;align-items:center;color:#05634c;text-decoration:underline;padding:5px 10px;font-size:14px}

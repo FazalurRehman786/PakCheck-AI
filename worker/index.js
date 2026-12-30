@@ -1,3 +1,4 @@
+import {reportSettings} from './reports.mjs';
 import {authorizedEmail,summary,revoke} from './access.mjs';
 import search from '../source/background/worker/index.js';
 import {Problem,billingMode,makeStripe,now,lookup,hasPro,isPaid,sync,startCheckout,portal,handleStripe} from './billing.js';
@@ -63,9 +64,10 @@ export async function membership(req,env,ctx,client=makeStripe) {
  if(req.method!=='POST')throw new Problem(405,'Use POST.');
  denyCrossSite(req);
  if(req.headers.get('content-type')?.split(';')[0]!=='application/json')throw new Problem(415,'Use a JSON request.');
- if(Number(req.headers.get('content-length'))>2048)throw new Problem(413,'Request too large.');
+ const maxSize=path==='/api/report-settings'&&await issuer(env,user)?260000:2048;
+ if(Number(req.headers.get('content-length'))>maxSize)throw new Problem(413,'Request too large.');
  const raw=await req.text();
- if(raw.length>2048)throw new Problem(413,'Request too large.');
+ if(raw.length>maxSize)throw new Problem(413,'Request too large.');
  let data;
  try {data=JSON.parse(raw)} catch {throw new Problem(400,'Invalid request.')}
  if(path==='/api/join'){
@@ -77,6 +79,7 @@ export async function membership(req,env,ctx,client=makeStripe) {
  let m=await lookup(db,uid);
  if(!m)throw new Problem(403,'Sign in to PakCheck first.');
  if(path==='/api/join')return json(await account(env,user,m));
+ if(path==='/api/report-settings')return json(await reportSettings(env,m,await issuer(env,user),data));
  if(path==='/api/admin'||path==='/api/revoke'){
    if(!await issuer(env,user))throw new Problem(403,'Administrator access required.');
    if(path==='/api/revoke')return json(await revoke(db,data?.id));

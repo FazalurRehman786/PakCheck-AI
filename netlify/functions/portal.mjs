@@ -14,6 +14,7 @@ export default async function portal(request,context){
   STRIPE_WEBHOOK_SECRET:process.env.STRIPE_WEBHOOK_SECRET,STRIPE_PRICE_ID:process.env.STRIPE_PRICE_ID,
   STRIPE_SECRET_KEY:process.env.STRIPE_SECRET_KEY,STRIPE_MODE:process.env.STRIPE_MODE};
  let db;
+ Object.defineProperty(env,'reportStore',{get(){return getStore({name:'pakcheck-reports',consistency:'strong'})}});
  Object.defineProperty(env,'DB',{get(){return db??=blobDB(getStore({name:'pakcheck-data',consistency:'strong'}))}});
  const headers=new Headers(request.headers);
  headers.set('cf-connecting-ip',context.ip||'shared');

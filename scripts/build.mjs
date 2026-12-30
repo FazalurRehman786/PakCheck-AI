@@ -1,3 +1,4 @@
+import {patchReports} from './patch-reports.mjs';
 import {build} from 'esbuild';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -24,10 +25,13 @@ for(const [path,sym] of [['press','rW'],['v1','dW']]){
 code=once(code,'async function HD(e,u=null,t=null){if(!e||qe)return;',`async function HD(e,u=null,t=null){if(!e||qe)return;
 try{const res=await fetch('/api/account',{cache:'no-store'});if(!res.ok||!(await res.json()).pro)throw Error()}catch{location.replace('/membership');return}`);
 code=once(code,';"serviceWorker"in navigator&&!window.PakNative&&navigator.serviceWorker.register("./sw.js").catch(()=>{});',';');
+const pcTools=await build({entryPoints:['reports/download.mjs'],bundle:true,write:false,format:'iife',globalName:'pcReports',target:'es2022',platform:'browser',minify:true});
+code=pcTools.outputFiles[0].text+'\n'+patchReports(code,once);
 write('private/checker.js',code);
 let html=read('orig/index.html').replace(/  <link rel="canonical".*\n/,'').replaceAll('https://pakcheck-ai.fazal-ur-reh-4234.chatgpt.site ','');
 html=once(html,'</head>','<link rel="stylesheet" href="/header.css"></head>');
-html=once(html,'<button type="button" id="new-file"','<a id="adminLink" href="/admin" hidden>Admin</a><a href="/membership" id="accountLink">My account</a><button type="button" id="new-file"');
+html=once(html,'<progress id="progress" hidden></progress>','<progress id="progress" hidden></progress><button id="pcCancel" type="button" hidden>Cancel check</button>');
+html=once(html,'<button type="button" id="new-file"','<a id="adminLink" href="/admin" target="_blank" rel="noopener" hidden>Admin</a><a href="/membership" id="accountLink">My account</a><button type="button" id="new-file"');
 html=once(html,'<script type="module" src="./pakcheck-a7657512f524.js">','<script type="module" src="/header.js"></script><script type="module" src="/checker.js">');
 html=html.replace(/<a href="https:\/\/github.com[^"]*apk">[^<]*<\/a>/g,'');
 write('private/check.html',html);
@@ -38,7 +42,10 @@ const redeem=template.replace('<title>Membership','<title>Redeem code')
  .replace(/<section aria-labelledby="plan-heading"[\s\S]*?<\/section>/,'')
  .replace(/  <a class="action primary" id="openCode"[^\n]*\n/,'')
  .replace('Redeem a code','PakCheck Pro · One month');
-const admin=template.replace('<title>Membership','<title>Admin dashboard')
+const admin=template.replace("default-src 'self';", "default-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; worker-src 'self' blob:;").replace('</head>','<link rel="stylesheet" href="/editor.css"></head>')
+ .replace('<div class="stats"',()=>read('member/editor.html')+'<div id="accountStats" class="stats"')
+ .replace('<section class="panel ledger">','<section id="accountsLedger" class="panel ledger">')
+ .replace('<title>Membership','<title>Admin dashboard')
  .replace(/<div class="plans"[\s\S]*?<div id="dashboard"/,'<div id="dashboard"');
 assert(!/Stripe|id="subscribe"|id="openCode"/.test(redeem));
 assert(redeem.includes('id="redeemForm"')&&!membership.includes('id="redeemForm"'));
@@ -46,4 +53,11 @@ for(const [file,s] of Object.entries({index:membership,admin,redeem,membership})
  assert(!/chatgpt|free account|free check/i.test(s));
  write(client+file+'.html',s);
 }
-await build({entryPoints:['member/membership.js','member/header.js'],outdir:'public',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'inline'});
+await build({entryPoints:['member/membership.js','member/header.js'],external:['/editor.js'],outdir:'public',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'inline'});
+
+fs.copyFileSync('member/editor.css','public/editor.css');
+for(const [file,out] of [['pdf.min.mjs','pc-pdf-reader.mjs'],['pdf.worker.min.mjs','pc-pdf-worker.mjs']]){
+ fs.copyFileSync('node_modules/pdfjs-dist/build/'+file,'public/'+out);
+}
+await build({entryPoints:['member/editor.js'],outfile:'public/editor.js',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,external:['/pc-pdf.mjs']});
+await build({entryPoints:['reports/pdf.mjs'],outfile:'public/pc-pdf.mjs',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,external:['/pc-pdf-reader.mjs']});
